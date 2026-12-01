@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/processed/
+data/word_cache/
+data/repro_check/
+results/runs/
+results/smoke/
+文本分类（新闻语料）

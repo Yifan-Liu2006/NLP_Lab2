@@ -1,0 +1,19 @@
+{
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "status": "passed",
+  "split_counts": {
+    "train": 49638,
+    "val": 4970,
+    "test": 9952
+  },
+  "subset_counts": {
+    "0.1": 4960,
+    "0.3": 14888,
+    "1.0": 49638
+  },
+  "exact_duplicate_check": "passed",
+  "identified_near_duplicate_check": "passed",
+  "near_duplicate_exhaustiveness": "heuristic; not exhaustive",
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "train_only_vocabulary_check": "passed"
+}

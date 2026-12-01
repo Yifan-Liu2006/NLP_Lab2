@@ -1,0 +1,21 @@
+{
+  "owner": "A或B",
+  "description": "复制后填写实际配置；同一配置跨种子运行时保持本文件内容相同",
+  "model_family": "填写NB、DT、TextCNN、BiLSTM、BiGRU或预训练模型",
+  "training_fraction": 1.0,
+  "input_representation": "填写TF-IDF、词向量或预训练模型tokenizer",
+  "word_cache_version": "词级模型填写data/word_cache/manifest.json中的版本；不适用时写null",
+  "feature_selection": null,
+  "feature_count": null,
+  "embedding_source": null,
+  "embedding_dimension": null,
+  "embedding_trainable": null,
+  "max_tokens": null,
+  "truncation": null,
+  "pretrained_model_revision": null,
+  "hyperparameters": {},
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": null,
+  "seed_policy": "训练随机种子通过evaluate.py的--seed记录；确定性模型记录42",
+  "external_resources": []
+}

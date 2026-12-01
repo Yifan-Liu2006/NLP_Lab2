@@ -1,0 +1,14 @@
+experiment_id,owner,model,representation,selection,k,embedding_mode,purpose,status
+A01,A,MultinomialNB,count,none,,none,baseline,planned
+A02,A,MultinomialNB,tfidf,none,,none,weight_comparison,planned
+A03,A,DecisionTree,count,none,,none,baseline,planned
+A04,A,DecisionTree,tfidf,none,,none,weight_comparison,planned
+A05,A,NB_and_DT,fixed_from_validation,frequency,2000|5000|10000|20000,none,selection_ablation,planned
+A06,A,NB_and_DT,fixed_from_validation,chi2,2000|5000|10000|20000,none,selection_ablation,planned
+B01,B,TextCNN,word_embedding,none,,random_trainable,baseline,planned
+B02,B,TextCNN,word_embedding,none,,pretrained_frozen,embedding_ablation,planned
+B03,B,TextCNN,word_embedding,none,,pretrained_trainable,embedding_ablation,planned
+B04,B,BiLSTM_or_BiGRU,word_embedding,none,,random_trainable,baseline,planned
+B05,B,BiLSTM_or_BiGRU,word_embedding,none,,pretrained_frozen,embedding_ablation,planned
+B06,B,BiLSTM_or_BiGRU,word_embedding,none,,pretrained_trainable,embedding_ablation,planned
+B07,B,pretrained_model,model_tokenizer,none,,supervised_adaptation,pretrained_comparison,planned

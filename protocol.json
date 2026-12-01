@@ -1,0 +1,41 @@
+{
+  "protocol_version": "1.0",
+  "source_dir": "文本分类（新闻语料）",
+  "labels": ["体育", "娱乐", "家居", "房产", "教育", "时尚", "时政", "游戏", "科技", "财经"],
+  "input_field": "原始行中第一个制表符之后的完整文本，不自行拆分标题与正文",
+  "split_policy": "preserve_source_membership",
+  "dedup_priority": ["test", "val", "train"],
+  "normalization": "NFKC; remove U+200B/U+FEFF; collapse whitespace; strip",
+  "exact_duplicate_key": "SHA256 of normalized text with all whitespace removed",
+  "near_duplicate": {
+    "enabled": true,
+    "minimum_compact_characters": 128,
+    "anchor_characters": 64,
+    "anchors": ["prefix", "middle", "suffix"],
+    "character_ngram": 5,
+    "minimum_jaccard": 0.95
+  },
+  "conflicting_labels": "quarantine_entire_connected_component",
+  "primary_metric": "macro_f1",
+  "zero_division": 0,
+  "training_seeds": [42, 2026, 3407],
+  "subset_seed": 42,
+  "training_fractions": [0.1, 0.3, 1.0],
+  "length_bin_upper_bounds": [256, 512, 1024],
+  "feature_counts": [2000, 5000, 10000, 20000],
+  "word_tokenization": {
+    "package": "jieba",
+    "version": "0.42.1",
+    "mode": "accurate",
+    "hmm": true,
+    "user_dictionary": null,
+    "stopwords": false,
+    "keep_punctuation": true,
+    "neural_min_count": 2,
+    "neural_max_words": 50000,
+    "neural_default_max_tokens": 512,
+    "padding_id": 0,
+    "unknown_id": 1
+  },
+  "selection_rule": "validation macro_f1; on ties prefer simpler configuration; never select on test"
+}

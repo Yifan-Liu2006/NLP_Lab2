@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "check": "Two independent preparations have identical manifests and artifact SHA256 hashes."
+}
