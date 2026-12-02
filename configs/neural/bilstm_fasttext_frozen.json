@@ -1,0 +1,56 @@
+{
+  "owner": "B",
+  "experiment_id": "B05",
+  "model_id": "bilstm_fasttext_frozen_d300_l512",
+  "description": "Official fastText Wikipedia Chinese vectors, frozen; validation-stage controlled ablation",
+  "model_family": "BiLSTM",
+  "training_fraction": 1.0,
+  "input_representation": "public jieba word tokens",
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "embedding_source": {
+    "resource_id": "fasttext-wiki-zh-300d",
+    "manifest": "artifacts/embeddings/fasttext_wiki_zh_300d_s42/manifest.json",
+    "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+    "source_sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef",
+    "matrix_sha256": "ba59ad8e19442cf0bee4ffe2a4811105f1930fabb9b626216c8aaece261971cd"
+  },
+  "embedding_dimension": 300,
+  "embedding_trainable": false,
+  "embedding_initialization": "numpy.default_rng(seed).uniform(-0.05, 0.05), float32; PAD zero",
+  "max_tokens": 512,
+  "truncation": "prefix; right padding; batch-local dynamic padding",
+  "hyperparameters": {
+    "hidden_size": 128,
+    "layers": 1,
+    "pooling": "masked temporal max",
+    "dropout": 0.5,
+    "batch_size": 64,
+    "evaluation_batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 12,
+    "patience": 3,
+    "gradient_clip": 5.0,
+    "num_workers": 0,
+    "precision": "float32",
+    "cpu_threads": 4
+  },
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": "earliest epoch attaining the maximum validation macro_f1",
+  "seed_policy": [
+    42,
+    2026,
+    3407
+  ],
+  "external_resources": [
+    {
+      "name": "fasttext-wiki-zh-300d",
+      "url": "https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.zh.vec",
+      "license": "CC-BY-SA-3.0",
+      "sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef"
+    }
+  ],
+  "search_space": "same network and optimizer hyperparameters as random baseline; only embedding source/trainability changes",
+  "embedding_oov_seed": 42
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "run_ids": [
+    "textcnn_random_d300_l512_s42",
+    "textcnn_fasttext_frozen_d300_l512_s42",
+    "textcnn_fasttext_trainable_d300_l512_s42",
+    "bilstm_random_d300_l512_s42",
+    "bilstm_fasttext_frozen_d300_l512_s42",
+    "bilstm_fasttext_trainable_d300_l512_s42"
+  ],
+  "pair_checks": [
+    {
+      "model": "TextCNN",
+      "initial_embeddings_identical": true,
+      "initial_non_embedding_parameters_identical": true,
+      "frozen_embedding_delta_l2": 0.0,
+      "updated_embedding_delta_l2": 235.5733184814453,
+      "network_and_training_hyperparameters_match_random_baseline": true
+    },
+    {
+      "model": "BiLSTM",
+      "initial_embeddings_identical": true,
+      "initial_non_embedding_parameters_identical": true,
+      "frozen_embedding_delta_l2": 0.0,
+      "updated_embedding_delta_l2": 157.73318481445312,
+      "network_and_training_hyperparameters_match_random_baseline": true
+    }
+  ],
+  "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+  "test_evaluation_performed": false
+}

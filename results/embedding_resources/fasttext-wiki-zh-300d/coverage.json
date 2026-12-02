@@ -1,0 +1,35 @@
+{
+  "vocabulary_size_excluding_specials": 50000,
+  "covered_vocabulary_words": 22804,
+  "vocabulary_coverage": 0.45608,
+  "splits": {
+    "train": {
+      "total_tokens_before_truncation": 26136417,
+      "tokens_with_loaded_external_vector": 21001776,
+      "effective_token_coverage": 0.8035445715455183,
+      "definition": "Tokens mapped to a public vocabulary entry with an exact external vector match; public UNK counts as uncovered"
+    },
+    "val": {
+      "total_tokens_before_truncation": 2364493,
+      "tokens_with_loaded_external_vector": 1841868,
+      "effective_token_coverage": 0.7789695296200919,
+      "definition": "Tokens mapped to a public vocabulary entry with an exact external vector match; public UNK counts as uncovered"
+    },
+    "test": {
+      "total_tokens_before_truncation": 5536575,
+      "tokens_with_loaded_external_vector": 4425739,
+      "effective_token_coverage": 0.7993640472674893,
+      "definition": "Tokens mapped to a public vocabulary entry with an exact external vector match; public UNK counts as uncovered"
+    }
+  },
+  "covered_vector_l2_norm": {
+    "mean": 10.095430374145508,
+    "p50": 9.907394409179688,
+    "p95": 14.876216888427734
+  },
+  "uncovered_non_padding_vector_l2_norm": {
+    "mean": 0.4998723864555359,
+    "p50": 0.49983668327331543,
+    "p95": 0.5210153460502625
+  }
+}

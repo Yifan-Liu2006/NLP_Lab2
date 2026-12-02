@@ -1,0 +1,24 @@
+{
+  "resource_id": "fasttext-wiki-zh-300d",
+  "source_url": "https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.zh.vec",
+  "source_page": "https://fasttext.cc/docs/en/pretrained-vectors.html",
+  "license": "CC-BY-SA-3.0",
+  "source_file": "artifacts/embeddings/raw/wiki.zh.vec",
+  "source_bytes": 861327482,
+  "source_sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef",
+  "source_rows": 332647,
+  "dimension": 300,
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "vocabulary_sha256": "57247a9176d73b7c26e15ce972aa59dafce7855c4bff4370e532de0fafe5de29",
+  "oov_seed": 42,
+  "numpy_version": "2.4.6",
+  "oov_initialization": "numpy.default_rng(seed).uniform(-0.05, 0.05), float32; PAD zero",
+  "matching": "exact token match, no normalization, no subword synthesis, no vector normalization",
+  "implementation_sha256": "a22f729b3d01f277c4552b4a2c42c733db3d9eeb2958aa00ed966828e25735f5",
+  "artifacts_sha256": {
+    "matrix.npy": "ba59ad8e19442cf0bee4ffe2a4811105f1930fabb9b626216c8aaece261971cd",
+    "covered.npy": "bfa6319ba1ffafc5e3c7abbd2ccec0176f1ed14ea64880570d11105905a9fc50",
+    "coverage.json": "0a361180367500cdee867808f543807916549e90bc80928e032246d0e9c3cfbb"
+  },
+  "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5"
+}

@@ -7,4 +7,6 @@ data/word_cache/
 data/repro_check/
 results/runs/
 results/smoke/
+artifacts/
+results/predictions/
 文本分类（新闻语料）
