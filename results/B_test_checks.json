@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "seed": 42,
+  "evaluator_sha256": {
+    "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+    "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+  },
+  "runs": [
+    {
+      "run_id": "textcnn_random_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "70fc2132ec8c92b3275b9b929868b3adaef84f5f707b7623e852e3c79d1b96c8",
+      "checkpoint_sha256": "2bea01d6b3da787e0ca815531956413980fbf773232f048e513801874f6934b2"
+    },
+    {
+      "run_id": "textcnn_fasttext_frozen_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "8e3f2655c00047b069ad5a10cf22637613677d93cd92e9d2e3237a4b7ac21754",
+      "checkpoint_sha256": "5b08221cf3db5bcd4392a61a0341c8b785216467de193b14d25d79ec8b44e703"
+    },
+    {
+      "run_id": "textcnn_fasttext_trainable_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "8371d96f6c1872232b2aea015ca03b1c203171184feec0c1163bc0e2b5d1a4ce",
+      "checkpoint_sha256": "f497f3f9079e8c22491f85d5e07afb616547ffc880c1acbad45935fb13357e94"
+    },
+    {
+      "run_id": "bilstm_random_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "2535d762fd6dfb78b73b6138107c5d895bbeddd22c5849b7e118ff0967dd9306",
+      "checkpoint_sha256": "b6f33fe6fcb5f31040e3ac263413766076e549635e80c3e4ac75eae776a363b9"
+    },
+    {
+      "run_id": "bilstm_fasttext_frozen_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "03b792343eaf260aea4746bca2a9b1c00734ffc45b0c065e3dbd9babab154707",
+      "checkpoint_sha256": "91755d73324c14513eb8a0f9bf912d086d98cda85ae88a7f6289f0df1c5b9d98"
+    },
+    {
+      "run_id": "bilstm_fasttext_trainable_d300_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "474b9a54654b584541b5c65fd77581127f2e4fe3f89812941d4561103f932897",
+      "checkpoint_sha256": "60c7e8604563f6fb2f94ee69118986f50c3516caa16eda5e760433cb1128ce14"
+    },
+    {
+      "run_id": "qwen05_lora_r8_l512_s42",
+      "status": "passed",
+      "samples": 9952,
+      "prediction_sha256": "00235b5880a1e99f9fa30d654a19f70544702757743bc3f8c3b2b3622e2a55dc",
+      "checkpoint_sha256": "f38ea33f302d47078fa98f02977e9414cac5162113b431256c842590bd77fa9b"
+    }
+  ]
+}

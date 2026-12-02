@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "run_id": "qwen05_lora_r8_l512_s42",
+  "resource_version": "ed34505c57595a70e647debcff3cd91fbfb5cb013d97ff6c7bd17f805897500d",
+  "frozen_backbone_unchanged": true,
+  "trainable_parameters_changed": true,
+  "padding_check": {
+    "status": "passed",
+    "bf16_max_abs_logit_difference": 0.28125,
+    "bf16_relative_l2_difference": 0.019141502678394318,
+    "fp32_max_abs_logit_difference": 2.765655517578125e-05,
+    "fp32_atol_rtol": 0.0001,
+    "note": "BF16 SDPA/GEMM may change with padded shape; structural invariance checked separately in FP32"
+  },
+  "public_evaluation_matches_checkpoint_selection": true,
+  "source_checkpoint_prediction_checksums": "passed",
+  "test_evaluation_performed": false
+}
