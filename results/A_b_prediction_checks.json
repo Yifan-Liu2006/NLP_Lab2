@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "source": "D:\\自然语言处理实验\\实验二\\_B_pred_staging\\B_test_predictions_for_A",
+  "sha256_files_verified": 28,
+  "groups_checked": [
+    {
+      "run_id": "bilstm_fasttext_frozen_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9523821782584221,
+      "accuracy": 0.9527733118971061,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "bilstm_fasttext_trainable_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9631327836404763,
+      "accuracy": 0.9634244372990354,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "bilstm_random_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9624755756277292,
+      "accuracy": 0.9629220257234726,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "qwen05_lora_r8_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9785198433222335,
+      "accuracy": 0.978597266881029,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "textcnn_fasttext_frozen_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9470711220814072,
+      "accuracy": 0.947347266881029,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "textcnn_fasttext_trainable_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.9496880603639083,
+      "accuracy": 0.9503617363344051,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    },
+    {
+      "run_id": "textcnn_random_d300_l512_s42_test",
+      "samples": 9952,
+      "macro_f1": 0.962208556804829,
+      "accuracy": 0.9625200964630225,
+      "agrees_with_metrics_json": true,
+      "agrees_with_shared_runs": true
+    }
+  ],
+  "copied_to_results_runs": [
+    "bilstm_fasttext_frozen_d300_l512_s42_test",
+    "bilstm_fasttext_trainable_d300_l512_s42_test",
+    "bilstm_random_d300_l512_s42_test",
+    "qwen05_lora_r8_l512_s42_test",
+    "textcnn_fasttext_frozen_d300_l512_s42_test",
+    "textcnn_fasttext_trainable_d300_l512_s42_test",
+    "textcnn_random_d300_l512_s42_test"
+  ],
+  "failures": [],
+  "public_test_samples": 9952
+}

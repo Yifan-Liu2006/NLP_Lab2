@@ -1,0 +1,7 @@
+{
+  "best_count_alpha": 0.1,
+  "best_count_val_macro_f1": 0.9455477521237163,
+  "alpha_0.1_val_macro_f1": 0.9455477521237163,
+  "gain_over_0.1": 0.0,
+  "refreeze_rule": "gain_over_0.1 > 0.003 时重新冻结并重跑 NB 消融组"
+}

@@ -1,0 +1,27 @@
+{
+  "source_data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "settings": {
+    "package": "jieba",
+    "version": "0.42.1",
+    "mode": "accurate",
+    "hmm": true,
+    "user_dictionary": null,
+    "stopwords": false,
+    "keep_punctuation": true,
+    "neural_min_count": 2,
+    "neural_max_words": 50000,
+    "neural_default_max_tokens": 512,
+    "padding_id": 0,
+    "unknown_id": 1
+  },
+  "jieba_dictionary_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+  "implementation_sha256": "5a9284773f46a01d78679911a7f60e9109dafcb6a7c59b1a3e79fee6c5c8a8b8",
+  "artifacts_sha256": {
+    "train.tokens.jsonl": "995af42abaebaf73c3a7bd9516cb79a9fc467b82136704124309b5a9fe6d7ac3",
+    "val.tokens.jsonl": "8ebe765a3e53e1933e2ecc945ea6b687ba14128d0581b807452b09b0997a764d",
+    "test.tokens.jsonl": "19f75b3ea2a5bfc2bf700ebb5a76f4620d70def7566233a1297525bea6a4c018",
+    "neural_word_vocab.json": "57247a9176d73b7c26e15ce972aa59dafce7855c4bff4370e532de0fafe5de29",
+    "word_report.json": "dcf4c39c60cf8961bec635a256df789bdcdb29396c844df2bedb34d8757bbde1"
+  },
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0"
+}

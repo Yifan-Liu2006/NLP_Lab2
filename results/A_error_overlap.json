@@ -1,0 +1,154 @@
+{
+  "split": "test",
+  "a_best": {
+    "nb": "nb_count_chi2_k20000",
+    "dt": "dt_count_frequency_k5000"
+  },
+  "b_models": [
+    "textcnn_random_d300_l512",
+    "textcnn_fasttext_frozen_d300_l512",
+    "textcnn_fasttext_trainable_d300_l512",
+    "bilstm_random_d300_l512",
+    "bilstm_fasttext_frozen_d300_l512",
+    "bilstm_fasttext_trainable_d300_l512",
+    "qwen25_05b_instruct_lora_r8_l512"
+  ],
+  "groups": {
+    "all_wrong": {
+      "sample_count": 37,
+      "share_of_test": 0.0037178456591639873,
+      "median_char_length": 898,
+      "mean_char_length": 1223.6756756756756,
+      "top_true_classes": "家居:18; 教育:11; 时政:5",
+      "length_bins": {
+        "257-512": 8,
+        "1025+": 13,
+        "513-1024": 13,
+        "1-256": 3
+      },
+      "class_counts": {
+        "4": 11,
+        "6": 5,
+        "2": 18,
+        "8": 1,
+        "7": 1,
+        "1": 1
+      }
+    },
+    "nb_right_neural_wrong": {
+      "sample_count": 4,
+      "share_of_test": 0.00040192926045016077,
+      "median_char_length": 1793.5,
+      "mean_char_length": 2441.5,
+      "top_true_classes": "家居:3; 娱乐:1",
+      "length_bins": {
+        "1025+": 3,
+        "1-256": 1
+      },
+      "class_counts": {
+        "2": 3,
+        "1": 1
+      }
+    },
+    "neural_right_nb_wrong": {
+      "sample_count": 179,
+      "share_of_test": 0.017986334405144695,
+      "median_char_length": 685,
+      "mean_char_length": 898.4301675977654,
+      "top_true_classes": "家居:65; 房产:40; 教育:22",
+      "length_bins": {
+        "1025+": 51,
+        "1-256": 31,
+        "513-1024": 66,
+        "257-512": 31
+      },
+      "class_counts": {
+        "5": 14,
+        "2": 65,
+        "7": 10,
+        "6": 20,
+        "3": 40,
+        "4": 22,
+        "1": 4,
+        "9": 2,
+        "0": 2
+      }
+    },
+    "qwen_wrong_nb_right": {
+      "sample_count": 74,
+      "share_of_test": 0.007435691318327975,
+      "median_char_length": 1094.0,
+      "mean_char_length": 1420.7567567567567,
+      "top_true_classes": "房产:24; 家居:15; 游戏:7",
+      "length_bins": {
+        "513-1024": 21,
+        "1025+": 38,
+        "257-512": 8,
+        "1-256": 7
+      },
+      "class_counts": {
+        "1": 6,
+        "3": 24,
+        "7": 7,
+        "6": 7,
+        "2": 15,
+        "9": 3,
+        "4": 6,
+        "0": 1,
+        "5": 3,
+        "8": 2
+      }
+    },
+    "nb_wrong_qwen_right": {
+      "sample_count": 423,
+      "share_of_test": 0.0425040192926045,
+      "median_char_length": 731,
+      "mean_char_length": 975.224586288416,
+      "top_true_classes": "家居:168; 房产:97; 教育:48",
+      "length_bins": {
+        "1-256": 56,
+        "1025+": 141,
+        "513-1024": 147,
+        "257-512": 79
+      },
+      "class_counts": {
+        "2": 168,
+        "8": 15,
+        "6": 38,
+        "7": 21,
+        "3": 97,
+        "4": 48,
+        "9": 6,
+        "5": 19,
+        "1": 6,
+        "0": 5
+      }
+    },
+    "all_correct": {
+      "sample_count": 7992,
+      "share_of_test": 0.8030546623794212,
+      "median_char_length": 709.0,
+      "mean_char_length": 923.9804804804805,
+      "top_true_classes": "体育:973; 财经:944; 时尚:887",
+      "length_bins": {
+        "513-1024": 3036,
+        "257-512": 1722,
+        "1025+": 2341,
+        "1-256": 893
+      },
+      "class_counts": {
+        "8": 873,
+        "3": 727,
+        "0": 973,
+        "5": 887,
+        "4": 700,
+        "6": 745,
+        "7": 886,
+        "1": 878,
+        "9": 944,
+        "2": 379
+      }
+    }
+  },
+  "note": "按协议第 8 节的三类错误抽样；样本可通过 sample_id 回查 data/processed/test.jsonl。"
+}

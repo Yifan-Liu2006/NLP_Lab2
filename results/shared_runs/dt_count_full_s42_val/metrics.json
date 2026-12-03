@@ -1,0 +1,1148 @@
+{
+  "metadata": {
+    "run_id": "dt_count_full_s42_val",
+    "model_id": "dt_count_full",
+    "seed": 42,
+    "split": "val",
+    "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+    "run_config": {
+      "owner": "A",
+      "experiment_id": "A05",
+      "model_id": "dt_count_full",
+      "description": "DecisionTreeClassifier 冻结超参数 + count，无特征筛选（候选特征全部使用）",
+      "model_family": "DecisionTreeClassifier",
+      "training_fraction": 1.0,
+      "representation": "count",
+      "input_representation": "CountVectorizer over public jieba tokens (min_df=2, no lowercase, no re-tokenization)",
+      "min_df": 2,
+      "feature_selection": null,
+      "feature_count": null,
+      "record_selected_terms": true,
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_source": null,
+      "embedding_dimension": null,
+      "embedding_trainable": null,
+      "max_tokens": null,
+      "truncation": null,
+      "pretrained_model_revision": null,
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "selection_metric": "validation macro_f1",
+      "selected_checkpoint_rule": null,
+      "seed_policy": "deterministic model; seed 42 recorded by evaluate.py",
+      "external_resources": [],
+      "search_space": "{\"criterion\": \"gini\", \"max_depth\": null, \"min_samples_leaf\": 1, \"min_samples_split\": 2, \"random_state\": 42}; single frozen setting"
+    },
+    "config_sha256": "f25e3ec90285406626cc805460fa5967abf34cd736a1b6e013c1ec1b77e2b860",
+    "prediction_sha256": "a283c34349c1214a73827aae355ac7acd0ed35b4281bafbd3accf5b9fb3ad73d",
+    "evaluator_sha256": {
+      "evaluate.py": "a15807ed52315eac34f75cf7e2b1894ba8b32abeb4569ebf5ac935405e9e6307",
+      "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+    },
+    "created_at_utc": "2026-12-03T02:37:07.194712+00:00",
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "command": [
+      "scripts/run_statistical_matrix.py",
+      "--stage",
+      "all"
+    ],
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.5.1",
+      "jieba": "0.42.1",
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "metrics": {
+    "sample_count": 4970,
+    "accuracy": 0.8501006036217303,
+    "macro_precision": 0.8576926342432858,
+    "macro_recall": 0.8491333755576367,
+    "macro_f1": 0.8442420228492354,
+    "weighted_f1": 0.8449493606858557,
+    "micro_f1": 0.8501006036217303,
+    "per_class": [
+      {
+        "label_id": 0,
+        "precision": 0.9899193548387096,
+        "recall": 0.982,
+        "f1": 0.9859437751004014,
+        "support": 500,
+        "predicted_count": 496,
+        "label": "体育"
+      },
+      {
+        "label_id": 1,
+        "precision": 0.946611909650924,
+        "recall": 0.922,
+        "f1": 0.9341438703140832,
+        "support": 500,
+        "predicted_count": 487,
+        "label": "娱乐"
+      },
+      {
+        "label_id": 2,
+        "precision": 0.8523489932885906,
+        "recall": 0.5237113402061856,
+        "f1": 0.6487867177522351,
+        "support": 485,
+        "predicted_count": 298,
+        "label": "家居"
+      },
+      {
+        "label_id": 3,
+        "precision": 0.9664948453608248,
+        "recall": 0.75,
+        "f1": 0.8445945945945945,
+        "support": 500,
+        "predicted_count": 388,
+        "label": "房产"
+      },
+      {
+        "label_id": 4,
+        "precision": 0.7975308641975308,
+        "recall": 0.6525252525252525,
+        "f1": 0.7177777777777776,
+        "support": 495,
+        "predicted_count": 405,
+        "label": "教育"
+      },
+      {
+        "label_id": 5,
+        "precision": 0.74884437596302,
+        "recall": 0.9798387096774194,
+        "f1": 0.8489082969432314,
+        "support": 496,
+        "predicted_count": 649,
+        "label": "时尚"
+      },
+      {
+        "label_id": 6,
+        "precision": 0.7988505747126436,
+        "recall": 0.834,
+        "f1": 0.8160469667318982,
+        "support": 500,
+        "predicted_count": 522,
+        "label": "时政"
+      },
+      {
+        "label_id": 7,
+        "precision": 0.9015151515151515,
+        "recall": 0.952,
+        "f1": 0.9260700389105058,
+        "support": 500,
+        "predicted_count": 528,
+        "label": "游戏"
+      },
+      {
+        "label_id": 8,
+        "precision": 0.7524752475247525,
+        "recall": 0.9193548387096774,
+        "f1": 0.8275862068965518,
+        "support": 496,
+        "predicted_count": 606,
+        "label": "科技"
+      },
+      {
+        "label_id": 9,
+        "precision": 0.8223350253807107,
+        "recall": 0.9759036144578314,
+        "f1": 0.8925619834710743,
+        "support": 498,
+        "predicted_count": 591,
+        "label": "财经"
+      }
+    ],
+    "confusion_matrix": [
+      [
+        491,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        461,
+        4,
+        2,
+        9,
+        6,
+        3,
+        8,
+        5,
+        2
+      ],
+      [
+        0,
+        9,
+        254,
+        3,
+        29,
+        50,
+        43,
+        11,
+        41,
+        45
+      ],
+      [
+        0,
+        5,
+        10,
+        375,
+        11,
+        20,
+        6,
+        3,
+        55,
+        15
+      ],
+      [
+        2,
+        4,
+        16,
+        4,
+        323,
+        55,
+        43,
+        15,
+        26,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        3,
+        486,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        3,
+        5,
+        4,
+        20,
+        3,
+        417,
+        2,
+        17,
+        29
+      ],
+      [
+        2,
+        4,
+        1,
+        0,
+        1,
+        9,
+        0,
+        476,
+        4,
+        3
+      ],
+      [
+        1,
+        0,
+        5,
+        0,
+        6,
+        17,
+        3,
+        7,
+        456,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        6,
+        1,
+        1,
+        486
+      ]
+    ]
+  },
+  "length_bins": [
+    {
+      "min_exclusive": 0,
+      "max_inclusive": 256,
+      "sample_count": 646,
+      "accuracy": 0.8575851393188855,
+      "macro_precision": 0.8477155757834668,
+      "macro_recall": 0.8502650378061369,
+      "macro_f1": 0.8338441908409312,
+      "weighted_f1": 0.8521988909232447,
+      "micro_f1": 0.8575851393188855,
+      "per_class": [
+        {
+          "label_id": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 31,
+          "predicted_count": 31
+        },
+        {
+          "label_id": 1,
+          "precision": 0.967741935483871,
+          "recall": 0.8450704225352113,
+          "f1": 0.9022556390977443,
+          "support": 71,
+          "predicted_count": 62
+        },
+        {
+          "label_id": 2,
+          "precision": 0.8372093023255814,
+          "recall": 0.75,
+          "f1": 0.7912087912087912,
+          "support": 48,
+          "predicted_count": 43
+        },
+        {
+          "label_id": 3,
+          "precision": 0.9428571428571428,
+          "recall": 0.9428571428571428,
+          "f1": 0.9428571428571428,
+          "support": 35,
+          "predicted_count": 35
+        },
+        {
+          "label_id": 4,
+          "precision": 0.7878787878787878,
+          "recall": 0.41935483870967744,
+          "f1": 0.5473684210526315,
+          "support": 62,
+          "predicted_count": 33
+        },
+        {
+          "label_id": 5,
+          "precision": 0.8076923076923077,
+          "recall": 0.9865771812080537,
+          "f1": 0.8882175226586102,
+          "support": 149,
+          "predicted_count": 182
+        },
+        {
+          "label_id": 6,
+          "precision": 0.8313253012048193,
+          "recall": 0.8734177215189873,
+          "f1": 0.8518518518518519,
+          "support": 79,
+          "predicted_count": 83
+        },
+        {
+          "label_id": 7,
+          "precision": 0.4583333333333333,
+          "recall": 0.9166666666666666,
+          "f1": 0.611111111111111,
+          "support": 12,
+          "predicted_count": 24
+        },
+        {
+          "label_id": 8,
+          "precision": 0.9264705882352942,
+          "recall": 0.8289473684210527,
+          "f1": 0.875,
+          "support": 76,
+          "predicted_count": 68
+        },
+        {
+          "label_id": 9,
+          "precision": 0.9176470588235294,
+          "recall": 0.9397590361445783,
+          "f1": 0.9285714285714286,
+          "support": 83,
+          "predicted_count": 85
+        }
+      ],
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          1,
+          0,
+          2,
+          2,
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          36,
+          0,
+          0,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          33,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          26,
+          21,
+          7,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          147,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          3,
+          0,
+          69,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          8,
+          0,
+          3,
+          63,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          0,
+          78
+        ]
+      ]
+    },
+    {
+      "min_exclusive": 256,
+      "max_inclusive": 512,
+      "sample_count": 1281,
+      "accuracy": 0.8540202966432474,
+      "macro_precision": 0.8374906095425179,
+      "macro_recall": 0.8131381066069752,
+      "macro_f1": 0.813689021697685,
+      "weighted_f1": 0.8454702611499819,
+      "micro_f1": 0.8540202966432474,
+      "per_class": [
+        {
+          "label_id": 0,
+          "precision": 0.9787234042553191,
+          "recall": 0.9387755102040817,
+          "f1": 0.9583333333333333,
+          "support": 49,
+          "predicted_count": 47
+        },
+        {
+          "label_id": 1,
+          "precision": 0.9518072289156626,
+          "recall": 0.9349112426035503,
+          "f1": 0.9432835820895522,
+          "support": 169,
+          "predicted_count": 166
+        },
+        {
+          "label_id": 2,
+          "precision": 0.7222222222222222,
+          "recall": 0.4,
+          "f1": 0.5148514851485149,
+          "support": 65,
+          "predicted_count": 36
+        },
+        {
+          "label_id": 3,
+          "precision": 0.9354838709677419,
+          "recall": 0.5838926174496645,
+          "f1": 0.71900826446281,
+          "support": 149,
+          "predicted_count": 93
+        },
+        {
+          "label_id": 4,
+          "precision": 0.6181818181818182,
+          "recall": 0.5483870967741935,
+          "f1": 0.5811965811965812,
+          "support": 62,
+          "predicted_count": 55
+        },
+        {
+          "label_id": 5,
+          "precision": 0.8583333333333333,
+          "recall": 0.9903846153846154,
+          "f1": 0.9196428571428571,
+          "support": 208,
+          "predicted_count": 240
+        },
+        {
+          "label_id": 6,
+          "precision": 0.8441558441558441,
+          "recall": 0.8609271523178808,
+          "f1": 0.8524590163934426,
+          "support": 151,
+          "predicted_count": 154
+        },
+        {
+          "label_id": 7,
+          "precision": 0.9044585987261147,
+          "recall": 0.9466666666666667,
+          "f1": 0.9250814332247558,
+          "support": 150,
+          "predicted_count": 157
+        },
+        {
+          "label_id": 8,
+          "precision": 0.8189655172413793,
+          "recall": 0.9405940594059405,
+          "f1": 0.8755760368663594,
+          "support": 202,
+          "predicted_count": 232
+        },
+        {
+          "label_id": 9,
+          "precision": 0.7425742574257426,
+          "recall": 0.9868421052631579,
+          "f1": 0.8474576271186441,
+          "support": 76,
+          "predicted_count": 101
+        }
+      ],
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          158,
+          2,
+          1,
+          3,
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          26,
+          2,
+          4,
+          9,
+          6,
+          3,
+          6,
+          8
+        ],
+        [
+          0,
+          4,
+          2,
+          87,
+          3,
+          13,
+          1,
+          1,
+          31,
+          7
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          34,
+          3,
+          13,
+          5,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          206,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          6,
+          1,
+          130,
+          1,
+          0,
+          10
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          0,
+          3,
+          0,
+          142,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          5,
+          2,
+          2,
+          190,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          75
+        ]
+      ]
+    },
+    {
+      "min_exclusive": 512,
+      "max_inclusive": 1024,
+      "sample_count": 1744,
+      "accuracy": 0.8818807339449541,
+      "macro_precision": 0.8720425114247791,
+      "macro_recall": 0.8638536041305077,
+      "macro_f1": 0.8587551722406144,
+      "weighted_f1": 0.8782211004907521,
+      "micro_f1": 0.8818807339449541,
+      "per_class": [
+        {
+          "label_id": 0,
+          "precision": 0.9883268482490273,
+          "recall": 0.9844961240310077,
+          "f1": 0.9864077669902912,
+          "support": 258,
+          "predicted_count": 257
+        },
+        {
+          "label_id": 1,
+          "precision": 0.949685534591195,
+          "recall": 0.9263803680981595,
+          "f1": 0.937888198757764,
+          "support": 163,
+          "predicted_count": 159
+        },
+        {
+          "label_id": 2,
+          "precision": 0.8723404255319149,
+          "recall": 0.5324675324675324,
+          "f1": 0.6612903225806451,
+          "support": 154,
+          "predicted_count": 94
+        },
+        {
+          "label_id": 3,
+          "precision": 0.9923076923076923,
+          "recall": 0.7633136094674556,
+          "f1": 0.862876254180602,
+          "support": 169,
+          "predicted_count": 130
+        },
+        {
+          "label_id": 4,
+          "precision": 0.7411764705882353,
+          "recall": 0.6702127659574468,
+          "f1": 0.7039106145251397,
+          "support": 94,
+          "predicted_count": 85
+        },
+        {
+          "label_id": 5,
+          "precision": 0.7328767123287672,
+          "recall": 0.9907407407407407,
+          "f1": 0.84251968503937,
+          "support": 108,
+          "predicted_count": 146
+        },
+        {
+          "label_id": 6,
+          "precision": 0.8548387096774194,
+          "recall": 0.8736263736263736,
+          "f1": 0.8641304347826088,
+          "support": 182,
+          "predicted_count": 186
+        },
+        {
+          "label_id": 7,
+          "precision": 0.9573643410852714,
+          "recall": 0.9536679536679536,
+          "f1": 0.9555125725338491,
+          "support": 259,
+          "predicted_count": 258
+        },
+        {
+          "label_id": 8,
+          "precision": 0.76,
+          "recall": 0.95,
+          "f1": 0.8444444444444444,
+          "support": 200,
+          "predicted_count": 250
+        },
+        {
+          "label_id": 9,
+          "precision": 0.8715083798882681,
+          "recall": 0.9936305732484076,
+          "f1": 0.9285714285714286,
+          "support": 157,
+          "predicted_count": 179
+        }
+      ],
+      "confusion_matrix": [
+        [
+          254,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          151,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          82,
+          0,
+          12,
+          16,
+          15,
+          2,
+          16,
+          9
+        ],
+        [
+          0,
+          1,
+          1,
+          129,
+          2,
+          5,
+          3,
+          0,
+          22,
+          6
+        ],
+        [
+          1,
+          1,
+          5,
+          0,
+          63,
+          7,
+          7,
+          3,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          107,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          6,
+          2,
+          159,
+          1,
+          8,
+          3
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          1,
+          3,
+          0,
+          247,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          0,
+          2,
+          1,
+          1,
+          190,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          156
+        ]
+      ]
+    },
+    {
+      "min_exclusive": 1024,
+      "max_inclusive": null,
+      "sample_count": 1299,
+      "accuracy": 0.7998460354118553,
+      "macro_precision": 0.7411297087024855,
+      "macro_recall": 0.8185798837070347,
+      "macro_f1": 0.7480785624815185,
+      "weighted_f1": 0.8067502255386448,
+      "micro_f1": 0.7998460354118553,
+      "per_class": [
+        {
+          "label_id": 0,
+          "precision": 0.9937888198757764,
+          "recall": 0.9876543209876543,
+          "f1": 0.9907120743034055,
+          "support": 162,
+          "predicted_count": 161
+        },
+        {
+          "label_id": 1,
+          "precision": 0.92,
+          "recall": 0.9484536082474226,
+          "f1": 0.9340101522842639,
+          "support": 97,
+          "predicted_count": 100
+        },
+        {
+          "label_id": 2,
+          "precision": 0.88,
+          "recall": 0.5045871559633027,
+          "f1": 0.641399416909621,
+          "support": 218,
+          "predicted_count": 125
+        },
+        {
+          "label_id": 3,
+          "precision": 0.9692307692307692,
+          "recall": 0.8571428571428571,
+          "f1": 0.9097472924187725,
+          "support": 147,
+          "predicted_count": 130
+        },
+        {
+          "label_id": 4,
+          "precision": 0.8620689655172413,
+          "recall": 0.7220216606498195,
+          "f1": 0.7858546168958743,
+          "support": 277,
+          "predicted_count": 232
+        },
+        {
+          "label_id": 5,
+          "precision": 0.32098765432098764,
+          "recall": 0.8387096774193549,
+          "f1": 0.4642857142857143,
+          "support": 31,
+          "predicted_count": 81
+        },
+        {
+          "label_id": 6,
+          "precision": 0.5959595959595959,
+          "recall": 0.6704545454545454,
+          "f1": 0.6310160427807486,
+          "support": 88,
+          "predicted_count": 99
+        },
+        {
+          "label_id": 7,
+          "precision": 0.8539325842696629,
+          "recall": 0.9620253164556962,
+          "f1": 0.9047619047619047,
+          "support": 79,
+          "predicted_count": 89
+        },
+        {
+          "label_id": 8,
+          "precision": 0.23214285714285715,
+          "recall": 0.7222222222222222,
+          "f1": 0.3513513513513514,
+          "support": 18,
+          "predicted_count": 56
+        },
+        {
+          "label_id": 9,
+          "precision": 0.7831858407079646,
+          "recall": 0.9725274725274725,
+          "f1": 0.8676470588235293,
+          "support": 182,
+          "predicted_count": 226
+        }
+      ],
+      "confusion_matrix": [
+        [
+          160,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          92,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          5,
+          110,
+          1,
+          13,
+          23,
+          20,
+          4,
+          16,
+          26
+        ],
+        [
+          0,
+          0,
+          7,
+          126,
+          6,
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          7,
+          0,
+          200,
+          24,
+          16,
+          5,
+          15,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          26,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          5,
+          0,
+          59,
+          0,
+          8,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          76,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          0,
+          1,
+          177
+        ]
+      ]
+    }
+  ]
+}

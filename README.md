@@ -2,9 +2,15 @@
 
 本项目在同一批中文新闻上比较朴素贝叶斯、决策树、TextCNN、BiLSTM 和预训练模型，分析特征选择、词表示与模型结构对分类效果的影响。两位成员在同一个仓库协作，使用统一的数据版本、标签、验证规则和评价脚本。
 
-**当前状态：公共数据准备与评测流程已完成，B 端六组词级实验和 Qwen2.5-0.5B-Instruct LoRA 均已完成 seed=42 的训练、验证选模和测试评测。** 当前采用单种子方案；原三种子计划保留在历史配置中。统计模型进度由 A 端登记。
+**当前状态：公共数据准备与评测流程已完成，双方实验均已跑完 seed=42 的验证选模与测试评测，且已完成跨家族的配对显著性检验与错误重叠分析。** B 端完成六组词级实验和 Qwen2.5-0.5B-Instruct LoRA；A 端完成 NB／DT 的表示对比、特征筛选消融（词频／卡方 × 4 个 K）、超参数搜索、训练规模曲线、长度分箱，以及 Bootstrap 置信区间与 McNemar 配对检验（A 端内部 25 组 + 跨家族 14 组）。当前采用单种子方案；原三种子计划保留在历史配置中。
+
+测试集 Macro-F1 概览（同一公共测试集，9,952 篇）：Qwen2.5-0.5B LoRA 97.8520% > BiLSTM 外部向量更新 96.3133% ≈ BiLSTM／TextCNN 随机向量 96.22%～96.25% > BiLSTM 外部向量冻结 95.2382% > TextCNN 外部向量更新 94.9688% > TextCNN 外部向量冻结 94.7071% > **A 端最优 NB（卡方 top-20k）94.2681%** > **A 端最优 DT（词频 top-5k）87.7318%**。完整对比见 `results/summary.csv`。
 
 B 端运行方式见 [B 端训练使用说明](docs/B端训练使用说明.md)，实际成绩、曲线及运行索引见 [B 端首次验证结果](docs/B端首次验证结果.md)。配置在 `configs/neural/`，小体积公共评测结果在 `results/shared_runs/`，实验设置见 [实验日志](docs/实验日志.md)。
+
+A 端运行方式、选模依据、消融表、显著性检验与效率对比见 **[A 端实验记录](docs/A端实验记录.md)**；分组报告草稿见 `report/`。A 的配置在 `configs/statistical/`，正式成绩见 `results/experiment_registry_A.csv`，图表见 `results/figures/A_*.png`。
+
+跨家族检验使用 B 端交接的测试集逐样本预测（`B_test_predictions_for_A.zip`），由 `scripts/import_b_predictions.py` 核验摘要与指标后才导入，核验记录见 `results/A_b_prediction_checks.json`。结论：**NB 只与「TextCNN + 外部向量冻结」无显著差异（p=0.151），与其余六组均显著劣于对方；决策树与全部七组都差 6.6～9.8 个百分点**。错误重叠见 `results/A_error_overlap.csv`。
 
 外部向量来源与覆盖率见 [外部资源](docs/外部资源.md)，六组验证对照与冻结／更新检查见 [词向量消融验证结果](docs/词向量消融验证结果.md)。七组正式测试对比和消融结论见 [B 端测试结果](docs/B端测试结果.md)，机器核验记录在 `results/B_test_checks.json`。
 

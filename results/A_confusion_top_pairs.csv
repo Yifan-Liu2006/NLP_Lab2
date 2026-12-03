@@ -1,0 +1,17 @@
+﻿model,run_id,true_label,pred_label,count
+nb,nb_count_chi2_k20000_s42_test,家居,房产,135
+nb,nb_count_chi2_k20000_s42_test,房产,财经,47
+nb,nb_count_chi2_k20000_s42_test,教育,科技,37
+nb,nb_count_chi2_k20000_s42_test,房产,时政,36
+nb,nb_count_chi2_k20000_s42_test,家居,时政,24
+nb,nb_count_chi2_k20000_s42_test,时政,房产,21
+nb,nb_count_chi2_k20000_s42_test,房产,家居,20
+nb,nb_count_chi2_k20000_s42_test,家居,时尚,19
+dt,dt_count_frequency_k5000_s42_test,家居,时政,121
+dt,dt_count_frequency_k5000_s42_test,教育,时政,107
+dt,dt_count_frequency_k5000_s42_test,家居,时尚,85
+dt,dt_count_frequency_k5000_s42_test,家居,科技,74
+dt,dt_count_frequency_k5000_s42_test,家居,财经,73
+dt,dt_count_frequency_k5000_s42_test,时政,教育,56
+dt,dt_count_frequency_k5000_s42_test,时政,科技,43
+dt,dt_count_frequency_k5000_s42_test,时政,财经,42

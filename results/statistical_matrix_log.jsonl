@@ -1,0 +1,85 @@
+{"time": "2026-12-03T02:24:36.876932+00:00", "event": "start", "stages": ["baseline"], "force": false, "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467"}
+{"time": "2026-12-03T02:24:36.877932+00:00", "event": "stage_start", "stage": "baseline"}
+{"time": "2026-12-03T02:24:51.141844+00:00", "event": "baseline_done", "model_id": "nb_count_full_default", "val_macro_f1": 0.9359067375427781, "val_accuracy": 0.937625754527163, "candidate_features": 180934, "fit_seconds": 0.19462840000051074, "wall_seconds": 14.262127400026657}
+{"time": "2026-12-03T02:25:00.828801+00:00", "event": "baseline_done", "model_id": "nb_tfidf_full_default", "val_macro_f1": 0.8879044986967145, "val_accuracy": 0.9020120724346077, "candidate_features": 180934, "fit_seconds": 0.19370660002459772, "wall_seconds": 9.686660999985179}
+{"time": "2026-12-03T02:26:09.628932+00:00", "event": "baseline_done", "model_id": "dt_count_full_default", "val_macro_f1": 0.8442420228492354, "val_accuracy": 0.8501006036217303, "candidate_features": 180934, "fit_seconds": 67.77331930000219, "wall_seconds": 68.79853649999131}
+{"time": "2026-12-03T02:27:39.641877+00:00", "event": "baseline_done", "model_id": "dt_tfidf_full_default", "val_macro_f1": 0.8480776619603188, "val_accuracy": 0.8525150905432596, "candidate_features": 180934, "fit_seconds": 88.94602719999966, "wall_seconds": 90.01133899998968}
+{"time": "2026-12-03T02:27:39.642940+00:00", "event": "representation_selected", "table": [{"representation": "count", "best_val_macro_f1": 0.9359067375427781}, {"representation": "tfidf", "best_val_macro_f1": 0.8879044986967145}], "selected": "count"}
+{"time": "2026-12-03T02:27:39.642940+00:00", "event": "stage_end", "stage": "baseline", "wall_seconds": 182.76588510000147}
+{"time": "2026-12-03T02:27:39.643931+00:00", "event": "done"}
+{"time": "2026-12-03T02:27:49.284037+00:00", "event": "start", "stages": ["baseline", "search", "ablation", "extras", "learning", "test", "collect"], "force": false, "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467"}
+{"time": "2026-12-03T02:27:49.285036+00:00", "event": "stage_start", "stage": "baseline"}
+{"time": "2026-12-03T02:27:49.294594+00:00", "event": "baseline_done", "model_id": "nb_count_full_default", "val_macro_f1": 0.9359067375427781, "val_accuracy": 0.937625754527163, "candidate_features": 180934, "fit_seconds": 0.19462840000051074, "wall_seconds": 0.009303600003477186}
+{"time": "2026-12-03T02:27:49.306375+00:00", "event": "baseline_done", "model_id": "nb_tfidf_full_default", "val_macro_f1": 0.8879044986967145, "val_accuracy": 0.9020120724346077, "candidate_features": 180934, "fit_seconds": 0.19370660002459772, "wall_seconds": 0.010035700019216165}
+{"time": "2026-12-03T02:27:49.315490+00:00", "event": "baseline_done", "model_id": "dt_count_full_default", "val_macro_f1": 0.8442420228492354, "val_accuracy": 0.8501006036217303, "candidate_features": 180934, "fit_seconds": 67.77331930000219, "wall_seconds": 0.008383100008359179}
+{"time": "2026-12-03T02:27:49.324756+00:00", "event": "baseline_done", "model_id": "dt_tfidf_full_default", "val_macro_f1": 0.8480776619603188, "val_accuracy": 0.8525150905432596, "candidate_features": 180934, "fit_seconds": 88.94602719999966, "wall_seconds": 0.008656499994685873}
+{"time": "2026-12-03T02:27:49.325757+00:00", "event": "representation_selected", "table": [{"representation": "count", "best_val_macro_f1": 0.9359067375427781}, {"representation": "tfidf", "best_val_macro_f1": 0.8879044986967145}], "selected": "count"}
+{"time": "2026-12-03T02:27:49.332804+00:00", "event": "stage_end", "stage": "baseline", "wall_seconds": 0.0486813000170514}
+{"time": "2026-12-03T02:27:49.334008+00:00", "event": "stage_start", "stage": "search"}
+{"time": "2026-12-03T02:28:03.108031+00:00", "event": "search_point_done", "model_id": "search_nb_alpha0.1", "val_macro_f1": 0.9455477521237163}
+{"time": "2026-12-03T02:28:04.424781+00:00", "event": "search_point_done", "model_id": "search_nb_alpha0.3", "val_macro_f1": 0.944268887498172}
+{"time": "2026-12-03T02:28:05.756599+00:00", "event": "search_point_done", "model_id": "search_nb_alpha0.5", "val_macro_f1": 0.9416894476505965}
+{"time": "2026-12-03T02:28:07.087795+00:00", "event": "search_point_done", "model_id": "search_nb_alpha1", "val_macro_f1": 0.9359067375427781}
+{"time": "2026-12-03T02:28:08.388670+00:00", "event": "search_point_done", "model_id": "search_nb_alpha2", "val_macro_f1": 0.9199965592371534}
+{"time": "2026-12-03T02:28:40.500328+00:00", "event": "search_point_done", "model_id": "search_dt_d20_l1", "val_macro_f1": 0.7466679504874209}
+{"time": "2026-12-03T02:29:10.781891+00:00", "event": "search_point_done", "model_id": "search_dt_d20_l2", "val_macro_f1": 0.7333543188396836}
+{"time": "2026-12-03T02:29:38.338023+00:00", "event": "search_point_done", "model_id": "search_dt_d20_l5", "val_macro_f1": 0.7313426561842074}
+{"time": "2026-12-03T02:30:37.223585+00:00", "event": "search_point_done", "model_id": "search_dt_d40_l1", "val_macro_f1": 0.8181870999782136}
+{"time": "2026-12-03T02:31:31.336639+00:00", "event": "search_point_done", "model_id": "search_dt_d40_l2", "val_macro_f1": 0.8077639067698161}
+{"time": "2026-12-03T02:32:17.705995+00:00", "event": "search_point_done", "model_id": "search_dt_d40_l5", "val_macro_f1": 0.8137006084121579}
+{"time": "2026-12-03T02:33:27.398584+00:00", "event": "search_point_done", "model_id": "search_dt_dNone_l1", "val_macro_f1": 0.8442420228492354}
+{"time": "2026-12-03T02:34:30.221781+00:00", "event": "search_point_done", "model_id": "search_dt_dNone_l2", "val_macro_f1": 0.8361086748949166}
+{"time": "2026-12-03T02:35:21.826803+00:00", "event": "search_point_done", "model_id": "search_dt_dNone_l5", "val_macro_f1": 0.8412996684351596}
+{"time": "2026-12-03T02:35:21.826803+00:00", "event": "hyperparameters_frozen", "model": "nb", "model_id": "search_nb_alpha0.1", "hyperparameters": {"alpha": 0.1, "fit_prior": true}, "val_macro_f1": 0.9455477521237163}
+{"time": "2026-12-03T02:35:21.826803+00:00", "event": "hyperparameters_frozen", "model": "dt", "model_id": "search_dt_dNone_l1", "hyperparameters": {"criterion": "gini", "max_depth": null, "min_samples_leaf": 1, "min_samples_split": 2, "random_state": 42}, "val_macro_f1": 0.8442420228492354}
+{"time": "2026-12-03T02:35:21.828810+00:00", "event": "stage_end", "stage": "search", "wall_seconds": 452.4953013000195}
+{"time": "2026-12-03T02:35:21.829805+00:00", "event": "stage_start", "stage": "ablation"}
+{"time": "2026-12-03T02:35:24.944885+00:00", "event": "ablation_done", "model_id": "nb_count_full", "selection": "none", "val_macro_f1": 0.9455477521237163}
+{"time": "2026-12-03T02:35:31.925676+00:00", "event": "ablation_done", "model_id": "nb_count_frequency_k2000", "selection": "frequency", "k": 2000, "val_macro_f1": 0.8957607835827094}
+{"time": "2026-12-03T02:35:34.658124+00:00", "event": "ablation_done", "model_id": "nb_count_frequency_k5000", "selection": "frequency", "k": 5000, "val_macro_f1": 0.9275834103797969}
+{"time": "2026-12-03T02:35:37.308872+00:00", "event": "ablation_done", "model_id": "nb_count_frequency_k10000", "selection": "frequency", "k": 10000, "val_macro_f1": 0.9394363166515897}
+{"time": "2026-12-03T02:35:39.983852+00:00", "event": "ablation_done", "model_id": "nb_count_frequency_k20000", "selection": "frequency", "k": 20000, "val_macro_f1": 0.9423935366143367}
+{"time": "2026-12-03T02:35:42.993224+00:00", "event": "ablation_done", "model_id": "nb_count_chi2_k2000", "selection": "chi2", "k": 2000, "val_macro_f1": 0.9327731695823782}
+{"time": "2026-12-03T02:35:45.975260+00:00", "event": "ablation_done", "model_id": "nb_count_chi2_k5000", "selection": "chi2", "k": 5000, "val_macro_f1": 0.9467618664162233}
+{"time": "2026-12-03T02:35:48.995166+00:00", "event": "ablation_done", "model_id": "nb_count_chi2_k10000", "selection": "chi2", "k": 10000, "val_macro_f1": 0.9477394773372693}
+{"time": "2026-12-03T02:35:52.099039+00:00", "event": "ablation_done", "model_id": "nb_count_chi2_k20000", "selection": "chi2", "k": 20000, "val_macro_f1": 0.9482891224350327}
+{"time": "2026-12-03T02:37:07.453700+00:00", "event": "ablation_done", "model_id": "dt_count_full", "selection": "none", "val_macro_f1": 0.8442420228492354}
+{"time": "2026-12-03T02:37:38.390345+00:00", "event": "ablation_done", "model_id": "dt_count_frequency_k2000", "selection": "frequency", "k": 2000, "val_macro_f1": 0.8302116387534285}
+{"time": "2026-12-03T02:38:14.251536+00:00", "event": "ablation_done", "model_id": "dt_count_frequency_k5000", "selection": "frequency", "k": 5000, "val_macro_f1": 0.850481763223726}
+{"time": "2026-12-03T02:38:55.592491+00:00", "event": "ablation_done", "model_id": "dt_count_frequency_k10000", "selection": "frequency", "k": 10000, "val_macro_f1": 0.845562074599659}
+{"time": "2026-12-03T02:39:41.910522+00:00", "event": "ablation_done", "model_id": "dt_count_frequency_k20000", "selection": "frequency", "k": 20000, "val_macro_f1": 0.8466369595930006}
+{"time": "2026-12-03T02:40:03.899152+00:00", "event": "ablation_done", "model_id": "dt_count_chi2_k2000", "selection": "chi2", "k": 2000, "val_macro_f1": 0.8359105121833779}
+{"time": "2026-12-03T02:40:34.428056+00:00", "event": "ablation_done", "model_id": "dt_count_chi2_k5000", "selection": "chi2", "k": 5000, "val_macro_f1": 0.8483208174165279}
+{"time": "2026-12-03T02:41:10.703732+00:00", "event": "ablation_done", "model_id": "dt_count_chi2_k10000", "selection": "chi2", "k": 10000, "val_macro_f1": 0.8446547592704807}
+{"time": "2026-12-03T02:41:53.507681+00:00", "event": "ablation_done", "model_id": "dt_count_chi2_k20000", "selection": "chi2", "k": 20000, "val_macro_f1": 0.8439804650418997}
+{"time": "2026-12-03T02:41:53.508682+00:00", "event": "stage_end", "stage": "ablation", "wall_seconds": 391.67956970000523}
+{"time": "2026-12-03T02:41:53.508682+00:00", "event": "stage_start", "stage": "extras"}
+{"time": "2026-12-03T02:41:56.441532+00:00", "event": "extra_filter_done", "model_id": "nb_count_f_classif_k5000", "selection": "f_classif", "val_macro_f1": 0.9196486032029677}
+{"time": "2026-12-03T02:42:03.824999+00:00", "event": "extra_filter_done", "model_id": "nb_count_doc_freq_k5000", "selection": "doc_freq", "val_macro_f1": 0.9182332116423367}
+{"time": "2026-12-03T02:42:35.281813+00:00", "event": "extra_filter_done", "model_id": "dt_count_f_classif_k5000", "selection": "f_classif", "val_macro_f1": 0.845097205045436}
+{"time": "2026-12-03T02:43:12.146410+00:00", "event": "extra_filter_done", "model_id": "dt_count_doc_freq_k5000", "selection": "doc_freq", "val_macro_f1": 0.8471416267465435}
+{"time": "2026-12-03T02:43:12.148417+00:00", "event": "stage_end", "stage": "extras", "wall_seconds": 78.63936889998149}
+{"time": "2026-12-03T02:43:12.148417+00:00", "event": "stage_start", "stage": "learning"}
+{"time": "2026-12-03T02:43:12.163938+00:00", "event": "learning_curve_base", "model": "nb", "model_id": "nb_count_chi2_k20000", "val_macro_f1": 0.9482891224350327}
+{"time": "2026-12-03T02:43:21.444031+00:00", "event": "learning_curve_done", "model_id": "nb_count_chi2_k20000_train10", "fraction": 0.1, "training_samples": 4960, "val_macro_f1": 0.929245498832105}
+{"time": "2026-12-03T02:43:32.154866+00:00", "event": "learning_curve_done", "model_id": "nb_count_chi2_k20000_train30", "fraction": 0.3, "training_samples": 14888, "val_macro_f1": 0.941604086834403}
+{"time": "2026-12-03T02:43:32.161855+00:00", "event": "learning_curve_base", "model": "dt", "model_id": "dt_count_frequency_k5000", "val_macro_f1": 0.850481763223726}
+{"time": "2026-12-03T02:43:35.805403+00:00", "event": "learning_curve_done", "model_id": "dt_count_frequency_k5000_train10", "fraction": 0.1, "training_samples": 4960, "val_macro_f1": 0.7307585185489038}
+{"time": "2026-12-03T02:43:44.385265+00:00", "event": "learning_curve_done", "model_id": "dt_count_frequency_k5000_train30", "fraction": 0.3, "training_samples": 14888, "val_macro_f1": 0.8000315840302734}
+{"time": "2026-12-03T02:43:44.387266+00:00", "event": "stage_end", "stage": "learning", "wall_seconds": 32.23880520000239}
+{"time": "2026-12-03T02:43:44.388268+00:00", "event": "stage_start", "stage": "test"}
+{"time": "2026-12-03T02:43:44.719113+00:00", "event": "test_evaluation_done", "evaluated": 0}
+{"time": "2026-12-03T02:43:44.719113+00:00", "event": "stage_end", "stage": "test", "wall_seconds": 0.3315063999907579}
+{"time": "2026-12-03T02:43:44.720109+00:00", "event": "stage_start", "stage": "collect"}
+{"time": "2026-12-03T02:43:45.983700+00:00", "event": "shared_runs_collected", "runs": 56}
+{"time": "2026-12-03T02:43:46.019811+00:00", "event": "registry_written", "path": "D:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\results\\experiment_registry_A.csv"}
+{"time": "2026-12-03T02:43:47.864585+00:00", "event": "summary_written", "path": "D:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\results\\summary.csv"}
+{"time": "2026-12-03T02:43:47.864585+00:00", "event": "stage_end", "stage": "collect", "wall_seconds": 3.144976500014309}
+{"time": "2026-12-03T02:43:47.864585+00:00", "event": "done"}
+{"time": "2026-12-03T02:53:55.323073+00:00", "event": "start", "stages": ["collect"], "force": false, "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467"}
+{"time": "2026-12-03T02:53:55.324072+00:00", "event": "stage_start", "stage": "collect"}
+{"time": "2026-12-03T02:53:55.546051+00:00", "event": "shared_runs_collected", "runs": 60}
+{"time": "2026-12-03T02:53:55.573877+00:00", "event": "registry_written", "path": "D:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\results\\experiment_registry_A.csv"}
+{"time": "2026-12-03T02:53:56.032630+00:00", "event": "summary_written", "path": "D:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\results\\summary.csv"}
+{"time": "2026-12-03T02:53:56.032630+00:00", "event": "stage_end", "stage": "collect", "wall_seconds": 0.7091364999942016}
+{"time": "2026-12-03T02:53:56.032630+00:00", "event": "done"}

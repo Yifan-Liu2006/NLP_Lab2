@@ -1,0 +1,30 @@
+{
+  "owner": "A",
+  "experiment_id": "A07",
+  "model_id": "search_nb_alpha0.1",
+  "description": "超参数搜索点：MultinomialNB alpha=0.1，count，无筛选",
+  "model_family": "MultinomialNB",
+  "training_fraction": 1.0,
+  "representation": "count",
+  "input_representation": "CountVectorizer over public jieba tokens (min_df=2, no lowercase, no re-tokenization)",
+  "min_df": 2,
+  "feature_selection": null,
+  "feature_count": null,
+  "record_selected_terms": false,
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "embedding_source": null,
+  "embedding_dimension": null,
+  "embedding_trainable": null,
+  "max_tokens": null,
+  "truncation": null,
+  "pretrained_model_revision": null,
+  "hyperparameters": {
+    "alpha": 0.1,
+    "fit_prior": true
+  },
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": null,
+  "seed_policy": "deterministic model; seed 42 recorded by evaluate.py",
+  "external_resources": [],
+  "search_space": "alpha in {0.1, 0.3, 0.5, 1.0, 2.0}"
+}

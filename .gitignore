@@ -9,4 +9,5 @@ results/runs/
 results/smoke/
 artifacts/
 results/predictions/
+results/feature_selection/
 文本分类（新闻语料）

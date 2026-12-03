@@ -1,0 +1,9 @@
+﻿model,selection,feature_count,actual_features,val_macro_f1,test_macro_f1,config,fit_seconds,model_bytes
+nb,chi2,5000,5000,0.946762,0.937419,configs/statistical/nb_count_chi2_k5000.json,0.049,800808
+nb,doc_freq,5000,5000,0.918233,0.915456,configs/statistical/nb_count_doc_freq_k5000.json,0.061,800808
+nb,f_classif,5000,5000,0.919649,0.922651,configs/statistical/nb_count_f_classif_k5000.json,0.055,800808
+nb,frequency,5000,5000,0.927583,0.923367,configs/statistical/nb_count_frequency_k5000.json,0.06,800808
+dt,chi2,5000,5000,0.848321,0.875303,configs/statistical/dt_count_chi2_k5000.json,27.355,763101
+dt,doc_freq,5000,5000,0.847142,0.875499,configs/statistical/dt_count_doc_freq_k5000.json,34.215,772893
+dt,f_classif,5000,5000,0.845097,0.878849,configs/statistical/dt_count_f_classif_k5000.json,28.621,778653
+dt,frequency,5000,5000,0.850482,0.877318,configs/statistical/dt_count_frequency_k5000.json,33.274,768285

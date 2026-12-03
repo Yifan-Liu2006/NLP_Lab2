@@ -1,0 +1,30 @@
+{
+  "owner": "A",
+  "experiment_id": "A05",
+  "model_id": "nb_count_frequency_k2000",
+  "description": "MultinomialNB 冻结超参数 + count + frequency_topk K=2000",
+  "model_family": "MultinomialNB",
+  "training_fraction": 1.0,
+  "representation": "count",
+  "input_representation": "CountVectorizer over public jieba tokens (min_df=2, no lowercase, no re-tokenization)",
+  "min_df": 2,
+  "feature_selection": "frequency",
+  "feature_count": 2000,
+  "record_selected_terms": false,
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "embedding_source": null,
+  "embedding_dimension": null,
+  "embedding_trainable": null,
+  "max_tokens": null,
+  "truncation": null,
+  "pretrained_model_revision": null,
+  "hyperparameters": {
+    "alpha": 0.1,
+    "fit_prior": true
+  },
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": null,
+  "seed_policy": "deterministic model; seed 42 recorded by evaluate.py",
+  "external_resources": [],
+  "search_space": "{\"alpha\": 0.1, \"fit_prior\": true}; single frozen setting"
+}

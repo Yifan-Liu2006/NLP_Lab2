@@ -1,0 +1,55 @@
+{
+  "vocabulary_size_including_specials": 50002,
+  "training_distinct_tokens": 359037,
+  "default_max_tokens": 512,
+  "splits": {
+    "train": {
+      "word_lengths": {
+        "count": 49638,
+        "min": 4,
+        "max": 16132,
+        "mean": 526.5404931705548,
+        "p25": 197,
+        "p50": 393,
+        "p75": 665,
+        "p95": 1484,
+        "p99": 2551
+      },
+      "oov_token_ratio": 0.03905248374327667,
+      "truncated_samples": 18547,
+      "truncated_sample_ratio": 0.37364519118417344
+    },
+    "val": {
+      "word_lengths": {
+        "count": 4970,
+        "min": 8,
+        "max": 5593,
+        "mean": 475.75311871227365,
+        "p25": 205,
+        "p50": 344,
+        "p75": 584,
+        "p95": 1343,
+        "p99": 2179
+      },
+      "oov_token_ratio": 0.061790413420551464,
+      "truncated_samples": 1523,
+      "truncated_sample_ratio": 0.3064386317907445
+    },
+    "test": {
+      "word_lengths": {
+        "count": 9952,
+        "min": 7,
+        "max": 9171,
+        "mean": 556.3278737942122,
+        "p25": 240,
+        "p50": 417,
+        "p75": 673,
+        "p95": 1506,
+        "p99": 2573
+      },
+      "oov_token_ratio": 0.044544686922871994,
+      "truncated_samples": 3863,
+      "truncated_sample_ratio": 0.38816318327974275
+    }
+  }
+}

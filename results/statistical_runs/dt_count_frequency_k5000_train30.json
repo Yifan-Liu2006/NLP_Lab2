@@ -1,0 +1,149 @@
+{
+  "model_id": "dt_count_frequency_k5000_train30",
+  "experiment_id": "A08",
+  "config": "configs\\statistical\\dt_count_frequency_k5000_train30.json",
+  "config_sha256": "6c14803a014211ad9cb184bd2a50d09d78d65e90f0737756f3994048fbf7ec1c",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "training_fraction": 0.3,
+  "training_samples": 14888,
+  "split_samples": {
+    "train": 49638,
+    "val": 4970,
+    "test": 9952
+  },
+  "candidate_features": 96714,
+  "selection": {
+    "selection": "frequency",
+    "candidate_features": 96714,
+    "requested_feature_count": 5000,
+    "actual_feature_count": 5000,
+    "truncated": false
+  },
+  "selected_terms_sha256": "9efcc76b51544a08c5aadf77ab3ba5ce8ae963cbea35fa13a4faed1df2fc84c5",
+  "model_bytes": 293373,
+  "timings": {
+    "vectorize_seconds": 2.453151399997296,
+    "select_seconds": 1.2886368999897968,
+    "fit_seconds": 4.92005529999733,
+    "predict_val_seconds": 0.6007311999856029,
+    "predict_test_seconds": 1.3023325000249315
+  },
+  "total_seconds": 8.275416199991014,
+  "importance": {
+    "kind": "decision_tree_feature_importance_top20",
+    "depth": 64,
+    "leaves": 1015,
+    "nonzero_importance_features": 700,
+    "top_features": [
+      {
+        "term": "体育讯",
+        "importance": 0.09230181479363128
+      },
+      {
+        "term": "我要",
+        "importance": 0.08999154866775458
+      },
+      {
+        "term": "游戏",
+        "importance": 0.07590450548731023
+      },
+      {
+        "term": "电影",
+        "importance": 0.07117659227410525
+      },
+      {
+        "term": "基金",
+        "importance": 0.051436117415208635
+      },
+      {
+        "term": "留学",
+        "importance": 0.05058758604278756
+      },
+      {
+        "term": "日电",
+        "importance": 0.04470314105150726
+      },
+      {
+        "term": "科技",
+        "importance": 0.04151998581582723
+      },
+      {
+        "term": "图",
+        "importance": 0.039053336877393305
+      },
+      {
+        "term": "组图",
+        "importance": 0.030549431243861364
+      },
+      {
+        "term": ":",
+        "importance": 0.020695623173273343
+      },
+      {
+        "term": "银行",
+        "importance": 0.01896346708716407
+      },
+      {
+        "term": "。",
+        "importance": 0.01701993460386972
+      },
+      {
+        "term": "评论",
+        "importance": 0.01592937527915562
+      },
+      {
+        "term": "英寸",
+        "importance": 0.012921829465112137
+      },
+      {
+        "term": "搭配",
+        "importance": 0.011233640059013606
+      },
+      {
+        "term": "讯",
+        "importance": 0.010219978069486125
+      },
+      {
+        "term": "学生",
+        "importance": 0.00971354272492878
+      },
+      {
+        "term": "球队",
+        "importance": 0.009577043537057172
+      },
+      {
+        "term": "玩家",
+        "importance": 0.008968395696865535
+      }
+    ]
+  },
+  "predictions": {
+    "val": {
+      "path": "results\\predictions\\dt_count_frequency_k5000_train30_val.csv",
+      "sha256": "af5a39e8576bb0db0167b0d7caf62d47c4958a25001f62a0d054e5cc83734d9b",
+      "rows": 4970,
+      "predict_seconds": 0.6007311999856029
+    },
+    "test": {
+      "path": "results\\predictions\\dt_count_frequency_k5000_train30_test.csv",
+      "sha256": "78dc6a8fd91950ea2de41013411f61d47dcebf81d4261863d0660dc20f1fc94f",
+      "rows": 9952,
+      "predict_seconds": 1.3023325000249315
+    }
+  },
+  "seed": 42,
+  "python_version": "3.12.7",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "jieba": "0.42.1"
+  },
+  "created_at_utc": "2026-12-03T02:43:44.092113+00:00",
+  "command": [
+    "scripts/run_statistical_matrix.py",
+    "--stage",
+    "all"
+  ]
+}

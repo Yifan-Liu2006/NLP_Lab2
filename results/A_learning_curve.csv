@@ -1,0 +1,7 @@
+﻿model,config_label,config,fraction,training_samples,candidate_features,actual_features,val_macro_f1
+nb,最优筛选配置,nb_count_chi2_k20000_train10,0.1,4960,51664,20000,0.929245
+nb,最优筛选配置,nb_count_chi2_k20000_train30,0.3,14888,96714,20000,0.941604
+nb,最优筛选配置,nb_count_chi2_k20000,1.0,49638,180934,20000,0.948289
+dt,最优筛选配置,dt_count_frequency_k5000_train10,0.1,4960,51664,5000,0.730759
+dt,最优筛选配置,dt_count_frequency_k5000_train30,0.3,14888,96714,5000,0.800032
+dt,最优筛选配置,dt_count_frequency_k5000,1.0,49638,180934,5000,0.850482

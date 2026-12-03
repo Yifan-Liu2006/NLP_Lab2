@@ -1,0 +1,457 @@
+{
+  "representation": "count",
+  "baseline_table": [
+    {
+      "representation": "count",
+      "best_val_macro_f1": 0.9359067375427781
+    },
+    {
+      "representation": "tfidf",
+      "best_val_macro_f1": 0.8879044986967145
+    }
+  ],
+  "baselines": {
+    "nb_count_full_default": {
+      "model": "nb",
+      "representation": "count",
+      "val_macro_f1": 0.9359067375427781
+    },
+    "nb_tfidf_full_default": {
+      "model": "nb",
+      "representation": "tfidf",
+      "val_macro_f1": 0.8879044986967145
+    },
+    "dt_count_full_default": {
+      "model": "dt",
+      "representation": "count",
+      "val_macro_f1": 0.8442420228492354
+    },
+    "dt_tfidf_full_default": {
+      "model": "dt",
+      "representation": "tfidf",
+      "val_macro_f1": 0.8480776619603188
+    }
+  },
+  "frozen": {
+    "nb": {
+      "model_id": "search_nb_alpha0.1",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.9455477521237163
+    },
+    "dt": {
+      "model_id": "search_dt_dNone_l1",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8442420228492354
+    }
+  },
+  "search_table": [
+    {
+      "model": "nb",
+      "model_id": "search_nb_alpha0.1",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.9455477521237163,
+      "fit_seconds": 0.17294079999555834
+    },
+    {
+      "model": "nb",
+      "model_id": "search_nb_alpha0.3",
+      "hyperparameters": {
+        "alpha": 0.3,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.944268887498172,
+      "fit_seconds": 0.17114109999965876
+    },
+    {
+      "model": "nb",
+      "model_id": "search_nb_alpha0.5",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.9416894476505965,
+      "fit_seconds": 0.17248060001293197
+    },
+    {
+      "model": "nb",
+      "model_id": "search_nb_alpha1",
+      "hyperparameters": {
+        "alpha": 1.0,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.9359067375427781,
+      "fit_seconds": 0.1808080000046175
+    },
+    {
+      "model": "nb",
+      "model_id": "search_nb_alpha2",
+      "hyperparameters": {
+        "alpha": 2.0,
+        "fit_prior": true
+      },
+      "val_macro_f1": 0.9199965592371534,
+      "fit_seconds": 0.1677075000188779
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d20_l1",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.7466679504874209,
+      "fit_seconds": 31.038319999992382
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d20_l2",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.7333543188396836,
+      "fit_seconds": 29.278050100023393
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d20_l5",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.7313426561842074,
+      "fit_seconds": 26.55261850001989
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d40_l1",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 40,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8181870999782136,
+      "fit_seconds": 57.34524729999248
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d40_l2",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 40,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8077639067698161,
+      "fit_seconds": 53.0917101999803
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_d40_l5",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 40,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8137006084121579,
+      "fit_seconds": 45.38170880000689
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_dNone_l1",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8442420228492354,
+      "fit_seconds": 68.69266699999571
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_dNone_l2",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8361086748949166,
+      "fit_seconds": 61.786615399993025
+    },
+    {
+      "model": "dt",
+      "model_id": "search_dt_dNone_l5",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "random_state": 42
+      },
+      "val_macro_f1": 0.8412996684351596,
+      "fit_seconds": 50.61244500000612
+    }
+  ],
+  "ablation_table": {
+    "nb": [
+      {
+        "model_id": "nb_count_full",
+        "selection": "none",
+        "k": "",
+        "val_macro_f1": 0.9455477521237163,
+        "val_accuracy": 0.9464788732394366,
+        "actual_features": 180934,
+        "fit_seconds": 0.17255019998992793
+      },
+      {
+        "model_id": "nb_count_frequency_k2000",
+        "selection": "frequency",
+        "k": 2000,
+        "val_macro_f1": 0.8957607835827094,
+        "val_accuracy": 0.8975855130784708,
+        "actual_features": 2000,
+        "fit_seconds": 0.047258100006729364
+      },
+      {
+        "model_id": "nb_count_frequency_k5000",
+        "selection": "frequency",
+        "k": 5000,
+        "val_macro_f1": 0.9275834103797969,
+        "val_accuracy": 0.9289738430583501,
+        "actual_features": 5000,
+        "fit_seconds": 0.06001549999928102
+      },
+      {
+        "model_id": "nb_count_frequency_k10000",
+        "selection": "frequency",
+        "k": 10000,
+        "val_macro_f1": 0.9394363166515897,
+        "val_accuracy": 0.9404426559356137,
+        "actual_features": 10000,
+        "fit_seconds": 0.06931150000309572
+      },
+      {
+        "model_id": "nb_count_frequency_k20000",
+        "selection": "frequency",
+        "k": 20000,
+        "val_macro_f1": 0.9423935366143367,
+        "val_accuracy": 0.9434607645875251,
+        "actual_features": 20000,
+        "fit_seconds": 0.08137649999116547
+      },
+      {
+        "model_id": "nb_count_chi2_k2000",
+        "selection": "chi2",
+        "k": 2000,
+        "val_macro_f1": 0.9327731695823782,
+        "val_accuracy": 0.9336016096579477,
+        "actual_features": 2000,
+        "fit_seconds": 0.03661979999742471
+      },
+      {
+        "model_id": "nb_count_chi2_k5000",
+        "selection": "chi2",
+        "k": 5000,
+        "val_macro_f1": 0.9467618664162233,
+        "val_accuracy": 0.9474849094567405,
+        "actual_features": 5000,
+        "fit_seconds": 0.048693699995055795
+      },
+      {
+        "model_id": "nb_count_chi2_k10000",
+        "selection": "chi2",
+        "k": 10000,
+        "val_macro_f1": 0.9477394773372693,
+        "val_accuracy": 0.9484909456740442,
+        "actual_features": 10000,
+        "fit_seconds": 0.060370299994247034
+      },
+      {
+        "model_id": "nb_count_chi2_k20000",
+        "selection": "chi2",
+        "k": 20000,
+        "val_macro_f1": 0.9482891224350327,
+        "val_accuracy": 0.9490945674044265,
+        "actual_features": 20000,
+        "fit_seconds": 0.0856855999736581
+      }
+    ],
+    "dt": [
+      {
+        "model_id": "dt_count_full",
+        "selection": "none",
+        "k": "",
+        "val_macro_f1": 0.8442420228492354,
+        "val_accuracy": 0.8501006036217303,
+        "actual_features": 180934,
+        "fit_seconds": 72.27291580001474
+      },
+      {
+        "model_id": "dt_count_frequency_k2000",
+        "selection": "frequency",
+        "k": 2000,
+        "val_macro_f1": 0.8302116387534285,
+        "val_accuracy": 0.8362173038229376,
+        "actual_features": 2000,
+        "fit_seconds": 28.197181600000476
+      },
+      {
+        "model_id": "dt_count_frequency_k5000",
+        "selection": "frequency",
+        "k": 5000,
+        "val_macro_f1": 0.850481763223726,
+        "val_accuracy": 0.8557344064386317,
+        "actual_features": 5000,
+        "fit_seconds": 33.274419299996225
+      },
+      {
+        "model_id": "dt_count_frequency_k10000",
+        "selection": "frequency",
+        "k": 10000,
+        "val_macro_f1": 0.845562074599659,
+        "val_accuracy": 0.852917505030181,
+        "actual_features": 10000,
+        "fit_seconds": 38.609915000008186
+      },
+      {
+        "model_id": "dt_count_frequency_k20000",
+        "selection": "frequency",
+        "k": 20000,
+        "val_macro_f1": 0.8466369595930006,
+        "val_accuracy": 0.8525150905432596,
+        "actual_features": 20000,
+        "fit_seconds": 43.773452699999325
+      },
+      {
+        "model_id": "dt_count_chi2_k2000",
+        "selection": "chi2",
+        "k": 2000,
+        "val_macro_f1": 0.8359105121833779,
+        "val_accuracy": 0.8430583501006036,
+        "actual_features": 2000,
+        "fit_seconds": 18.923717199999373
+      },
+      {
+        "model_id": "dt_count_chi2_k5000",
+        "selection": "chi2",
+        "k": 5000,
+        "val_macro_f1": 0.8483208174165279,
+        "val_accuracy": 0.8539235412474849,
+        "actual_features": 5000,
+        "fit_seconds": 27.355025900003966
+      },
+      {
+        "model_id": "dt_count_chi2_k10000",
+        "selection": "chi2",
+        "k": 10000,
+        "val_macro_f1": 0.8446547592704807,
+        "val_accuracy": 0.8507042253521127,
+        "actual_features": 10000,
+        "fit_seconds": 33.34571909997612
+      },
+      {
+        "model_id": "dt_count_chi2_k20000",
+        "selection": "chi2",
+        "k": 20000,
+        "val_macro_f1": 0.8439804650418997,
+        "val_accuracy": 0.8505030181086519,
+        "actual_features": 20000,
+        "fit_seconds": 39.89017659999081
+      }
+    ]
+  },
+  "extra_table": [
+    {
+      "model_id": "nb_count_f_classif_k5000",
+      "model": "nb",
+      "selection": "f_classif",
+      "val_macro_f1": 0.9196486032029677,
+      "actual_features": 5000
+    },
+    {
+      "model_id": "nb_count_doc_freq_k5000",
+      "model": "nb",
+      "selection": "doc_freq",
+      "val_macro_f1": 0.9182332116423367,
+      "actual_features": 5000
+    },
+    {
+      "model_id": "dt_count_f_classif_k5000",
+      "model": "dt",
+      "selection": "f_classif",
+      "val_macro_f1": 0.845097205045436,
+      "actual_features": 5000
+    },
+    {
+      "model_id": "dt_count_doc_freq_k5000",
+      "model": "dt",
+      "selection": "doc_freq",
+      "val_macro_f1": 0.8471416267465435,
+      "actual_features": 5000
+    }
+  ],
+  "learning_table": [
+    {
+      "model_id": "nb_count_chi2_k20000_train10",
+      "base": "nb_count_chi2_k20000",
+      "fraction": 0.1,
+      "training_samples": 4960,
+      "candidate_features": 51664,
+      "val_macro_f1": 0.929245498832105
+    },
+    {
+      "model_id": "nb_count_chi2_k20000_train30",
+      "base": "nb_count_chi2_k20000",
+      "fraction": 0.3,
+      "training_samples": 14888,
+      "candidate_features": 96714,
+      "val_macro_f1": 0.941604086834403
+    },
+    {
+      "model_id": "dt_count_frequency_k5000_train10",
+      "base": "dt_count_frequency_k5000",
+      "fraction": 0.1,
+      "training_samples": 4960,
+      "candidate_features": 51664,
+      "val_macro_f1": 0.7307585185489038
+    },
+    {
+      "model_id": "dt_count_frequency_k5000_train30",
+      "base": "dt_count_frequency_k5000",
+      "fraction": 0.3,
+      "training_samples": 14888,
+      "candidate_features": 96714,
+      "val_macro_f1": 0.8000315840302734
+    }
+  ]
+}

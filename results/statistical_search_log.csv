@@ -1,0 +1,15 @@
+﻿model,search_point,hyperparameters,val_macro_f1,fit_seconds
+nb,search_nb_alpha0.1,"{""alpha"": 0.1, ""fit_prior"": true}",0.9455477521237163,0.17294079999555834
+nb,search_nb_alpha0.3,"{""alpha"": 0.3, ""fit_prior"": true}",0.944268887498172,0.17114109999965876
+nb,search_nb_alpha0.5,"{""alpha"": 0.5, ""fit_prior"": true}",0.9416894476505965,0.17248060001293197
+nb,search_nb_alpha1,"{""alpha"": 1.0, ""fit_prior"": true}",0.9359067375427781,0.1808080000046175
+nb,search_nb_alpha2,"{""alpha"": 2.0, ""fit_prior"": true}",0.9199965592371534,0.1677075000188779
+dt,search_dt_d20_l1,"{""criterion"": ""gini"", ""max_depth"": 20, ""min_samples_leaf"": 1, ""min_samples_split"": 2, ""random_state"": 42}",0.7466679504874209,31.038319999992382
+dt,search_dt_d20_l2,"{""criterion"": ""gini"", ""max_depth"": 20, ""min_samples_leaf"": 2, ""min_samples_split"": 2, ""random_state"": 42}",0.7333543188396836,29.278050100023393
+dt,search_dt_d20_l5,"{""criterion"": ""gini"", ""max_depth"": 20, ""min_samples_leaf"": 5, ""min_samples_split"": 2, ""random_state"": 42}",0.7313426561842074,26.55261850001989
+dt,search_dt_d40_l1,"{""criterion"": ""gini"", ""max_depth"": 40, ""min_samples_leaf"": 1, ""min_samples_split"": 2, ""random_state"": 42}",0.8181870999782136,57.34524729999248
+dt,search_dt_d40_l2,"{""criterion"": ""gini"", ""max_depth"": 40, ""min_samples_leaf"": 2, ""min_samples_split"": 2, ""random_state"": 42}",0.8077639067698161,53.0917101999803
+dt,search_dt_d40_l5,"{""criterion"": ""gini"", ""max_depth"": 40, ""min_samples_leaf"": 5, ""min_samples_split"": 2, ""random_state"": 42}",0.8137006084121579,45.38170880000689
+dt,search_dt_dNone_l1,"{""criterion"": ""gini"", ""max_depth"": null, ""min_samples_leaf"": 1, ""min_samples_split"": 2, ""random_state"": 42}",0.8442420228492354,68.69266699999571
+dt,search_dt_dNone_l2,"{""criterion"": ""gini"", ""max_depth"": null, ""min_samples_leaf"": 2, ""min_samples_split"": 2, ""random_state"": 42}",0.8361086748949166,61.786615399993025
+dt,search_dt_dNone_l5,"{""criterion"": ""gini"", ""max_depth"": null, ""min_samples_leaf"": 5, ""min_samples_split"": 2, ""random_state"": 42}",0.8412996684351596,50.61244500000612

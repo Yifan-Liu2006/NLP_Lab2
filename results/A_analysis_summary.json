@@ -1,0 +1,10 @@
+{
+  "representation": "count",
+  "best_configs": {
+    "nb": "nb_count_chi2_k20000_s42_test",
+    "dt": "dt_count_frequency_k5000_s42_test"
+  },
+  "curve_points": 24,
+  "learning_points": 6,
+  "stability_pairs": 42
+}

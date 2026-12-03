@@ -1,0 +1,11 @@
+{
+  "runs": 74,
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 42,
+  "split_for_interval_plot": "test",
+  "runs_without_per_sample_predictions": 0,
+  "mcnemar_pairs": 39,
+  "mcnemar_pairs_computed": 39,
+  "cross_family_pairs": 14,
+  "note": "跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 scripts/import_b_predictions.py 核对 SHA256、样本覆盖与重算指标）。McNemar 检验的是逐样本对错差异，不直接检验 Macro-F1，也不能评估训练种子方差。"
+}

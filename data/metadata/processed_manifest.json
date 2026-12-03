@@ -1,0 +1,101 @@
+{
+  "protocol": {
+    "protocol_version": "1.0",
+    "source_dir": "文本分类（新闻语料）",
+    "labels": [
+      "体育",
+      "娱乐",
+      "家居",
+      "房产",
+      "教育",
+      "时尚",
+      "时政",
+      "游戏",
+      "科技",
+      "财经"
+    ],
+    "input_field": "原始行中第一个制表符之后的完整文本，不自行拆分标题与正文",
+    "split_policy": "preserve_source_membership",
+    "dedup_priority": [
+      "test",
+      "val",
+      "train"
+    ],
+    "normalization": "NFKC; remove U+200B/U+FEFF; collapse whitespace; strip",
+    "exact_duplicate_key": "SHA256 of normalized text with all whitespace removed",
+    "near_duplicate": {
+      "enabled": true,
+      "minimum_compact_characters": 128,
+      "anchor_characters": 64,
+      "anchors": [
+        "prefix",
+        "middle",
+        "suffix"
+      ],
+      "character_ngram": 5,
+      "minimum_jaccard": 0.95
+    },
+    "conflicting_labels": "quarantine_entire_connected_component",
+    "primary_metric": "macro_f1",
+    "zero_division": 0,
+    "training_seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "subset_seed": 42,
+    "training_fractions": [
+      0.1,
+      0.3,
+      1.0
+    ],
+    "length_bin_upper_bounds": [
+      256,
+      512,
+      1024
+    ],
+    "feature_counts": [
+      2000,
+      5000,
+      10000,
+      20000
+    ],
+    "word_tokenization": {
+      "package": "jieba",
+      "version": "0.42.1",
+      "mode": "accurate",
+      "hmm": true,
+      "user_dictionary": null,
+      "stopwords": false,
+      "keep_punctuation": true,
+      "neural_min_count": 2,
+      "neural_max_words": 50000,
+      "neural_default_max_tokens": 512,
+      "padding_id": 0,
+      "unknown_id": 1
+    },
+    "selection_rule": "validation macro_f1; on ties prefer simpler configuration; never select on test"
+  },
+  "source_sha256": {
+    "cnews.train.txt": "7e8710f786b03f8e7cad7230141446a405757f335d91c2ed64187cfaf30c6330",
+    "cnews.val.txt": "5fe95ea140023c6f5b729adad3e83498a3489c32e61cd7776bb15b20d443025b",
+    "cnews.test.txt": "50eca8f454908c842da883d34e5953df6203685dffe1f3fbfad1d22687d2aad3",
+    "cnews.vocab.txt": "6dca024866474295a0affed5923137422e418ffd1bf9eab24b55be3b09359177"
+  },
+  "implementation_sha256": {
+    "prepare_data.py": "8eedd5251f1ac79a8105568dc0ff8d2eb9f55f0f29269094b42d971c226df4a7",
+    "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+  },
+  "artifacts_sha256": {
+    "train.jsonl": "fd29ff540d5a0de918bbbebcb41c71edbf7d2993e478624ee8373192cf852505",
+    "val.jsonl": "f3b2ca01a28546565e8ad58c0af0751ef8558219102e730deb0fa4326874a79c",
+    "test.jsonl": "18f3663bd60ab5f2661029243b61824eeda890f27debb1d89c13d8d00db29ae7",
+    "label_mapping.json": "d2a86df3a53990581d8fb54d5c43283927efc2e734d63e39c9266a20bc6a9f5b",
+    "removed_samples.csv": "e249780ab181f8bc981bac6ab3d5ff5c5695c98d2afc5f17b2d7aff84f75596f",
+    "invalid_samples.csv": "613cf9da3fd2816f3e55dc9b4a8a051e9270fb22e9b83cdfe2129f6e163a0b65",
+    "near_duplicate_matches.csv": "0850920194afa3361f696e8eac7c3ea88d480c3ed407f8f83aa8c2019abdbd2d",
+    "train_subsets.csv": "3a0ed819684cb8689df1ade804f79e9879dd3f477f17f9814f0b16da24b9a346",
+    "data_report.json": "a3c93fd4cfb139147c21cb04c449cb4ad868fda8de1d21446eda6df7b3026d47"
+  },
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467"
+}
