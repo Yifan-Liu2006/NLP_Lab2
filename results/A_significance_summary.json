@@ -7,5 +7,33 @@
   "mcnemar_pairs": 39,
   "mcnemar_pairs_computed": 39,
   "cross_family_pairs": 14,
-  "note": "跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 scripts/import_b_predictions.py 核对 SHA256、样本覆盖与重算指标）。McNemar 检验的是逐样本对错差异，不直接检验 Macro-F1，也不能评估训练种子方差。"
+  "alpha": 0.05,
+  "p_value_convention": "raw_two_sided_p_value_no_correction",
+  "multiple_testing_correction": "holm_bonferroni_step_down_supplementary",
+  "significant_raw": 31,
+  "significant_holm": 28,
+  "flipped_by_holm": [
+    {
+      "comparison": "frequency_vs_chi2_k2000",
+      "model_a": "dt_count_frequency_k2000",
+      "model_b": "dt_count_chi2_k2000",
+      "p_value": 0.04995277821288452,
+      "p_value_holm": 0.44957500391596067
+    },
+    {
+      "comparison": "frequency_vs_chi2_k20000",
+      "model_a": "dt_count_frequency_k20000",
+      "model_b": "dt_count_chi2_k20000",
+      "p_value": 0.019169411132348598,
+      "p_value_holm": 0.191694111323486
+    },
+    {
+      "comparison": "cross_family_nb_best",
+      "model_a": "nb_count_chi2_k20000",
+      "model_b": "textcnn_fasttext_trainable_d300_l512",
+      "p_value": 0.0048911159355426274,
+      "p_value_holm": 0.0538022752909689
+    }
+  ],
+  "note": "主口径为未校正的原始双侧 p 值，alpha=0.05；正文所有「显著／不显著」按此判定。39 组检验同时给出 Holm–Bonferroni 校正后的 p_value_holm 作为稳健性参考，flipped_by_holm 列出校正后不再显著的项（正文已单独说明）。跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 scripts/import_b_predictions.py 核对 SHA256、样本覆盖与重算指标）。McNemar 检验的是逐样本对错差异，不直接检验 Macro-F1，也不能评估训练种子方差。"
 }

@@ -11,12 +11,19 @@
 2. 配对 McNemar 检验（需要逐样本预测）。
    在同一批测试样本上比较两个模型，统计 discordant 对 b（A 对 B 错）与 c（A 错 B 对），
    用精确二项检验（p=0.5）判断差异显著性。只有 results/runs/<run_id>/scored_predictions.csv
-   存在时才能计算；B 端仅发布了聚合指标与抽样错误案例，因此跨家族的检验会被标记为
-   数据不足，等双方交换逐样本预测后本脚本可直接扩展。
+   存在时才能计算；B 端已交接七组测试集逐样本预测（由 scripts/import_b_predictions.py
+   核验后放入 results/runs/），因此 39 组配对（A 端内部 25 组 + 跨家族 14 组）全部可计算。
+
+显著性判定口径（须与 docs/A端实验记录.md §10.2、report/03 §3.9 保持一致）：
+  * 主口径 = 未经校正的原始双侧 p 值，alpha = 0.05。CSV 的 p_value 保留原始值，
+    正文所有「显著／不显著」一律按此口径判定。
+  * 一次性做 39 组检验会抬高族系错误率，因此另附 Holm–Bonferroni 逐步校正后的
+    p_value_holm 与 significant_holm 作为稳健性参考；校正后翻转的项在正文单独说明。
 
 输出：
   results/A_bootstrap_ci.csv
-  results/A_mcnemar.csv
+  results/A_mcnemar.csv（含 p_value / p_value_holm / significant_raw / significant_holm）
+  results/A_significance_summary.json
   results/figures/A_bootstrap_ci_test.png / .svg
 """
 
@@ -37,6 +44,34 @@ SHARED_ROOT = ROOT / "results" / "shared_runs"
 RUN_ROOT = ROOT / "results" / "runs"
 FIGURE_DIR = ROOT / "results" / "figures"
 METRICS = ("macro_f1", "macro_precision", "macro_recall", "accuracy")
+ALPHA = 0.05
+
+
+def add_multiple_testing_columns(rows, alpha=ALPHA):
+    """保留原始 p 值作为主口径，另附 Holm–Bonferroni 校正结果。
+
+    Holm 逐步法：把 m 个 p 值升序排列，第 k 个（k 从 0 起）乘以 (m-k)，
+    与前面已得到的结果取累积最大值，最后截断到 1 以保证单调不减。
+    这只是对已有检验结果的后处理，不改变 p_value，也不需要重训任何模型。
+    """
+    indexed = [(index, row) for index, row in enumerate(rows) if row.get("status") == "ok"]
+    order = sorted(indexed, key=lambda item: float(item[1]["p_value"]))
+    adjusted = {}
+    running = 0.0
+    for rank, (index, row) in enumerate(order):
+        running = max(running, (len(indexed) - rank) * float(row["p_value"]))
+        adjusted[index] = min(1.0, running)
+    for index, row in enumerate(rows):
+        if index not in adjusted:
+            row["p_value_holm"] = ""
+            row["significant_raw"] = ""
+            row["significant_holm"] = ""
+            continue
+        p_holm = adjusted[index]
+        row["p_value_holm"] = p_holm
+        row["significant_raw"] = float(row["p_value"]) < alpha
+        row["significant_holm"] = p_holm < alpha
+    return rows
 
 
 def read_confusion(path):
@@ -316,6 +351,7 @@ def main():
     write_csv(ROOT / "results" / "A_bootstrap_ci.csv", bootstrap_rows)
 
     mcnemar_rows, missing = mcnemar_all(runs, arguments.split)
+    mcnemar_rows = add_multiple_testing_columns(mcnemar_rows, ALPHA)
     write_csv(ROOT / "results" / "A_mcnemar.csv", mcnemar_rows)
     print(f"McNemar：{len(mcnemar_rows)} 个配对，其中 {missing} 个运行缺少逐样本预测", flush=True)
 
@@ -327,6 +363,13 @@ def main():
     except Exception as error:  # 绘图失败不影响数值结果
         print(f"绘图失败: {error}", flush=True)
 
+    flipped = [
+        {"comparison": row["comparison"], "model_a": row["model_a"],
+         "model_b": row["model_b"], "p_value": float(row["p_value"]),
+         "p_value_holm": row["p_value_holm"]}
+        for row in mcnemar_rows
+        if row.get("significant_raw") is True and row.get("significant_holm") is False
+    ]
     summary = {
         "runs": len(runs),
         "bootstrap_reps": arguments.reps,
@@ -337,7 +380,16 @@ def main():
         "mcnemar_pairs_computed": sum(1 for row in mcnemar_rows if row.get("status") == "ok"),
         "cross_family_pairs": sum(1 for row in mcnemar_rows
                                   if str(row.get("comparison", "")).startswith("cross_family")),
-        "note": ("跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 "
+        "alpha": ALPHA,
+        "p_value_convention": "raw_two_sided_p_value_no_correction",
+        "multiple_testing_correction": "holm_bonferroni_step_down_supplementary",
+        "significant_raw": sum(1 for row in mcnemar_rows if row.get("significant_raw") is True),
+        "significant_holm": sum(1 for row in mcnemar_rows if row.get("significant_holm") is True),
+        "flipped_by_holm": flipped,
+        "note": ("主口径为未校正的原始双侧 p 值，alpha=0.05；正文所有「显著／不显著」按此判定。"
+                 "39 组检验同时给出 Holm–Bonferroni 校正后的 p_value_holm 作为稳健性参考，"
+                 "flipped_by_holm 列出校正后不再显著的项（正文已单独说明）。"
+                 "跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 "
                  "scripts/import_b_predictions.py 核对 SHA256、样本覆盖与重算指标）。"
                  "McNemar 检验的是逐样本对错差异，不直接检验 Macro-F1，也不能评估训练种子方差。"),
     }

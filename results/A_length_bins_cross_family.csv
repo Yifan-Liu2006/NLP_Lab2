@@ -1,0 +1,37 @@
+﻿run_id,model_label,length_bin,samples,classes_present,macro_precision,macro_recall,macro_f1
+nb_count_chi2_k20000_s42_test,NB 卡方 K=20000（A 最优）,1-256,1138,10,0.929002,0.910812,0.911338
+nb_count_chi2_k20000_s42_test,NB 卡方 K=20000（A 最优）,257-512,2052,10,0.945058,0.927447,0.933625
+nb_count_chi2_k20000_s42_test,NB 卡方 K=20000（A 最优）,513-1024,3650,10,0.941154,0.940222,0.939617
+nb_count_chi2_k20000_s42_test,NB 卡方 K=20000（A 最优）,1025+,3112,10,0.940454,0.943548,0.940874
+dt_count_frequency_k5000_s42_test,DT 词频 K=5000（A 最优）,1-256,1138,10,0.843288,0.846033,0.836507
+dt_count_frequency_k5000_s42_test,DT 词频 K=5000（A 最优）,257-512,2052,10,0.887341,0.857508,0.865328
+dt_count_frequency_k5000_s42_test,DT 词频 K=5000（A 最优）,513-1024,3650,10,0.888898,0.887348,0.882329
+dt_count_frequency_k5000_s42_test,DT 词频 K=5000（A 最优）,1025+,3112,10,0.800276,0.864414,0.814313
+textcnn_random_d300_l512_s42_test,TextCNN 随机向量,1-256,1138,10,0.966881,0.955045,0.960434
+textcnn_random_d300_l512_s42_test,TextCNN 随机向量,257-512,2052,10,0.96661,0.955747,0.960127
+textcnn_random_d300_l512_s42_test,TextCNN 随机向量,513-1024,3650,10,0.968283,0.968837,0.96806
+textcnn_random_d300_l512_s42_test,TextCNN 随机向量,1025+,3112,10,0.929176,0.956965,0.941162
+textcnn_fasttext_frozen_d300_l512_s42_test,TextCNN 外部向量冻结,1-256,1138,10,0.910755,0.92153,0.912725
+textcnn_fasttext_frozen_d300_l512_s42_test,TextCNN 外部向量冻结,257-512,2052,10,0.948941,0.941933,0.944964
+textcnn_fasttext_frozen_d300_l512_s42_test,TextCNN 外部向量冻结,513-1024,3650,10,0.949057,0.952109,0.949872
+textcnn_fasttext_frozen_d300_l512_s42_test,TextCNN 外部向量冻结,1025+,3112,10,0.914664,0.949708,0.928419
+textcnn_fasttext_trainable_d300_l512_s42_test,TextCNN 外部向量更新,1-256,1138,10,0.94245,0.941729,0.940967
+textcnn_fasttext_trainable_d300_l512_s42_test,TextCNN 外部向量更新,257-512,2052,10,0.957767,0.948764,0.95088
+textcnn_fasttext_trainable_d300_l512_s42_test,TextCNN 外部向量更新,513-1024,3650,10,0.953241,0.952536,0.951573
+textcnn_fasttext_trainable_d300_l512_s42_test,TextCNN 外部向量更新,1025+,3112,10,0.918962,0.942388,0.928373
+bilstm_random_d300_l512_s42_test,BiLSTM 随机向量,1-256,1138,10,0.968787,0.953691,0.959964
+bilstm_random_d300_l512_s42_test,BiLSTM 随机向量,257-512,2052,10,0.97644,0.962133,0.968242
+bilstm_random_d300_l512_s42_test,BiLSTM 随机向量,513-1024,3650,10,0.968985,0.96959,0.968564
+bilstm_random_d300_l512_s42_test,BiLSTM 随机向量,1025+,3112,10,0.915641,0.956369,0.932439
+bilstm_fasttext_frozen_d300_l512_s42_test,BiLSTM 外部向量冻结,1-256,1138,10,0.936503,0.933464,0.932224
+bilstm_fasttext_frozen_d300_l512_s42_test,BiLSTM 外部向量冻结,257-512,2052,10,0.962468,0.953777,0.956317
+bilstm_fasttext_frozen_d300_l512_s42_test,BiLSTM 外部向量冻结,513-1024,3650,10,0.963644,0.96576,0.964004
+bilstm_fasttext_frozen_d300_l512_s42_test,BiLSTM 外部向量冻结,1025+,3112,10,0.916008,0.943453,0.925418
+bilstm_fasttext_trainable_d300_l512_s42_test,BiLSTM 外部向量更新,1-256,1138,10,0.943582,0.944583,0.942198
+bilstm_fasttext_trainable_d300_l512_s42_test,BiLSTM 外部向量更新,257-512,2052,10,0.973272,0.970135,0.971472
+bilstm_fasttext_trainable_d300_l512_s42_test,BiLSTM 外部向量更新,513-1024,3650,10,0.971246,0.971125,0.970725
+bilstm_fasttext_trainable_d300_l512_s42_test,BiLSTM 外部向量更新,1025+,3112,10,0.947495,0.953937,0.949359
+qwen05_lora_r8_l512_s42_test,Qwen2.5-0.5B LoRA,1-256,1138,10,0.975006,0.968791,0.971164
+qwen05_lora_r8_l512_s42_test,Qwen2.5-0.5B LoRA,257-512,2052,10,0.986287,0.975403,0.980104
+qwen05_lora_r8_l512_s42_test,Qwen2.5-0.5B LoRA,513-1024,3650,10,0.979383,0.979428,0.979235
+qwen05_lora_r8_l512_s42_test,Qwen2.5-0.5B LoRA,1025+,3112,10,0.963254,0.975211,0.968783
