@@ -75,6 +75,46 @@ def replace(paragraph, text):
             run.text = ""
 
 
+def insert_framework(document):
+    # Rebuild only our figure and caption so repeated report updates stay idempotent.
+    for paragraph in list(document.paragraphs):
+        if paragraph.text.startswith("图3-1"):
+            previous = paragraph._p.getprevious()
+            if previous is not None and previous.xpath(".//w:drawing"):
+                previous.getparent().remove(previous)
+            paragraph._p.getparent().remove(paragraph._p)
+    anchor = next(p for p in document.paragraphs
+                  if p.text.startswith(("系统分为数据", "整体流程如图3-1所示")))
+    replace(anchor,
+            "整体流程如图3-1所示。A、B 独立重建的数据版本一致；表示层仅在训练集拟合，"
+            "结果按数据、集合、配置及评测器摘要分组。控制实验固定其余设置，"
+            "横向比较使用验证集选出的配置。")
+    add_framework_after(document, anchor)
+
+
+def add_framework_after(document, anchor):
+    element = OxmlElement("w:p")
+    anchor._p.addnext(element)
+    picture = Paragraph(element, anchor._parent)
+    picture.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    picture.paragraph_format.keep_with_next = True
+    picture.paragraph_format.space_before = Pt(3)
+    picture.paragraph_format.space_after = Pt(0)
+    picture.add_run().add_picture(
+        str(ROOT / "docs/figures/experiment_framework.png"), width=Cm(15.5))
+    properties = picture.runs[0]._r.xpath(".//wp:docPr")[0]
+    properties.set("descr", "中文新闻分类框架：共享数据清洗与划分，统计模型、词级网络和"
+                   "Qwen 三路建模，经验证集选择与模型冻结后统一测试、评测和分析。")
+    caption_element = OxmlElement("w:p")
+    element.addnext(caption_element)
+    caption = Paragraph(caption_element, anchor._parent)
+    caption.add_run("图3-1  中文新闻文本分类实验整体框架（修订流程）")
+    caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    caption.paragraph_format.keep_together = True
+    caption.paragraph_format.space_after = Pt(4)
+    caption.runs[0].font.size = Pt(9)
+
+
 def update():
     path = ROOT / "docs/文本分类实验报告.docx"
     document = Document(path)
@@ -90,7 +130,8 @@ def update():
             raise ValueError(f"Expected one report paragraph: {prefix}")
         replace(matches[0], text)
         if prefix == "def classification_metrics":
-            normal = document.paragraphs[16]
+            normal = next(p for p in document.paragraphs
+                          if p.text.startswith("prepare_data.py 与"))
             old_properties = matches[0]._p.pPr
             if old_properties is not None:
                 matches[0]._p.remove(old_properties)
@@ -137,6 +178,8 @@ def update():
             replace(cell.paragraphs[0], text)
             for run in cell.paragraphs[0].runs:
                 run.font.size = Pt(9)
+    caption_style = deepcopy(next(
+        p for p in document.paragraphs if p.text.startswith("表5-1"))._p.pPr)
     for paragraph in document.paragraphs:
         if paragraph.text.startswith("图5-1"):
             paragraph._p.getparent().remove(paragraph._p)
@@ -153,7 +196,6 @@ def update():
     caption_element = OxmlElement("w:p")
     element.addnext(caption_element)
     caption = Paragraph(caption_element, anchor._parent)
-    caption_style = document.paragraphs[26]._p.pPr
     if caption_style is not None:
         caption._p.insert(0, deepcopy(caption_style))
     caption.add_run("图5-1  测试词表示消融：柱为均值、误差线为样本标准差、点为三个训练种子")
@@ -161,6 +203,7 @@ def update():
     caption.paragraph_format.keep_together = True
     for run in caption.runs:
         run.font.size = Pt(9)
+    insert_framework(document)
     document.save(path)
     print(path)
 

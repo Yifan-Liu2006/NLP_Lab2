@@ -30,22 +30,30 @@ def verify():
             if row[metric + "_std"]:
                 text += f"±{100 * float(row[metric + '_std']):.4f}"
             assert cell.text == text, (model, metric, cell.text, text)
-    assert len(document.inline_shapes) == 1
+    assert len(document.inline_shapes) == 2
     assert len([p for p in document.paragraphs if p.text.startswith("图5-1")]) == 1
+    framework = [p for p in document.paragraphs if p.text.startswith("图3-1")]
+    assert len(framework) == 1
+    assert framework[0]._p.getprevious().xpath(".//w:drawing")
+    paragraphs = [p.text for p in document.paragraphs]
+    assert (paragraphs.index("三、整体框架") < paragraphs.index(framework[0].text)
+            < paragraphs.index("四、主要程序模块"))
     text = "\n".join(p.text for p in document.paragraphs)
     assert "仅完成 seed=42" not in text and "A9 多种子汇总仍待" not in text
     reader = PdfReader(pdf)
     assert 1 <= len(reader.pages) <= 5
     pdf_text = "\n".join(page.extract_text() for page in reader.pages)
     assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
+    assert "图3-1" in "".join(pdf_text.split())
     result = {
         "status": "passed", "word_exported_pages": len(reader.pages),
         "report_sha256": file_sha256(path), "render_pdf_sha256": file_sha256(pdf),
         "report_table_rows_checked": len(order), "table_numeric_cells_checked": 36,
-        "figure_count": 1, "caption_count": 1,
+        "figure_count": 2, "caption_count": 2,
         "checks": ["report table matches A9 test summary", "single-seed std omitted",
                    "Word pagination within five pages", "no old missing-seed statement",
-                   "rendered values and conclusion present"],
+                   "rendered values and conclusion present",
+                   "framework figure and caption inside section three"],
         "cross_review_by_B": "pending",
         "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments",
     }
