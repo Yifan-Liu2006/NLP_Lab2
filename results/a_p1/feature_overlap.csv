@@ -1,0 +1,4 @@
+﻿method_a,method_b,k,intersection,jaccard
+frequency,chi2,5000,3063,0.4415453366008361
+frequency,ig,5000,3648,0.5743073047858942
+chi2,ig,5000,3965,0.6570008285004143

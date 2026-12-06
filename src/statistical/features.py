@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from scipy import sparse
+from scipy.special import xlogy
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.feature_selection import chi2
 
@@ -98,6 +100,41 @@ def training_document_frequencies(token_lists, candidates):
     return np.array([counter.get(term, 0) for term in candidates], dtype=np.int64)
 
 
+def binary_document_counts(matrix, labels):
+    """Count document presence by class without densifying document-feature data."""
+    if not sparse.issparse(matrix) or matrix.ndim != 2:
+        raise ValueError("Expected a sparse document-feature matrix")
+    labels = np.asarray(labels)
+    if labels.ndim != 1 or len(labels) != matrix.shape[0] or not len(labels):
+        raise ValueError("Expected one label per document and a nonempty training set")
+    binary = matrix.tocsr(copy=True)
+    if not np.isfinite(binary.data).all() or np.any(binary.data < 0):
+        raise ValueError("Feature values must be finite and nonnegative")
+    binary.sum_duplicates()
+    binary.eliminate_zeros()
+    binary.data = np.ones(binary.nnz, dtype=np.int64)
+    classes, indices, class_sizes = np.unique(labels, return_inverse=True, return_counts=True)
+    indicator = sparse.csr_matrix(
+        (np.ones(len(labels), dtype=np.int64), (indices, np.arange(len(labels)))),
+        shape=(len(classes), len(labels)))
+    # Only the small class-by-feature matrix is dense (10 rows in this experiment).
+    present = (indicator @ binary).toarray()
+    return classes, class_sizes, present
+
+
+def information_gain(matrix, labels):
+    """I(1[term present]; class) in bits, including both presence and absence."""
+    _, sizes, present = binary_document_counts(matrix, labels)
+    total = int(sizes.sum())
+    scores = np.zeros(matrix.shape[1], dtype=np.float64)
+    for joint in (present, sizes[:, None] - present):
+        marginal = joint.sum(axis=0)
+        expected = sizes[:, None] * (marginal[None, :] / total)
+        ratio = np.divide(joint, expected, out=np.ones_like(expected), where=expected > 0)
+        scores += xlogy(joint / total, ratio).sum(axis=0) / np.log(2)
+    return np.maximum(scores, 0.0)
+
+
 def select_features(matrix, labels, terms, selection, feature_count, token_lists=None,
                     term_counts=None, doc_counts=None):
     """按协议给定的稳定排序规则选择特征列，返回（列索引, 说明）。
@@ -131,6 +168,9 @@ def select_features(matrix, labels, terms, selection, feature_count, token_lists
     elif selection == "chi2":
         scores, _ = chi2(matrix, labels)
         order = np.lexsort((terms, -np.asarray(scores, dtype=np.float64)))
+    elif selection == "ig":
+        scores = information_gain(matrix, labels)
+        order = np.lexsort((terms, -scores))
     elif selection == "f_classif":
         from sklearn.feature_selection import f_classif
         scores = np.nan_to_num(np.asarray(f_classif(matrix, labels)[0], dtype=np.float64),

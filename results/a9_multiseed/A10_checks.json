@@ -1,10 +1,11 @@
 {
   "status": "passed",
-  "word_exported_pages": 4,
-  "report_sha256": "cb083e5ff891c9b2c1a6a557abb4e1e6a28511b213a8a4a11af86a6c847c157a",
-  "render_pdf_sha256": "ef6b9392abd4c0c2ce0cff27b9b6187af171252a36f2022abed5f483b24fd42b",
+  "word_exported_pages": 5,
+  "report_sha256": "66ec8ec726120c244a5c2542d0a548c45378e0bd4152c02f868324b36672771a",
+  "render_pdf_sha256": "dd6ae9a24238511d9af84182dfdcf2afe3f8ee429c52cfd82d32f55f6ab1f8ba",
   "report_table_rows_checked": 9,
   "table_numeric_cells_checked": 36,
+  "p1_numeric_cells_checked": 24,
   "figure_count": 2,
   "caption_count": 2,
   "checks": [
@@ -15,7 +16,12 @@
     "rendered values and conclusion present",
     "framework figure and caption inside section three"
   ],
+<<<<<<< HEAD
   "cross_review_by_B": "passed",
   "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments",
   "cross_review_record": "results/a9_multiseed/B_cross_review.json"
+=======
+  "cross_review_by_B": "pending",
+  "scope": "A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
+>>>>>>> 2ddca5f934acd141c812bb162566f8630f40e384
 }

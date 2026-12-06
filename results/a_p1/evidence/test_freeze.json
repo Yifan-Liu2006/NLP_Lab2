@@ -1,0 +1,60 @@
+{
+  "policy": "validation-only selection; saved-model test; no overwrite",
+  "created_at_utc": "2026-12-06T09:58:09.649785+00:00",
+  "seed": 42,
+  "best_by_validation": {
+    "DecisionTreeClassifier": "dt_count_ig_k5000",
+    "MultinomialNB": "nb_count_chi2_k20000_cost"
+  },
+  "entries": [
+    {
+      "model_id": "dt_count_ig_k5000",
+      "config": "artifacts\\a_p1_v1\\configs\\dt_count_ig_k5000.json",
+      "config_sha256": "649a249725548fd31f932555d95bad3132dae25dc1a543ebbff0ee16f46b090f",
+      "validation": "artifacts\\a_p1_v1\\runs\\dt_count_ig_k5000_s42_val\\metrics.json",
+      "validation_sha256": "03b7a06896c2b0bf0035ce8ab58536b01fde3f489126894f9674779e0c0938c6",
+      "val_macro_f1": 0.84310289525864,
+      "artifact": "artifacts\\a_p1_v1\\models\\dt_count_ig_k5000_s42.pkl",
+      "artifact_sha256": "1ceb5adf44120913d79104579fb7526af4209ddb43786d46058000d4f730a763",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0"
+    },
+    {
+      "model_id": "nb_count_chi2_k20000_cost",
+      "config": "artifacts\\a_p1_v1\\configs\\nb_count_chi2_k20000_cost.json",
+      "config_sha256": "ee6d02c5058f7a2e649e62d1298eb10a54ca9e8c708b8bbcfdb513141e82ec6f",
+      "validation": "artifacts\\a_p1_v1\\runs\\nb_count_chi2_k20000_cost_s42_val\\metrics.json",
+      "validation_sha256": "6fd8a916a38fd20535290eede6da015645fe0a79ffaf4e99252e5abad8fad307",
+      "val_macro_f1": 0.9482891224350327,
+      "artifact": "artifacts\\a_p1_v1\\models\\nb_count_chi2_k20000_cost_s42.pkl",
+      "artifact_sha256": "089d7b6d40032420105cd66bc0de2e728cdb76c3472afdc108b75fcdda24a2e6",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0"
+    },
+    {
+      "model_id": "nb_count_full_cost",
+      "config": "artifacts\\a_p1_v1\\configs\\nb_count_full_cost.json",
+      "config_sha256": "81d0681ed5cecf2266c3feb15d564c3902cb6aaea8bfbd202ff874931706c986",
+      "validation": "artifacts\\a_p1_v1\\runs\\nb_count_full_cost_s42_val\\metrics.json",
+      "validation_sha256": "81a6050e2bf698b4bee9fb78473d0fa0b60553fa1db9bce4863d8d31c300c6de",
+      "val_macro_f1": 0.9455477521237163,
+      "artifact": "artifacts\\a_p1_v1\\models\\nb_count_full_cost_s42.pkl",
+      "artifact_sha256": "664a137eee6b3d71cad593a1cc998a4b077e736a1e153dac1bc7bcc1f2c84f1b",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0"
+    },
+    {
+      "model_id": "nb_count_ig_k5000",
+      "config": "artifacts\\a_p1_v1\\configs\\nb_count_ig_k5000.json",
+      "config_sha256": "e587f06820206f21441d42445932cc368aee1db7964af6c6dce90662e003310d",
+      "validation": "artifacts\\a_p1_v1\\runs\\nb_count_ig_k5000_s42_val\\metrics.json",
+      "validation_sha256": "cb338988bdf6533eafa58171987e5b4bbd2f2456ccbf3764b103916e292ba084",
+      "val_macro_f1": 0.9311432260511671,
+      "artifact": "artifacts\\a_p1_v1\\models\\nb_count_ig_k5000_s42.pkl",
+      "artifact_sha256": "7e86d2b3957c468ed95c79cb7d654829cb0adfb91cb271b33e1112f672973f41",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0"
+    }
+  ],
+  "freeze_sha256": "1bc481e5a4c4d0bfaec139dd5083c889c8303ba4362c578d567a3b6dd14e0300"
+}

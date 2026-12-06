@@ -45,21 +45,48 @@ def verify():
     pdf_text = "\n".join(page.extract_text() for page in reader.pages)
     assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
     assert "图3-1" in "".join(pdf_text.split())
+<<<<<<< HEAD
     cross_review = ROOT / "results/a9_multiseed/B_cross_review.json"
     review = read_json(cross_review) if cross_review.exists() else {}
     reviewed = (review.get("status") == "passed"
                 and review.get("report_sha256") == file_sha256(path))
+=======
+    p1_cells_checked = 0
+    if "5.3 特征筛选与成本拓展" in text:
+        with (ROOT / "results/a_p1/performance.csv").open(encoding="utf-8-sig") as source:
+            p1 = {(r["model_id"], r["split"]): r for r in csv.DictReader(source)}
+        p1_models = [
+            "nb_count_frequency_k5000", "nb_count_chi2_k5000", "nb_count_ig_k5000",
+            "dt_count_frequency_k5000", "dt_count_chi2_k5000", "dt_count_ig_k5000"]
+        assert len(document.tables[2].rows) == 7
+        for table_row, model in zip(document.tables[2].rows[1:], p1_models):
+            expected = [p1[(model, "val")]["macro_f1"],
+                        *[p1[(model, "test")][k] for k in (
+                            "macro_precision", "macro_recall", "macro_f1")]]
+            assert [c.text for c in table_row.cells[1:]] == [
+                f"{100 * float(v):.4f}" for v in expected]
+            p1_cells_checked += 4
+        assert "92.7627" in pdf_text and "87.7884" in pdf_text
+>>>>>>> 2ddca5f934acd141c812bb162566f8630f40e384
     result = {
         "status": "passed", "word_exported_pages": len(reader.pages),
         "report_sha256": file_sha256(path), "render_pdf_sha256": file_sha256(pdf),
         "report_table_rows_checked": len(order), "table_numeric_cells_checked": 36,
+        "p1_numeric_cells_checked": p1_cells_checked,
         "figure_count": 2, "caption_count": 2,
         "checks": ["report table matches A9 test summary", "single-seed std omitted",
                    "Word pagination within five pages", "no old missing-seed statement",
                    "rendered values and conclusion present",
                    "framework figure and caption inside section three"],
+<<<<<<< HEAD
         "cross_review_by_B": "passed" if reviewed else "pending",
         "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments",
+=======
+        "cross_review_by_B": "pending",
+        "scope": ("A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
+                  if "5.3 特征筛选与成本拓展" in text else
+                  "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments"),
+>>>>>>> 2ddca5f934acd141c812bb162566f8630f40e384
     }
     write_json(ROOT / "results/a9_multiseed/A10_checks.json", result)
     print(result)

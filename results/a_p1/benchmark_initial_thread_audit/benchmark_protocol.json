@@ -1,0 +1,63 @@
+{
+  "split": "val",
+  "warmups": 1,
+  "repeats": 5,
+  "thread_limit": 1,
+  "order": "alternating full/chi2 each repeat",
+  "fit_scope": "classifier.fit only; shared precomputed training Count matrix",
+  "inference_scope": "pretokenized validation -> transform -> select -> predict",
+  "excluded": "segmentation, disk IO, metric calculation, training feature selection",
+  "sizes": "classifier-only pickle and complete bundle with original vocabulary",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpu_count": 24,
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1"
+  },
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "D:\\anaconda\\Library\\bin\\mkl_rt.2.dll",
+      "version": "2023.1-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "D:\\anaconda\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 24,
+      "prefix": "libiomp",
+      "filepath": "D:\\anaconda\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    }
+  ],
+  "clock": "time.perf_counter",
+  "training_feature_selection_seconds_single_run": {
+    "nb_count_full_cost": {
+      "vectorize_seconds": 14.915213000000222,
+      "select_seconds": 0.13111310000022058,
+      "fit_seconds": 0.3533415000019886,
+      "predict_val_seconds": 1.2417071999989275
+    },
+    "nb_count_chi2_k20000_cost": {
+      "vectorize_seconds": 14.915213000000222,
+      "select_seconds": 1.1009661999996752,
+      "fit_seconds": 0.19222570000056294,
+      "predict_val_seconds": 0.933980400001019
+    }
+  },
+  "limitations": "Repeated measurements on one host, not across-machine speed guarantees"
+}
