@@ -1,0 +1,33 @@
+{
+  "registered_at_utc": "2026-12-06T10:23:36.712724+00:00",
+  "purpose": "post-test-inspection P1 fixed-scale mechanism experiment",
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "config": "configs/p1/textcnn_fasttext_scaled_trainable.json",
+  "config_sha256": "d43c2b67e7cdb2b624f24ee38fb28a4d04115aa63bb646d2209bbbf26cc57ddb",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "source_sha256": {
+    "scripts/train_neural.py": "acdbd82059b1613bd44188fb080d0e69f74ad408a3452e784fc7733d1b98cadf",
+    "scripts/test_neural.py": "734bda11923aa968e8128fb1db00a39e3196302bda3c5ebe1dd1473de68de5af",
+    "scripts/prepare_scaled_embeddings.py": "13de9962228d695000d4f0ae46871e3fda44bb605bb0aa44e9b4a982eaef94d8",
+    "scripts/scale_embedding_utils.py": "8b99383aec61fb1b1f6207fc89e9559aa4ac71df49c8c8dad89c17e22c0ab8c7",
+    "src/neural/models.py": "a648852941f898d35da86133ba050ef3e45ab912dc337beb319c3d99d859c52c",
+    "src/neural/data.py": "882ca0f9699536a5539fddd1b8905ea4636175c1267142b7aacc09677f1d2531",
+    "src/neural/embeddings.py": "665df84bc67e42881d3a5b73ff70b5da5c689b4943ea174fd2296d093c070ebf",
+    "scripts/evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+    "scripts/common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+  },
+  "comparisons": [
+    "scaled minus original fastText",
+    "scaled minus random"
+  ],
+  "runs": [
+    "textcnn_fasttext_scaled_trainable_d300_l512_s42",
+    "textcnn_fasttext_scaled_trainable_d300_l512_s2026",
+    "textcnn_fasttext_scaled_trainable_d300_l512_s3407"
+  ]
+}

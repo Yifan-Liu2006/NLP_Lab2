@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "runs_checked": 9,
+  "evaluations_checked": 18,
+  "raw_and_scored_prediction_pairs_checked": 18,
+  "validation_samples_per_run": 4970,
+  "test_samples_per_run": 9952,
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "evaluator_sha256": {
+    "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+    "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+  },
+  "sample_std_ddof": 1,
+  "controls_sha256": "e32a0c9ffe306b5ec33b2ddadbffad27636f8661b84c46dffed2a718eef44274",
+  "analysis_sha256": "55fabafa4ecdeb0cac3d1c709eaac793116edd111c9c63f38b67cd4ae4aa168b",
+  "plan_sha256": "3a537cf67cf5b2e9d1e11213c62028bf1c3d3e9f5fadb28c1ec6e6bd7ab24c94",
+  "new_training_status": "3 completed",
+  "new_test_status": "3 completed",
+  "inference_rerun": false
+}

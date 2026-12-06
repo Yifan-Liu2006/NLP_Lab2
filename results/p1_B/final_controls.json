@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "global_scaling_reconstructed_exactly": true,
+  "coverage_mask_identical": true,
+  "oov_unk_pad_unchanged": true,
+  "max_normalized_direction_component_error": 1.908057506438965e-08,
+  "scaling": {
+    "factor": 0.04950107506717763,
+    "covered_mean_norm_before": 10.09542988564453,
+    "covered_mean_norm_after": 0.49973463260753603,
+    "target_mean_norm": 0.49973463260471834
+  },
+  "seeds": [
+    {
+      "seed": 42,
+      "non_embedding_initialization_equal": true,
+      "trainable_parameters_equal": true,
+      "model_and_data_source_equal": true,
+      "epoch_order_sha256": [
+        "c6031e614eb48b5604d96f9a746f10796f0ca687c69e26e442b71b71564b29d0",
+        "4a071846e5ba7b172933076712bd2297e7ce7b04522c605f6d2b4ee41e7f1758",
+        "226e45b2c31df9e3aa15340b250ac046f16fa87f38f72f287e4a8f153e1ede05",
+        "7bcbad16d0292f0d3a5ab91e52040d4f5cb27a2fe54952e3a31f054c67d1dbb3",
+        "f83d3ffa0e2070b41fd92184627fac1ccaaa52aca19f956b3782b9cc9cd5ffc5",
+        "1fe9fd7f191ac463ba4ad0293fd0e90744c5dd4700fd0d6e06d07ad96d33f059",
+        "f69e89511a18532870472f909903687b5128737abb5f6e497039fe0ffe6d7eee",
+        "2925d0c6513a205484dd72ddc2b9f5169d3de0998776d83375c4daa7c564ab47",
+        "a25d9cb11463db794d9d496341a96c7d37c3f7794f06fae2f768cf1b0121641d",
+        "da7b0795ef14c01c5a9c3746079f18203bf11d6e4a39e36827081a5b6fd8d270",
+        "5d09c6df75e9032a0e94677166cad0fccf2a3a5414f2a6da12663a9c3d0b982c",
+        "2c0fa35084b907f8d315168c8b95b4c58256ce5297ae778f796a101319c5c043"
+      ],
+      "order_check": "reconstructed actual DataLoader base-seed consumption plus shuffle over all 12 budget epochs"
+    },
+    {
+      "seed": 2026,
+      "non_embedding_initialization_equal": true,
+      "trainable_parameters_equal": true,
+      "model_and_data_source_equal": true,
+      "epoch_order_sha256": [
+        "9ab6762b572e0cb2d8f422e5676b6e8c424cd9a412c998d3ffc3ab67972ae810",
+        "45857daf0450ba304bd00f57a26f78a8d7a19d9bb760c868d0a5798d91958b09",
+        "fcf57abdf81d60fae912a8eabe07cd343052bf26479ac9ac56c527d7bb8b9196",
+        "5eb60c43f8136794192d7bb21d978444ce1db5492fd663832fd1e97cf39bbbde",
+        "240d392269aeaf1b751aae8fa05292f4fdb7a79533d26f061e43e20cccfd06d7",
+        "d2ed2524f85aff85eb6d6a22d256d0577eee4f79f1e99f05a95d11a2c865167f",
+        "739840ed41aada2aafda9c233e42684af9d73e2801ca9bca58d113b08efef674",
+        "fa4613dca33e8f371d7dd378c169d1fb5742ddb9a6f080b9db4d5a1d770943ab",
+        "5c0eea6be63b25524b3f411bf21d9f46e44daa4d8d99c1e3bcf9b229bfb62c5d",
+        "1b8cdcf8881a584f21b053ad662313681de6cd7498dcf5737c51eddfc68e493b",
+        "c2e20caed734b98146d0d81585b08b0788eed1b77979f82a4bf9714cbe8493b0",
+        "e67146feff431a508b9df10a8b6cea56079acb88de6de04403af8ef0d1ac8c3b"
+      ],
+      "order_check": "reconstructed actual DataLoader base-seed consumption plus shuffle over all 12 budget epochs"
+    },
+    {
+      "seed": 3407,
+      "non_embedding_initialization_equal": true,
+      "trainable_parameters_equal": true,
+      "model_and_data_source_equal": true,
+      "epoch_order_sha256": [
+        "4c25ec0c5e993d7a8f0d923ab15bba9aee940d02b4f62f2662173b86bd5facf0",
+        "00494c8179e387d5b53e409b2ee0b7611269b3f5537fae6f80d1d42e8779d210",
+        "707bcc432ef8e0d0f373099d0c13eca1ce10f86dbc3a23fb6fb85528598ddbb4",
+        "6b668e07d99dfa5440e2f408767703b9640a499d3b0489dfdaaf09c407082d62",
+        "e20e1f939486e9643c1ccf9c109c67c4ee4abdcd3807206b06f20bdd85a1bee9",
+        "2bd9dad637713baf22040ec76d735c61880742985e7aec8a7d763d27eee7752c",
+        "eaf062f503683fb369cd6c7dc0e51eac14dd163d95065ceffdcb13e6af63eeff",
+        "a349b491cc46a4fda8a9074d5f5a473c6e624ebe2594a685fb39ca97b8b90e9c",
+        "6626838c5deef8e138296f253887de8e11fc123f9602002a0b6ff472e3cb3f5d",
+        "cdce454a86d6518f5f5acafc967a777f4ee3f80bda827eceacba70c8d0669f5f",
+        "3e33fe6151d7d35743757b374896c8ecb5bb5e7feeecd3f4f1279dd740781b09",
+        "f9f29825004f192c9428ef3d7e86c51b614a4380c31f3c5a9958a39c813576aa"
+      ],
+      "order_check": "reconstructed actual DataLoader base-seed consumption plus shuffle over all 12 budget epochs"
+    }
+  ],
+  "order_limitation": "reconstruction from unchanged loader code and seeds; historical epoch permutations were not logged at runtime"
+}

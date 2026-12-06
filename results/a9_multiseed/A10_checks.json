@@ -18,5 +18,7 @@
     "framework figure and caption inside section three"
   ],
   "cross_review_by_B": "pending",
+  "historical_cross_review_record": "results/a9_multiseed/B_cross_review.json",
+  "historical_review_matches_current_report": false,
   "scope": "A9, A6-A8 and three-seed scale analysis integrated; B cross-review pending"
 }

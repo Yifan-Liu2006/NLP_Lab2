@@ -11,3 +11,4 @@ results/p1_scale_handoff_audit/** -text
 # Matplotlib emits multiline SVG paths with intentional trailing spaces.
 docs/figures/*.svg -whitespace
 results/a_scale/*.svg -whitespace
+results/p1_B/*.svg -whitespace

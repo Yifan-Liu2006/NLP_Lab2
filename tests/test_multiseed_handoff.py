@@ -1,5 +1,6 @@
 import copy
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,8 +18,19 @@ class HandoffTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory()
+        archive = ROOT / "results/handoffs/B_multiseed_for_A.zip"
+        if not archive.exists():
+            # The current tree no longer ships this historical regression fixture.
+            result = subprocess.run(
+                ["git", "show", "2ddca5f:results/handoffs/B_multiseed_for_A.zip"],
+                cwd=ROOT, capture_output=True)
+            if result.returncode:
+                cls.temporary.cleanup()
+                raise unittest.SkipTest("Historical handoff fixture requires full repository history")
+            archive = Path(cls.temporary.name) / "historical_handoff.zip"
+            archive.write_bytes(result.stdout)
         cls.source, cls.count = handoff.extract_checked(
-            ROOT / "results/handoffs/B_multiseed_for_A.zip", Path(cls.temporary.name))
+            archive, Path(cls.temporary.name))
         cls.plan = read_json(ROOT / "results/p0/B_multiseed_plan.json")
         cls.item = cls.plan["runs"][0]
         cls.directory = cls.source / "artifacts/neural" / cls.item["run_id"]

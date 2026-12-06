@@ -6,7 +6,7 @@ from pathlib import Path
 from docx import Document
 from pypdf import PdfReader
 
-from common import ROOT, file_sha256, write_json
+from common import ROOT, file_sha256, read_json, write_json
 
 
 def verify():
@@ -45,6 +45,10 @@ def verify():
     pdf_text = "\n".join(page.extract_text() for page in reader.pages)
     assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
     assert "图3-1" in "".join(pdf_text.split())
+    cross_review = ROOT / "results/a9_multiseed/B_cross_review.json"
+    review = read_json(cross_review) if cross_review.exists() else {}
+    reviewed = (review.get("status") == "passed"
+                and review.get("report_sha256") == file_sha256(path))
     p1_cells_checked = 0
     scale_cells_checked = 0
     if "5.3 特征筛选与成本拓展" in text:
@@ -87,7 +91,9 @@ def verify():
                    "Word pagination within five pages", "no old missing-seed statement",
                    "rendered values and conclusion present",
                    "framework figure and caption inside section three"],
-        "cross_review_by_B": "pending",
+        "cross_review_by_B": "passed" if reviewed else "pending",
+        "historical_cross_review_record": "results/a9_multiseed/B_cross_review.json",
+        "historical_review_matches_current_report": reviewed,
         "scope": ("A9, A6-A8 and three-seed scale analysis integrated; B cross-review pending"
                   if scale_cells_checked else
                   "A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
