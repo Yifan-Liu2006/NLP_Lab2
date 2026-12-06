@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "word_exported_pages": 4,
+  "report_sha256": "b60613dec83444fbecb96f4600d08969250a0629e742915621084cc27fcb8d54",
+  "render_pdf_sha256": "916e194ea7aba229674631dae7fdf2f31b9c5ce62a3b131277853ed2baf34a77",
+  "report_table_rows_checked": 9,
+  "table_numeric_cells_checked": 36,
+  "figure_count": 1,
+  "caption_count": 1,
+  "checks": [
+    "report table matches A9 test summary",
+    "single-seed std omitted",
+    "Word pagination within five pages",
+    "no old missing-seed statement",
+    "rendered values and conclusion present"
+  ],
+  "cross_review_by_B": "pending",
+  "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments"
+}

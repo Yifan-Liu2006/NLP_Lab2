@@ -1,0 +1,57 @@
+"""Verify report table values and Word-exported pagination against A9 outputs."""
+
+import csv
+from pathlib import Path
+
+from docx import Document
+from pypdf import PdfReader
+
+from common import ROOT, file_sha256, write_json
+
+
+def verify():
+    path = ROOT / "docs/文本分类实验报告.docx"
+    pdf = ROOT / "artifacts/a10_report_render/a10_report.pdf"
+    document = Document(path)
+    with (ROOT / "results/a9_multiseed/test_summary.csv").open(encoding="utf-8-sig") as source:
+        summary = {r["model_id"]: r for r in csv.DictReader(source)}
+    order = [
+        "qwen25_05b_instruct_lora_r8_l512", "textcnn_random_d300_l512",
+        "textcnn_fasttext_frozen_d300_l512", "textcnn_fasttext_trainable_d300_l512",
+        "bilstm_random_d300_l512", "bilstm_fasttext_frozen_d300_l512",
+        "bilstm_fasttext_trainable_d300_l512", "nb_count_chi2_k20000", "dt_count_frequency_k5000",
+    ]
+    for table_row, model in zip(document.tables[1].rows[1:], order):
+        row = summary[model]
+        assert f"({row['runs']})" in table_row.cells[0].text
+        for cell, metric in zip(table_row.cells[1:], (
+                "macro_precision", "macro_recall", "macro_f1", "accuracy")):
+            text = f"{100 * float(row[metric + '_mean']):.4f}"
+            if row[metric + "_std"]:
+                text += f"±{100 * float(row[metric + '_std']):.4f}"
+            assert cell.text == text, (model, metric, cell.text, text)
+    assert len(document.inline_shapes) == 1
+    assert len([p for p in document.paragraphs if p.text.startswith("图5-1")]) == 1
+    text = "\n".join(p.text for p in document.paragraphs)
+    assert "仅完成 seed=42" not in text and "A9 多种子汇总仍待" not in text
+    reader = PdfReader(pdf)
+    assert 1 <= len(reader.pages) <= 5
+    pdf_text = "\n".join(page.extract_text() for page in reader.pages)
+    assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
+    result = {
+        "status": "passed", "word_exported_pages": len(reader.pages),
+        "report_sha256": file_sha256(path), "render_pdf_sha256": file_sha256(pdf),
+        "report_table_rows_checked": len(order), "table_numeric_cells_checked": 36,
+        "figure_count": 1, "caption_count": 1,
+        "checks": ["report table matches A9 test summary", "single-seed std omitted",
+                   "Word pagination within five pages", "no old missing-seed statement",
+                   "rendered values and conclusion present"],
+        "cross_review_by_B": "pending",
+        "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments",
+    }
+    write_json(ROOT / "results/a9_multiseed/A10_checks.json", result)
+    print(result)
+
+
+if __name__ == "__main__":
+    verify()
