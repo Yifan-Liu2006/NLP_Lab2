@@ -4,3 +4,10 @@ results/a_p1/** -text whitespace=cr-at-eol
 configs/a_p1/*.json text eol=lf
 configs/analysis/a_p1_plan.json text eol=lf
 src/statistical/features.py text eol=lf
+# Keep frozen scale plans, result manifests and source snapshots byte-exact.
+configs/analysis/p1_scale_comparisons.json -text
+results/a_scale/** -text
+results/p1_scale_handoff_audit/** -text
+# Matplotlib emits multiline SVG paths with intentional trailing spaces.
+docs/figures/*.svg -whitespace
+results/a_scale/*.svg -whitespace

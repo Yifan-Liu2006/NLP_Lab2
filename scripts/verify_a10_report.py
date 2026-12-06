@@ -46,6 +46,7 @@ def verify():
     assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
     assert "图3-1" in "".join(pdf_text.split())
     p1_cells_checked = 0
+    scale_cells_checked = 0
     if "5.3 特征筛选与成本拓展" in text:
         with (ROOT / "results/a_p1/performance.csv").open(encoding="utf-8-sig") as source:
             p1 = {(r["model_id"], r["split"]): r for r in csv.DictReader(source)}
@@ -61,18 +62,35 @@ def verify():
                 f"{100 * float(v):.4f}" for v in expected]
             p1_cells_checked += 4
         assert "92.7627" in pdf_text and "87.7884" in pdf_text
+    if "5.4 词向量尺度控制与配对分析" in text:
+        with (ROOT / "results/a_scale/summary.csv").open(encoding="utf-8-sig") as source:
+            scale = {r["condition"]: r for r in csv.DictReader(source) if r["split"] == "test"}
+        scale_table = next(t for t in document.tables if t.rows[0].cells[0].text == "条件")
+        assert len(scale_table.rows) == 4
+        for row, condition in zip(scale_table.rows[1:], ("random", "original", "scaled")):
+            expected = [
+                f"{float(scale[condition][m + '_mean']) * 100:.4f}±"
+                f"{float(scale[condition][m + '_std']) * 100:.4f}"
+                for m in ("macro_precision", "macro_recall", "macro_f1")]
+            assert [c.text for c in row.cells[1:]] == expected
+            scale_cells_checked += 3
+        assert "96.1751" in pdf_text and "0.3225" in pdf_text and "0.148185" in pdf_text
+        assert "需要独立控制实验" not in text
     result = {
         "status": "passed", "word_exported_pages": len(reader.pages),
         "report_sha256": file_sha256(path), "render_pdf_sha256": file_sha256(pdf),
         "report_table_rows_checked": len(order), "table_numeric_cells_checked": 36,
         "p1_numeric_cells_checked": p1_cells_checked,
+        "scale_numeric_cells_checked": scale_cells_checked,
         "figure_count": 2, "caption_count": 2,
         "checks": ["report table matches A9 test summary", "single-seed std omitted",
                    "Word pagination within five pages", "no old missing-seed statement",
                    "rendered values and conclusion present",
                    "framework figure and caption inside section three"],
         "cross_review_by_B": "pending",
-        "scope": ("A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
+        "scope": ("A9, A6-A8 and three-seed scale analysis integrated; B cross-review pending"
+                  if scale_cells_checked else
+                  "A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
                   if "5.3 特征筛选与成本拓展" in text else
                   "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments"),
     }

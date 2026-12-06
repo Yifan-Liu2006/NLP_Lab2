@@ -1,11 +1,12 @@
 {
   "status": "passed",
   "word_exported_pages": 5,
-  "report_sha256": "66ec8ec726120c244a5c2542d0a548c45378e0bd4152c02f868324b36672771a",
-  "render_pdf_sha256": "dd6ae9a24238511d9af84182dfdcf2afe3f8ee429c52cfd82d32f55f6ab1f8ba",
+  "report_sha256": "e7bd47790e670d8d7314d784293fce9080ff6a2e29f05148d0225c7b6282ef5e",
+  "render_pdf_sha256": "7b7afdb72ea6f873224258c927e75a5d26e3cf595ff210c004910625befe774d",
   "report_table_rows_checked": 9,
   "table_numeric_cells_checked": 36,
   "p1_numeric_cells_checked": 24,
+  "scale_numeric_cells_checked": 9,
   "figure_count": 2,
   "caption_count": 2,
   "checks": [
@@ -17,5 +18,5 @@
     "framework figure and caption inside section three"
   ],
   "cross_review_by_B": "pending",
-  "scope": "A9 aggregation, A10 integration and A6-A8 follow-up; B scale study/P2 pending"
+  "scope": "A9, A6-A8 and three-seed scale analysis integrated; B cross-review pending"
 }

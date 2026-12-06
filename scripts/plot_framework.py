@@ -68,7 +68,7 @@ def draw():
         (34, "#F0F5FB", "#6488B3", "词级神经网络",
          ["jieba 词表 50,002；截断 512 词",
           "300 维：随机 / fastText",
-          "fastText 冻结或更新",
+          "fastText 冻结 / 更新 / 尺度控制",
           "TextCNN / BiLSTM"]),
         (67, "#FBF5EA", "#B39857", "预训练模型",
          ["原生 Qwen tokenizer",
@@ -94,7 +94,7 @@ def draw():
     text(50, 92, "统一评测与深入分析", 13.5, "bold")
     text(50, 97.5, "按 sample_id 对齐预测 → Macro-P / R / F1、Accuracy、Weighted-F1", 11.8)
     text(50, 102.5, "特征 / 词表示消融；词级网络三种子均值 ± 样本标准差；每类与长度分析", 11.3)
-    text(50, 107.3, "固定 seed=42：配对 bootstrap / 预测交换检验、McNemar + Holm、错误分析", 11)
+    text(50, 107.3, "固定模型配对 bootstrap / 预测交换 + Holm；多种子敏感性与错误分析", 11)
     text(50, 114.1, "注：图示为修订后的执行流程；历史测试提前评测的限制见正文。", 10, color="#566673")
 
     output = ROOT / "docs/figures"
