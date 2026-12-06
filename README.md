@@ -7,7 +7,8 @@
 
 1. **提交报告**：[Word 正文](docs/文本分类实验报告.docx)，按 [指定样本](docs/templates/文本分类实验报告样本.docx) 排版；[Markdown 正文](docs/文本分类实验报告.md) 便于审阅。
 2. **项目总导航**：[项目主线与复现导航](docs/项目主线与复现导航.md)，说明每组实验为什么存在、入口和证据在哪里。
-3. **本次整理记录**：[项目逻辑审查与整理记录](docs/项目逻辑审查与整理记录.md)，列出逻辑缺口、修正和仍缺的交付物。
+3. **结果与证据**：[结果索引](results/README.md)，区分主结果、拓展结果和历史记录。
+4. **运行源程序**：[脚本入口](scripts/README.md)；提交范围与大文件获取见 [交付说明](docs/提交与复现说明.md)。
 
 ## 研究主线
 
@@ -31,8 +32,7 @@ P0/P1/P2 是工作优先级，A/B 是分工，不是报告的研究章节。后�
 | `configs/` | 实际配置及冻结的分析方案 |
 | `results/a9_multiseed/`、`a_p1/`、`a_scale/`、`p2_granularity/` | 四个研究问题的结果和证据 |
 | `results/shared_runs/` | B 提交的公共评测记录 |
-| `docs/` | 当前报告、导航、专题说明和历史交接记录 |
-| `report/` | 早期分章草稿，仅供溯源，不是当前提交稿 |
+| `docs/` | 当前报告、导航、专题说明；[文档索引](docs/README.md)区分正文与历史记录 |
 | `data/`、`artifacts/` | 本机缓存、权重和中间文件，通常不入 Git |
 
 ## 复核与重建
@@ -41,6 +41,7 @@ P0/P1/P2 是工作优先级，A/B 是分工，不是报告的研究章节。后�
 # 科学计算环境：先按导航准备依赖及公共数据
 python -m unittest discover -s tests -v
 python scripts/recover_multiseed_archive.py
+python scripts/recover_scale_archive.py
 python scripts/audit_multiseed_handoff.py --archive artifacts/historical_handoffs/B_multiseed_for_A.zip --output-dir artifacts/recovered_multiseed_audit
 
 # 报告环境：需 python-docx、pypdf；绘图另需 matplotlib
@@ -57,5 +58,6 @@ python scripts/verify_coherent_report.py
 - 历史流程曾提前生成测试成绩；修订后才强制“验证、冻结、独立测试”。补种子和所有后续拓展均为探索性。
 - 原始语料、外部词向量和大权重不随普通 clone 提供；B 交接包有预测/日志但没有实际权重/矩阵。版本摘要见 [外部资源](docs/外部资源.md)。
 - 旧多种子 ZIP 可从 Git 历史恢复，不重复入库；浅克隆先 `git fetch --unshallow`。
+- 尺度交接 ZIP 同样按需从历史恢复；本地草稿、训练日志、缓存、权重和交接目录不作为提交正文上传。已登记的小体积核验材料保留，具体范围见交付说明。
 - **最新版报告仍待 B 独立交叉复核。** 旧四页报告签核不适用于新版；当前机器验收见 `results/report_review/verification.json`。
 - 当前重建入口为 `build_coherent_report.py`；旧 `update_*_report.py` 不再用于修改提交稿。冻结证据和历史脚本保持不变。
