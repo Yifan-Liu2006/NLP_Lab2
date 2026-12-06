@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "report_sha256": "ff686d68aa9ac84345448181aadc56f4f6201e9e669a2ab9e81d92f6c156d1bc",
+  "reference_sha256": "a155bf3e2de2f830539e216018d6d0d89982000f97d70f830a4f2c2b2dbad151",
+  "word_exported_pages": 5,
+  "render_pdf_sha256": "f4c0aaf0a7e5596c5f0515eb7bd22ebed679cc7e1dcb602a63c9a0e016eac09e",
+  "independent_numeric_cells_checked": 86,
+  "tables_checked": 5,
+  "narrative_paired_values_checked": 14,
+  "paragraph_formats_checked": 45,
+  "table_cell_formats_checked": 141,
+  "unchanged_package_parts": [
+    "_rels/.rels",
+    "word/fontTable.xml",
+    "customXml/item1.xml",
+    "customXml/_rels/item1.xml.rels",
+    "customXml/itemProps1.xml",
+    "word/numbering.xml",
+    "word/theme/theme1.xml",
+    "word/footer1.xml",
+    "word/endnotes.xml",
+    "word/footnotes.xml",
+    "word/settings.xml",
+    "word/styles.xml",
+    "docProps/core.xml",
+    "docProps/app.xml",
+    "docProps/custom.xml"
+  ],
+  "section_geometry_matches_reference": true,
+  "page_anchors_checked": [
+    "三、整体框架",
+    "5.1统一基线",
+    "5.2特征选择",
+    "5.3词表示",
+    "5.4分词粒度"
+  ],
+  "cross_review_by_B": "pending",
+  "scope": "New question-driven report including A9, IG/cost, scale and P2; historical evidence unchanged."
+}

@@ -15,4 +15,8 @@ results/p1_B/*.svg -whitespace
 # Preserve P2 registration, generated configs and evidence hashes.
 configs/analysis/p2_granularity.json -text
 configs/p2/*.json -text
+# Keep report evidence and its build inputs stable after checkout.
+results/report_review/** -text whitespace=cr-at-eol
+docs/文本分类实验报告.md text eol=lf
+scripts/export_coherent_report.ps1 text eol=lf
 results/p2_granularity/** -text whitespace=cr-at-eol
