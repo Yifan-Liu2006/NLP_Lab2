@@ -1,0 +1,173 @@
+{
+  "purpose": "P0 fixed-configuration training-seed extension after test inspection",
+  "runs": [
+    {
+      "run_id": "textcnn_random_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/textcnn_random.json",
+      "config_sha256": "92b8f8dd7e5d83b1315afa93976d8188617ed492ebd71c45b9f21e00d1847fc8",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": null,
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "textcnn_random_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/textcnn_random.json",
+      "config_sha256": "92b8f8dd7e5d83b1315afa93976d8188617ed492ebd71c45b9f21e00d1847fc8",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": null,
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "textcnn_fasttext_frozen_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/textcnn_fasttext_frozen.json",
+      "config_sha256": "081e04c69091397568eaffa57b5addef69a010d7dd6f58d596c4116d7cbd87d2",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "textcnn_fasttext_frozen_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/textcnn_fasttext_frozen.json",
+      "config_sha256": "081e04c69091397568eaffa57b5addef69a010d7dd6f58d596c4116d7cbd87d2",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "textcnn_fasttext_trainable_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/textcnn_fasttext_trainable.json",
+      "config_sha256": "b2eab8f31ff8f696f95940ee2da4e8f94f28fda5347d5dcfb59a0c19bc881d4c",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "textcnn_fasttext_trainable_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/textcnn_fasttext_trainable.json",
+      "config_sha256": "b2eab8f31ff8f696f95940ee2da4e8f94f28fda5347d5dcfb59a0c19bc881d4c",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_random_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/bilstm_random.json",
+      "config_sha256": "34ba181dd286ccb974d193b6621dfce698d314ac114f0401bfc45a593bfdb6a2",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": null,
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_random_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/bilstm_random.json",
+      "config_sha256": "34ba181dd286ccb974d193b6621dfce698d314ac114f0401bfc45a593bfdb6a2",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": null,
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_fasttext_frozen_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/bilstm_fasttext_frozen.json",
+      "config_sha256": "8948514827d59e23b628ca7c2fbb80e0334b0b7d59ef3d1605f36bbf1f22ea2c",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_fasttext_frozen_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/bilstm_fasttext_frozen.json",
+      "config_sha256": "8948514827d59e23b628ca7c2fbb80e0334b0b7d59ef3d1605f36bbf1f22ea2c",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_fasttext_trainable_d300_l512_s2026",
+      "seed": 2026,
+      "config": "configs/neural/bilstm_fasttext_trainable.json",
+      "config_sha256": "0218d3e3e720ad22f6dc9e31718ce8a555fc8311c6552911c0f68ec0bfc98f33",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    },
+    {
+      "run_id": "bilstm_fasttext_trainable_d300_l512_s3407",
+      "seed": 3407,
+      "config": "configs/neural/bilstm_fasttext_trainable.json",
+      "config_sha256": "0218d3e3e720ad22f6dc9e31718ce8a555fc8311c6552911c0f68ec0bfc98f33",
+      "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+      "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+      "embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+      "evaluator_sha256": {
+        "evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+        "common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+      }
+    }
+  ],
+  "source_sha256": {
+    "scripts/train_neural.py": "acdbd82059b1613bd44188fb080d0e69f74ad408a3452e784fc7733d1b98cadf",
+    "scripts/test_neural.py": "734bda11923aa968e8128fb1db00a39e3196302bda3c5ebe1dd1473de68de5af",
+    "scripts/run_multiseed.py": "79e5ffe210f201a0abff6c139400b9f2f834662899661abca05160acea19868e",
+    "scripts/common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47",
+    "scripts/evaluate.py": "62aac05d4a9fd32d864a7b706ca5b4a53fa5ff7d68b22bebc832141c5f1fb5d2",
+    "src/neural/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/neural/data.py": "882ca0f9699536a5539fddd1b8905ea4636175c1267142b7aacc09677f1d2531",
+    "src/neural/embeddings.py": "665df84bc67e42881d3a5b73ff70b5da5c689b4943ea174fd2296d093c070ebf",
+    "src/neural/models.py": "a648852941f898d35da86133ba050ef3e45ab912dc337beb319c3d99d859c52c"
+  },
+  "registered_at_utc": "2026-12-06T06:50:46.025385+00:00"
+}
