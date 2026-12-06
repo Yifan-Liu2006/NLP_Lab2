@@ -1,0 +1,125 @@
+{
+  "analysis_id": "A_P0_20261206",
+  "design_status": "exploratory_after_inspection_of_existing_test_results",
+  "plan_sha256": "910833dea0a8266181674f9d7132dc88eda9cdbf3055a0f039597658fe2a3208",
+  "implementation_sha256": "61a7bb49a2e3f146b66f0cd5c77e528ce7e64d5b989e77ad8ef7a6d573edd041",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "sources": {
+    "nb_count_full": {
+      "run_id": "nb_count_full_s42_test",
+      "prediction_sha256": "0c7d7f6d0d59cae9d79bca446b2d9b55ee121caf6ae63bdc1ac6a411c55347d5",
+      "metrics_sha256": "417678e8998bb378fbdde0e9ab15d512ece52c2ac81b9e216ae7dc387f92e969",
+      "macro_f1": 0.9427107779823517
+    },
+    "nb_count_chi2_k20000": {
+      "run_id": "nb_count_chi2_k20000_s42_test",
+      "prediction_sha256": "41da2751281a16a541a37affd4a52ce24e2e29bbe2659061be5a3b06d0f93116",
+      "metrics_sha256": "52ed446fb8c5856f404986b6c3424fb2e98707d6067c57075856f677f9876e2d",
+      "macro_f1": 0.9426809042616207
+    },
+    "textcnn_random_d300_l512": {
+      "run_id": "textcnn_random_d300_l512_s42_test",
+      "prediction_sha256": "19ad84396fdcae7d2e3d29edec3788bdc3c69c0f1e9e500c8cb386a351b3c628",
+      "metrics_sha256": "dd3d9cf49698e5f0f81eb798ffdd6a1344ef6c53928ce1014a761ecd006c24d0",
+      "macro_f1": 0.962208556804829
+    },
+    "textcnn_fasttext_trainable_d300_l512": {
+      "run_id": "textcnn_fasttext_trainable_d300_l512_s42_test",
+      "prediction_sha256": "6d6b997de96230a391c846688cca9b2949c44cf05eb70fed0e1b9ae36f6635c9",
+      "metrics_sha256": "21b568228aaaf80be0553bc241851d1e0ad8fd0ed6edfc4c43f70aefe0966c85",
+      "macro_f1": 0.9496880603639083
+    },
+    "bilstm_random_d300_l512": {
+      "run_id": "bilstm_random_d300_l512_s42_test",
+      "prediction_sha256": "dca0ab3a2f113566487596cf4a549349601fbe2865596bc645c7f8acf0ec3bf3",
+      "metrics_sha256": "ee8134ce880cb6a0e13f19f943f206c1b65cfaefae0db9695da83a27dd3b1546",
+      "macro_f1": 0.9624755756277292
+    },
+    "bilstm_fasttext_trainable_d300_l512": {
+      "run_id": "bilstm_fasttext_trainable_d300_l512_s42_test",
+      "prediction_sha256": "bb661c0c7008c6933579fecee613c178fbf4042396f421db48358b5461d6915c",
+      "metrics_sha256": "6b04e94c286e93bfe3e496258dc1dc72605b09657521f7c6f6336647b308b235",
+      "macro_f1": 0.9631327836404763
+    }
+  },
+  "comparisons": [
+    {
+      "id": "nb_full_vs_chi2_20k",
+      "model_a": "nb_count_full",
+      "model_b": "nb_count_chi2_k20000",
+      "split": "test",
+      "training_seed": 42,
+      "delta_macro_f1": 2.987372073126604e-05,
+      "ci_low": -0.0023855335540066054,
+      "ci_high": 0.002540232555848261,
+      "bootstrap_mean": 3.26746295755015e-05,
+      "p_value": 0.9697030296970303,
+      "sample_count": 9952,
+      "repetitions": 10000,
+      "resampling_seed": 2026,
+      "p_value_holm": 1.0,
+      "significant_holm": false
+    },
+    {
+      "id": "nb_vs_textcnn_random",
+      "model_a": "nb_count_chi2_k20000",
+      "model_b": "textcnn_random_d300_l512",
+      "split": "test",
+      "training_seed": 42,
+      "delta_macro_f1": -0.01952765254320854,
+      "ci_low": -0.024256809127923988,
+      "ci_high": -0.014890385343488055,
+      "bootstrap_mean": -0.01958553408165669,
+      "p_value": 9.999000099990002e-05,
+      "sample_count": 9952,
+      "repetitions": 10000,
+      "resampling_seed": 2026,
+      "p_value_holm": 0.00039996000399960006,
+      "significant_holm": true
+    },
+    {
+      "id": "textcnn_random_vs_fasttext_update",
+      "model_a": "textcnn_random_d300_l512",
+      "model_b": "textcnn_fasttext_trainable_d300_l512",
+      "split": "test",
+      "training_seed": 42,
+      "delta_macro_f1": 0.01252049644092057,
+      "ci_low": 0.00860131737860246,
+      "ci_high": 0.016560681765665122,
+      "bootstrap_mean": 0.012504225759855778,
+      "p_value": 9.999000099990002e-05,
+      "sample_count": 9952,
+      "repetitions": 10000,
+      "resampling_seed": 2026,
+      "p_value_holm": 0.00039996000399960006,
+      "significant_holm": true
+    },
+    {
+      "id": "bilstm_random_vs_fasttext_update",
+      "model_a": "bilstm_random_d300_l512",
+      "model_b": "bilstm_fasttext_trainable_d300_l512",
+      "split": "test",
+      "training_seed": 42,
+      "delta_macro_f1": -0.0006572080127470459,
+      "ci_low": -0.004339683294945817,
+      "ci_high": 0.003079083432590679,
+      "bootstrap_mean": -0.0006440134593438079,
+      "p_value": 0.7391260873912608,
+      "sample_count": 9952,
+      "repetitions": 10000,
+      "resampling_seed": 2026,
+      "p_value_holm": 1.0,
+      "significant_holm": false
+    }
+  ],
+  "pending_comparisons": [
+    {
+      "id": "textcnn_fasttext_original_vs_rescaled",
+      "status": "waiting_for_B_registered_rescaled_embedding_runs"
+    }
+  ],
+  "method": "paired joint-triple multinomial bootstrap; two-sided paired prediction-swap Monte Carlo test",
+  "interval": "pointwise percentile 95%; not simultaneous family-wise intervals",
+  "multiplicity": "Holm-corrected randomization p-values over these four comparisons only",
+  "limitations": "Exploratory, fixed fitted models on an already inspected test set; no training-seed variance estimate."
+}

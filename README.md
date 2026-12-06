@@ -2,7 +2,7 @@
 
 本项目在同一批中文新闻上比较朴素贝叶斯、决策树、TextCNN、BiLSTM 和预训练模型，分析特征选择、词表示与模型结构对分类效果的影响。两位成员在同一个仓库协作，使用统一的数据版本、标签、验证规则和评价脚本。
 
-**当前状态：公共数据准备与评测流程已完成，双方实验均已跑完 seed=42 的验证选模与测试评测，且已完成跨家族的配对显著性检验与错误重叠分析。** B 端完成六组词级实验和 Qwen2.5-0.5B-Instruct LoRA；A 端完成 NB／DT 的表示对比、特征筛选消融（词频／卡方 × 4 个 K）、超参数搜索、训练规模曲线、长度分箱，以及 Bootstrap 置信区间与 McNemar 配对检验（A 端内部 25 组 + 跨家族 14 组）。当前采用单种子方案；原三种子计划保留在历史配置中。
+**当前状态：历史 seed=42 实验已完成；2026-12-06 已补充 A 端 P0 流程修正与统计复核。** 新流程默认只验证，冻结配置和已训练模型后单独测试；历史流程曾提前生成测试成绩，不能追溯性称为严格测试隔离。新增 4 组配对 Macro-F1 分析，39 组 McNemar 改以 Holm 校正为主。B 的六组词级模型仍只有 seed=42，缺 2026/3407，A9 多种子汇总与 A10 最终定稿尚待 B 交接。详见 [A 端 P0 完成与交接](docs/A_P0完成与交接.md)。
 
 测试集 Macro-F1 概览（同一公共测试集，9,952 篇）：Qwen2.5-0.5B LoRA 97.8520% > BiLSTM 外部向量更新 96.3133% ≈ BiLSTM／TextCNN 随机向量 96.22%～96.25% > BiLSTM 外部向量冻结 95.2382% > TextCNN 外部向量更新 94.9688% > TextCNN 外部向量冻结 94.7071% > **A 端最优 NB（卡方 top-20k）94.2681%** > **A 端最优 DT（词频 top-5k）87.7318%**。完整对比见 `results/summary.csv`。
 
@@ -10,7 +10,7 @@ B 端运行方式见 [B 端训练使用说明](docs/B端训练使用说明.md)�
 
 A 端运行方式、选模依据、消融表、显著性检验与效率对比见 **[A 端实验记录](docs/A端实验记录.md)**；分组报告草稿见 `report/`。A 的配置在 `configs/statistical/`，正式成绩见 `results/experiment_registry_A.csv`，图表见 `results/figures/A_*.png`。
 
-跨家族检验使用 B 端交接的测试集逐样本预测（`B_test_predictions_for_A.zip`），由 `scripts/import_b_predictions.py` 核验摘要与指标后才导入，核验记录见 `results/A_b_prediction_checks.json`。结论：**NB 只与「TextCNN + 外部向量冻结」无显著差异（p=0.151），与其余六组均显著劣于对方；决策树与全部七组都差 6.6～9.8 个百分点**。错误重叠见 `results/A_error_overlap.csv`。
+跨家族检验使用已核验的逐样本预测，核验记录见 `results/A_b_prediction_checks.json`。39 组 McNemar 经 Holm 校正后，NB 与 TextCNN 外部向量冻结、更新两组均未检出 Accuracy 差异，不代表等价；DT 与七组神经网络的 Accuracy 差距为 6.6～9.8 个百分点。独立的 4 组 Macro-F1 配对分析见 `results/p0/A_paired_f1.md`，不能用 McNemar 的 p 值替代 F1 检验。错误重叠为描述性证据，不足以确定语义或长文本机制。
 
 外部向量来源与覆盖率见 [外部资源](docs/外部资源.md)，六组验证对照与冻结／更新检查见 [词向量消融验证结果](docs/词向量消融验证结果.md)。七组正式测试对比和消融结论见 [B 端测试结果](docs/B端测试结果.md)，机器核验记录在 `results/B_test_checks.json`。
 
@@ -37,7 +37,22 @@ Qwen 测试 Macro-F1 为 97.8520%，Accuracy 为 97.8597%；核验记录与类�
 | B | TextCNN、BiLSTM、一个预训练模型；随机／预训练词向量及冻结／更新 | 记录训练与输入截断，完成神经网络和词表示分析部分 |
 | 共同 | 对比各方法，分析类别混淆、文本长度和错误样本 | 确认公共设置，交叉检查实现，完成报告与结论 |
 
-先完成所有模型的基本实验，再做控制变量实验，最后固定配置并统一测试。以验证集 Macro-F1 选模，主结果报告 Macro-P、Macro-R、Macro-F1，并补充 Accuracy、每类指标和混淆矩阵。
+新实验先验证、再冻结、最后测试。以验证集 Macro-F1 选模，主结果报告 Macro-P、Macro-R、Macro-F1，并补充 Accuracy、每类指标和混淆矩阵。此为修订后的执行要求，不是对历史执行顺序的描述。
+
+### A 端修订后入口
+
+```bash
+python scripts/run_statistical_matrix.py --workspace artifacts/statistical_p0_v1 --stage all
+python scripts/run_statistical_matrix.py --workspace artifacts/statistical_p0_v1 --stage freeze
+python scripts/run_statistical_matrix.py --workspace artifacts/statistical_p0_v1 --stage test --confirm-test
+python scripts/run_statistical_matrix.py --workspace artifacts/statistical_p0_v1 --stage collect
+python scripts/analyze_paired_f1.py
+python scripts/analyze_significance.py --reps 10000 --output-dir results/p0
+python scripts/check_p0_readiness.py
+python -m unittest discover -s tests -v
+```
+
+`all` 不含冻结或测试；相同工作区不覆盖已完成训练，冻结后不能继续选模。上面前三步是新实验复现命令，本次没有重训历史模型。重抽样脚本需要本地 `results/runs/*/scored_predictions.csv`，普通 Git clone 不包含这些文件。
 
 ## 已有的公共基础
 

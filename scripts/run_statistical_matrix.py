@@ -1,18 +1,21 @@
 """A 端统计模型实验矩阵编排。
 
-严格按协议：先用验证集做完全部选择，最后一次性评价测试集。
+修订流程：默认只做验证；显式冻结后才允许单独执行测试。
+历史测试在部分选择阶段已经生成，不能追溯性称为严格隔离。
 
 1. A01–A04 未调参基线，用验证集比较 Count／TF-IDF，选定固定表示 R；
 2. 在 R 上做预先登记的超参数搜索（NB alpha；DT max_depth×min_samples_leaf），仅验证集；
 3. 冻结每个模型的最佳超参数，生成筛选消融（无筛选／词频 top-K／卡方 top-K，K=2k..20k）；
 4. 扩展：ANOVA F／文档频率筛选（K=5000 单点对照）；
 5. 训练规模学习曲线（10%／30%，100% 复用全量配置）；
-6. 全部配置一次性评价测试集；
+6. --stage freeze 锁定配置和模型；--stage test --confirm-test 评价测试集；
 7. 归档 results/shared_runs、写 experiment_registry_A.csv、生成 summary.csv。
 
 用法::
 
-    python scripts/run_statistical_matrix.py --stage all
+    python scripts/run_statistical_matrix.py --workspace artifacts/new_matrix --stage all
+    python scripts/run_statistical_matrix.py --workspace artifacts/new_matrix --stage freeze
+    python scripts/run_statistical_matrix.py --workspace artifacts/new_matrix --stage test --confirm-test
 """
 
 import argparse
@@ -24,7 +27,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from common import ROOT, canonical_sha256, read_json, write_json
+from common import ROOT, canonical_sha256, file_sha256, read_json, write_json
 
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
@@ -39,6 +42,12 @@ RECORD_DIR = ROOT / "results" / "statistical_runs"
 SELECTED_TERMS_DIR = ROOT / "results" / "feature_selection"
 STATE_PATH = CONFIG_DIR / "matrix_state.json"
 LOG_PATH = ROOT / "results" / "statistical_matrix_log.jsonl"
+ARTIFACT_DIR = ROOT / "artifacts" / "statistical"
+PREDICTION_DIR = ROOT / "results" / "predictions"
+FREEZE_PATH = CONFIG_DIR / "test_freeze.json"
+REGISTRY_PATH = ROOT / "results" / "experiment_registry_A.csv"
+SUMMARY_PATH = ROOT / "results" / "summary.csv"
+SEARCH_LOG_PATH = ROOT / "results" / "statistical_search_log.csv"
 
 SEED = 42
 REPRESENTATIONS = ("count", "tfidf")
@@ -123,21 +132,28 @@ def write_config(path, config):
 
 def run_config(path, splits=("val",), force=False):
     """训练并按需评价；已完成的运行直接复用。"""
+    if tuple(splits) != ("val",):
+        raise ValueError("选择阶段只能评价 val")
+    if FREEZE_PATH.exists():
+        raise ValueError("配置已冻结，不能继续选择或训练；新实验请使用新的 --workspace")
     config = read_json(path)
     model_id = config["model_id"]
     run_ids = {split: f"{model_id}_s{SEED}_{split}" for split in splits}
     record_path = RECORD_DIR / f"{model_id}.json"
-    if record_path.exists() and not force:
+    if record_path.exists() and force:
+        raise FileExistsError("不允许 --force 覆盖历史训练，请使用新的 --workspace")
+    if record_path.exists():
         complete = all((RUN_ROOT / run_ids[split] / "metrics.json").exists() for split in splits)
         if complete:
             return (read_json(record_path),
                     {split: read_json(RUN_ROOT / run_ids[split] / "metrics.json")["metrics"]
                      for split in splits})
-    for run_id in run_ids.values():
-        shutil.rmtree(RUN_ROOT / run_id, ignore_errors=True)
+    if record_path.exists() or any((RUN_ROOT / run_id).exists() for run_id in run_ids.values()):
+        raise FileExistsError("发现不完整的既有运行，请使用新的 --workspace")
     record = ts.run(path, ROOT / "data" / "processed", ROOT / "data" / "word_cache",
-                    ROOT / "results" / "predictions", RECORD_DIR, SEED, True, RUN_ROOT,
-                    splits, shared=SHARED_CACHE, selected_terms_dir=SELECTED_TERMS_DIR)
+                    PREDICTION_DIR, RECORD_DIR, SEED, True, RUN_ROOT,
+                    splits, shared=SHARED_CACHE, selected_terms_dir=SELECTED_TERMS_DIR,
+                    artifact_dir=ARTIFACT_DIR)
     metrics = {split: read_json(RUN_ROOT / run_ids[split] / "metrics.json")["metrics"]
                for split in splits}
     return record, metrics
@@ -270,7 +286,7 @@ def stage_ablation(force):
             description=(f"{MODEL_FAMILY[model]} 冻结超参数 + {representation}，"
                          "无特征筛选（候选特征全部使用）"),
             record_selected_terms=True, search_space=search_space))
-        record, metrics = run_config(config_path(none_id), ("val", "test"), force)
+        record, metrics = run_config(config_path(none_id), ("val",), force)
         model_rows.append({"model_id": none_id, "selection": "none", "k": "",
                            "val_macro_f1": metrics["val"]["macro_f1"],
                            "val_accuracy": metrics["val"]["accuracy"],
@@ -288,7 +304,7 @@ def stage_ablation(force):
                     description=(f"{MODEL_FAMILY[model]} 冻结超参数 + {representation} + "
                                  f"{SELECTION_TEXT[selection]} K={k}"),
                     record_selected_terms=(k == 5000), search_space=search_space))
-                record, metrics = run_config(config_path(model_id), ("val", "test"), force)
+                record, metrics = run_config(config_path(model_id), ("val",), force)
                 model_rows.append({"model_id": model_id, "selection": selection, "k": k,
                                    "val_macro_f1": metrics["val"]["macro_f1"],
                                    "val_accuracy": metrics["val"]["accuracy"],
@@ -316,7 +332,7 @@ def stage_extras(force):
                              f"{SELECTION_TEXT[selection]} K={EXTRA_K}（扩展单点对照）"),
                 record_selected_terms=True,
                 search_space=f"{json.dumps(hyperparameters, ensure_ascii=False)}; single frozen setting"))
-            record, metrics = run_config(config_path(model_id), ("val", "test"), force)
+            record, metrics = run_config(config_path(model_id), ("val",), force)
             rows.append({"model_id": model_id, "model": model, "selection": selection,
                          "val_macro_f1": metrics["val"]["macro_f1"],
                          "actual_features": record["selection"]["actual_feature_count"]})
@@ -330,7 +346,8 @@ def stage_learning(force):
     representation = state["representation"]
     rows = []
     for model in ("nb", "dt"):
-        candidates = [read_json(path) for path in sorted(CONFIG_DIR.glob(f"{model}_{representation}_*.json"))]
+        candidates = [read_json(path) for path in sorted(CONFIG_DIR.glob(f"{model}_{representation}_*.json"))
+                      if float(read_json(path).get("training_fraction", 1)) == 1.0]
         scored = []
         for config in candidates:
             metrics_path = RUN_ROOT / f"{config['model_id']}_s{SEED}_val" / "metrics.json"
@@ -349,7 +366,7 @@ def stage_learning(force):
                              "分层子集上重新拟合词表、IDF 与特征选择"),
                 record_selected_terms=True,
                 search_space=f"derived from {base_config['model_id']}"))
-            record, metrics = run_config(config_path(model_id), ("val", "test"), force)
+            record, metrics = run_config(config_path(model_id), ("val",), force)
             rows.append({"model_id": model_id, "base": base_config["model_id"],
                          "fraction": fraction,
                          "training_samples": record["training_samples"],
@@ -361,22 +378,88 @@ def stage_learning(force):
     save_state(learning_table=rows)
 
 
-def stage_test(force):
+def stage_freeze(force=False):
+    """在测试前锁定正式配置、验证结果和已训练模型，不接触测试成绩。"""
+    if FREEZE_PATH.exists():
+        raise FileExistsError("冻结清单已存在，拒绝覆盖")
+    entries = []
+    best = {}
+    for path in sorted(CONFIG_DIR.glob("*.json")):
+        config = read_json(path)
+        if "model_id" not in config:
+            continue
+        model_id = config["model_id"]
+        record_path = RECORD_DIR / f"{model_id}.json"
+        val_path = RUN_ROOT / f"{model_id}_s{SEED}_val" / "metrics.json"
+        record, val = read_json(record_path), read_json(val_path)
+        digest = canonical_sha256(config)
+        if record["config_sha256"] != digest or val["metadata"]["config_sha256"] != digest:
+            raise ValueError(f"配置与验证产物不一致: {model_id}")
+        if "model_artifact" not in record:
+            raise ValueError("历史运行无保存模型，不能伪造冻结记录；请使用新的 --workspace 重跑")
+        artifact = ROOT / record["model_artifact"]
+        if file_sha256(artifact) != record["model_artifact_sha256"]:
+            raise ValueError(f"模型摘要不一致: {model_id}")
+        score = val["metrics"]["macro_f1"]
+        entries.append({"model_id": model_id, "config": str(path.relative_to(ROOT)),
+                        "config_sha256": digest, "validation": str(val_path.relative_to(ROOT)),
+                        "validation_sha256": file_sha256(val_path), "val_macro_f1": score,
+                        "artifact": record["model_artifact"],
+                        "artifact_sha256": record["model_artifact_sha256"],
+                        "data_version": record["data_version"],
+                        "word_cache_version": record["word_cache_version"]})
+        if float(config["training_fraction"]) == 1:
+            family = config["model_family"]
+            # 稳定同分规则：较少特征优先，再按 model_id。
+            rank = (-score, config.get("feature_count") or float("inf"), model_id)
+            if family not in best or rank < best[family][0]:
+                best[family] = (rank, model_id)
+    if not entries:
+        raise ValueError("没有已完成验证的正式配置")
+    payload = {"policy": "validation-only selection; saved-model test; no overwrite",
+               "created_at_utc": datetime.now(timezone.utc).isoformat(), "seed": SEED,
+               "best_by_validation": {key: value[1] for key, value in best.items()},
+               "entries": entries}
+    write_json(FREEZE_PATH, {**payload, "freeze_sha256": canonical_sha256(payload)})
+    log("test_plan_frozen", configurations=len(entries))
+
+
+def stage_test(force=False):
+    if force:
+        raise ValueError("测试阶段禁止 --force")
+    freeze = read_json(FREEZE_PATH)
+    if freeze["seed"] != SEED:
+        raise ValueError("冻结清单与当前训练种子不一致")
+    if canonical_sha256({key: value for key, value in freeze.items() if key != "freeze_sha256"}) != freeze["freeze_sha256"]:
+        raise ValueError("冻结清单摘要不一致")
     evaluated = 0
-    for record_path in sorted(RECORD_DIR.glob("*.json")):
-        record = read_json(record_path)
-        config_file = ROOT / record["config"]
-        if "search" in config_file.parts:
+    for entry in freeze["entries"]:
+        config_file = ROOT / entry["config"]
+        if canonical_sha256(read_json(config_file)) != entry["config_sha256"]:
+            raise ValueError("冻结后的配置已改变")
+        if file_sha256(ROOT / entry["validation"]) != entry["validation_sha256"]:
+            raise ValueError("冻结后的验证成绩已改变")
+        artifact = ROOT / entry["artifact"]
+        if file_sha256(artifact) != entry["artifact_sha256"]:
+            raise ValueError("冻结后的模型已改变")
+        run_id = f"{entry['model_id']}_s{SEED}_test"
+        output = RUN_ROOT / run_id / "metrics.json"
+        receipt = RUN_ROOT / run_id / "freeze_receipt.json"
+        if output.exists():
+            if not receipt.exists() or read_json(receipt)["freeze_sha256"] != freeze["freeze_sha256"]:
+                raise ValueError("已有测试结果不属于本冻结清单")
+            if file_sha256(output) != read_json(receipt)["metrics_sha256"]:
+                raise ValueError("已完成的测试结果被修改")
+            if file_sha256(RUN_ROOT / run_id / "scored_predictions.csv") != read_json(receipt)["predictions_sha256"]:
+                raise ValueError("已完成的测试预测被修改")
             continue
-        if "test" not in record["predictions"]:
-            continue
-        run_id = f"{record['model_id']}_s{SEED}_test"
-        if (RUN_ROOT / run_id / "metrics.json").exists() and not force:
-            continue
-        shutil.rmtree(RUN_ROOT / run_id, ignore_errors=True)
-        ts.evaluate_splits({"model_id": record["model_id"]}, record["predictions"],
-                           ROOT / "data" / "processed", config_file, RUN_ROOT, SEED,
-                           ("test",), ROOT / "results" / "predictions")
+        ts.predict_saved(config_file, artifact, entry["artifact_sha256"],
+                         ROOT / "data" / "processed", ROOT / "data" / "word_cache",
+                         PREDICTION_DIR, RUN_ROOT, SEED)
+        write_json(receipt, {"freeze_sha256": freeze["freeze_sha256"],
+                            "metrics_sha256": file_sha256(output),
+                            "predictions_sha256": file_sha256(
+                                RUN_ROOT / run_id / "scored_predictions.csv")})
         evaluated += 1
     log("test_evaluation_done", evaluated=evaluated)
 
@@ -394,16 +477,16 @@ def stage_collect():
             shutil.copyfile(run_dir / name, target / name)
         copied += 1
     log("shared_runs_collected", runs=copied)
-    registry_path = ROOT / "results" / "experiment_registry_A.csv"
+    registry_path = REGISTRY_PATH
     write_registry(registry_path, build_registry())
     log("registry_written", path=str(registry_path))
     from summarize_results import summarize
-    summarize(SHARED_ROOT, ROOT / "results" / "summary.csv")
-    log("summary_written", path=str(ROOT / "results" / "summary.csv"))
+    summarize(SHARED_ROOT, SUMMARY_PATH)
+    log("summary_written", path=str(SUMMARY_PATH))
 
 
 def write_search_log(points):
-    path = ROOT / "results" / "statistical_search_log.csv"
+    path = SEARCH_LOG_PATH
     with path.open("w", encoding="utf-8-sig", newline="") as target:
         writer = csv.writer(target)
         writer.writerow(["model", "search_point", "hyperparameters", "val_macro_f1", "fit_seconds"])
@@ -416,7 +499,7 @@ def write_search_log(points):
 def build_registry():
     rows = []
     for config_file in sorted(CONFIG_DIR.glob("*.json")):
-        if config_file.name == STATE_PATH.name:
+        if config_file in (STATE_PATH, FREEZE_PATH):
             continue
         config = read_json(config_file)
         model_id = config["model_id"]
@@ -462,17 +545,46 @@ def write_registry(path, rows):
 
 STAGES = {"baseline": stage_baseline, "search": stage_search, "ablation": stage_ablation,
           "extras": stage_extras, "learning": stage_learning, "test": stage_test,
+          "freeze": stage_freeze,
           "collect": lambda force=None: stage_collect()}
+
+
+def configure_workspace(path):
+    """新实验使用仓库内独立目录，既有记录与配置保持原样。"""
+    global CONFIG_DIR, SEARCH_DIR, RUN_ROOT, SHARED_ROOT, RECORD_DIR, SELECTED_TERMS_DIR
+    global STATE_PATH, LOG_PATH, ARTIFACT_DIR, PREDICTION_DIR, FREEZE_PATH
+    global REGISTRY_PATH, SUMMARY_PATH, SEARCH_LOG_PATH
+    path = path.resolve()
+    path.relative_to(ROOT)
+    CONFIG_DIR, RUN_ROOT = path / "configs", path / "runs"
+    SEARCH_DIR, SHARED_ROOT = CONFIG_DIR / "search", path / "shared_runs"
+    RECORD_DIR, SELECTED_TERMS_DIR = path / "records", path / "selected_terms"
+    STATE_PATH, LOG_PATH = CONFIG_DIR / "matrix_state.json", path / "matrix_log.jsonl"
+    ARTIFACT_DIR, PREDICTION_DIR = path / "models", path / "predictions"
+    FREEZE_PATH = CONFIG_DIR / "test_freeze.json"
+    REGISTRY_PATH, SUMMARY_PATH = path / "registry.csv", path / "summary.csv"
+    SEARCH_LOG_PATH = path / "search_log.csv"
+    path.mkdir(parents=True, exist_ok=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description="A 端统计模型实验矩阵编排")
     parser.add_argument("--stage", default="all", choices=("all", *STAGES))
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--workspace", type=Path,
+                        help="仓库内新实验目录，例如 artifacts/statistical_p0_v1；不覆盖历史结果")
+    parser.add_argument("--confirm-test", action="store_true",
+                        help="仅 --stage test 可用；确认按冻结清单执行测试")
     arguments = parser.parse_args()
-    if arguments.force and arguments.stage in ("all", "baseline") and LOG_PATH.exists():
-        LOG_PATH.write_text("", encoding="utf-8")
-    order = ("baseline", "search", "ablation", "extras", "learning", "test", "collect")
+    if arguments.workspace:
+        configure_workspace(arguments.workspace)
+    if arguments.stage == "test" and not arguments.confirm_test:
+        parser.error("测试需要 --confirm-test 和事先生成的冻结清单")
+    if arguments.confirm_test and arguments.stage != "test":
+        parser.error("--confirm-test 仅用于 --stage test")
+    if FREEZE_PATH.exists() and arguments.stage not in ("test", "collect"):
+        parser.error("工作区已经冻结；禁止继续改配置或训练")
+    order = ("baseline", "search", "ablation", "extras", "learning", "collect")
     stages = order if arguments.stage == "all" else (arguments.stage,)
     log("start", stages=stages, force=arguments.force,
         data_version=read_json(ROOT / "data" / "processed" / "manifest.json")["data_version"])

@@ -1,0 +1,40 @@
+{
+  "analysis_id": "A_P0_20261206",
+  "registered_on": "2026-12-06",
+  "design_status": "exploratory_after_inspection_of_existing_test_results",
+  "split": "test",
+  "training_seed": 42,
+  "resampling_seed": 2026,
+  "repetitions": 10000,
+  "alpha": 0.05,
+  "primary_metric": "macro_f1",
+  "multiplicity": "Holm over available registered comparisons; pending comparisons require a new analysis version",
+  "comparisons": [
+    {
+      "id": "nb_full_vs_chi2_20k",
+      "model_a": "nb_count_full",
+      "model_b": "nb_count_chi2_k20000"
+    },
+    {
+      "id": "nb_vs_textcnn_random",
+      "model_a": "nb_count_chi2_k20000",
+      "model_b": "textcnn_random_d300_l512"
+    },
+    {
+      "id": "textcnn_random_vs_fasttext_update",
+      "model_a": "textcnn_random_d300_l512",
+      "model_b": "textcnn_fasttext_trainable_d300_l512"
+    },
+    {
+      "id": "bilstm_random_vs_fasttext_update",
+      "model_a": "bilstm_random_d300_l512",
+      "model_b": "bilstm_fasttext_trainable_d300_l512"
+    }
+  ],
+  "pending_comparisons": [
+    {
+      "id": "textcnn_fasttext_original_vs_rescaled",
+      "status": "waiting_for_B_registered_rescaled_embedding_runs"
+    }
+  ]
+}

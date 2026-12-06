@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": {
+    "registry_rows": 30,
+    "expected_samples": {
+      "val": 4970,
+      "test": 9952
+    },
+    "best_by_validation": {
+      "dt": {
+        "model_id": "dt_count_frequency_k5000",
+        "val_macro_f1": 0.850481763223726,
+        "test_macro_f1": 0.8773183226058073,
+        "best_if_selected_on_test": {
+          "model_id": "dt_count_f_classif_k5000",
+          "test_macro_f1": 0.8788490717644957
+        },
+        "note": "验证集最优与测试集最优不是同一配置，报告必须使用验证集最优"
+      },
+      "nb": {
+        "model_id": "nb_count_chi2_k20000",
+        "val_macro_f1": 0.9482891224350327,
+        "test_macro_f1": 0.9426809042616207,
+        "best_if_selected_on_test": {
+          "model_id": "nb_count_full",
+          "test_macro_f1": 0.9427107779823517
+        },
+        "note": "验证集最优与测试集最优不是同一配置，报告必须使用验证集最优"
+      }
+    },
+    "sample_coverage_check": "results\\runs\\dt_count_chi2_k10000_s42_test\\scored_predictions.csv"
+  },
+  "failures": [],
+  "registry_sha256": "ae9067e64f0b2d086f8ae362172e753d8c00d18f13ae1b6066ba781d957f7b53"
+}

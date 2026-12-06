@@ -1,13 +1,14 @@
 """A 端统计模型训练入口。
 
 一条命令完成：校验公共数据与分词缓存版本 → 在训练集上建立向量器 → 按配置做特征筛选
-→ 拟合 NB／DT → 输出验证集与测试集预测 → 记录训练产物与耗时 → 调用公共评测器。
+→ 拟合 NB／DT → 输出验证集预测并保存模型 → 记录产物 → 调用公共评测器。
+测试必须使用 run_statistical_matrix.py 的冻结清单和独立测试阶段，不重新训练。
 
 预测文件严格遵循公共格式 ``sample_id,pred_label_id``，真实标签只由 evaluate.py 从公共数据读取。
 
 示例::
 
-    python scripts/train_statistical.py --config configs/statistical/nb_tfidf_full.json --evaluate
+    python scripts/train_statistical.py --config configs/statistical/nb_count_full.json --evaluate
 
 矩阵批量运行请使用 ``scripts/run_statistical_matrix.py``；它把向量化结果缓存在同一进程内，
 但调用的是与本文件完全相同的函数，结果与逐条运行一致。
@@ -93,14 +94,14 @@ def package_version(name):
         return None
 
 
-def _load_inputs(data_dir, word_dir, fraction, shared):
+def _load_inputs(data_dir, word_dir, fraction, shared, splits=("train", "val")):
     """读取公共数据与分词缓存；批量运行时复用同一份对象。"""
-    key = ("inputs", str(data_dir), str(word_dir), float(fraction))
+    key = ("inputs", str(data_dir), str(word_dir), float(fraction), tuple(splits))
     if shared is not None and key in shared:
         return shared[key]
-    rows = {split: list(read_rows(data_dir / f"{split}.jsonl")) for split in SPLITS}
+    rows = {split: list(read_rows(data_dir / f"{split}.jsonl")) for split in splits}
     tokens = {split: aligned_tokens(rows[split], read_token_rows(word_dir / f"{split}.tokens.jsonl"),
-                                    split) for split in SPLITS}
+                                    split) for split in splits}
     train_rows = rows["train"]
     train_tokens = tokens["train"]
     subset = load_subset(fraction, data_dir)
@@ -177,11 +178,29 @@ def describe_importance(classifier, key, terms, selected, labels_present):
 
 
 def run(config_path, data_dir, word_dir, predictions_dir, record_dir, seed, do_evaluate,
-        run_root, splits=("val", "test"), shared=None, selected_terms_dir=None):
+        run_root, splits=("val",), shared=None, selected_terms_dir=None, artifact_dir=None):
+    if tuple(splits) != ("val",):
+        raise ValueError("训练入口只允许 val；测试须先冻结配置，再加载保存的模型")
     started = time.perf_counter()
     config_path = Path(config_path).resolve()
     config = read_json(config_path)
+    import re
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", config["model_id"]):
+        raise ValueError("非法 model_id")
+    artifact_dir = artifact_dir or ROOT / "artifacts" / "statistical"
+    bundle_path = artifact_dir / f"{config['model_id']}_s{seed}.pkl"
+    record_path = record_dir / f"{config['model_id']}.json"
+    if (bundle_path.exists() or record_path.exists()
+            or (predictions_dir / f"{config['model_id']}_val.csv").exists()
+            or (run_root / f"{config['model_id']}_s{seed}_val").exists()):
+        raise FileExistsError("训练产物已存在；请使用新的 --workspace 或输出目录，不覆盖历史运行")
     manifest, word_manifest = verify_public_data(data_dir, word_dir)
+    if config.get("word_cache_version") != word_manifest["word_cache_version"]:
+        raise ValueError("配置与分词缓存版本不一致")
+    for split in ("train", "val"):
+        name = f"{split}.tokens.jsonl"
+        if file_sha256(word_dir / name) != word_manifest["artifacts_sha256"][name]:
+            raise ValueError(f"分词缓存摘要不一致: {name}")
     key = model_key(config["model_family"])
     representation = config["representation"]
     min_df = int(config.get("min_df", 2))
@@ -237,7 +256,7 @@ def run(config_path, data_dir, word_dir, predictions_dir, record_dir, seed, do_e
         "word_cache_version": None if word_manifest is None else word_manifest["word_cache_version"],
         "training_fraction": fraction,
         "training_samples": int(len(inputs["train_rows"])),
-        "split_samples": {split: int(len(rows[split])) for split in SPLITS},
+        "split_samples": {split: int(len(rows[split])) for split in rows},
         "candidate_features": candidate_features,
         "selection": selection_info,
         "selected_terms_sha256": __import__("hashlib").sha256(
@@ -257,8 +276,21 @@ def run(config_path, data_dir, word_dir, predictions_dir, record_dir, seed, do_e
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "command": sys.argv,
     }
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    bundle = {
+        "config_sha256": record["config_sha256"],
+        "data_version": record["data_version"],
+        "word_cache_version": record["word_cache_version"],
+        "seed": seed, "vectorizer": vectorizer, "selected": selected,
+        "classifier": classifier,
+    }
+    with bundle_path.open("xb") as target:
+        pickle.dump(bundle, target, protocol=4)
+    record["model_artifact"] = str(bundle_path.relative_to(ROOT))
+    record["model_artifact_sha256"] = file_sha256(bundle_path)
+    record["evaluation_policy"] = "validation_only; frozen-artifact test in separate stage"
     record_dir.mkdir(parents=True, exist_ok=True)
-    write_json(record_dir / f"{config['model_id']}.json", record)
+    write_json(record_path, record)
 
     if config.get("record_selected_terms") and selected_terms_dir is not None:
         selected_terms_dir.mkdir(parents=True, exist_ok=True)
@@ -278,6 +310,36 @@ def run(config_path, data_dir, word_dir, predictions_dir, record_dir, seed, do_e
         evaluate_splits(config, prediction_files, data_dir, config_path, run_root, seed, splits,
                         predictions_dir)
     return record
+
+
+def predict_saved(config_path, artifact_path, expected_sha256, data_dir, word_dir,
+                  predictions_dir, run_root, seed):
+    """只加载本机可信训练产物；冻结清单的摘要校验不能替代 pickle 来源信任。"""
+    config = read_json(config_path)
+    manifest, word_manifest = verify_public_data(data_dir, word_dir)
+    if file_sha256(artifact_path) != expected_sha256:
+        raise ValueError("冻结后的模型产物已改变")
+    output = run_root / f"{config['model_id']}_s{seed}_test"
+    path = predictions_dir / f"{config['model_id']}_test.csv"
+    if output.exists() or path.exists():
+        raise FileExistsError("测试产物已存在，拒绝覆盖")
+    with Path(artifact_path).open("rb") as source:
+        bundle = pickle.load(source)
+    expected = {"config_sha256": canonical_sha256(config), "data_version": manifest["data_version"],
+                "word_cache_version": word_manifest["word_cache_version"], "seed": seed}
+    if any(bundle.get(key) != value for key, value in expected.items()):
+        raise ValueError("模型与冻结配置、数据、词表或种子不一致")
+    if config.get("word_cache_version") != word_manifest["word_cache_version"]:
+        raise ValueError("配置与分词缓存版本不一致")
+    if file_sha256(word_dir / "test.tokens.jsonl") != word_manifest["artifacts_sha256"]["test.tokens.jsonl"]:
+        raise ValueError("测试分词缓存摘要不一致")
+    rows = list(read_rows(data_dir / "test.jsonl"))
+    tokens = aligned_tokens(rows, read_token_rows(word_dir / "test.tokens.jsonl"), "test")
+    matrix = bundle["vectorizer"].transform(tokens)[:, bundle["selected"]]
+    guess = bundle["classifier"].predict(matrix)
+    write_predictions(path, [row["sample_id"] for row in rows], guess)
+    files = {"test": {"path": str(path.relative_to(ROOT)), "sha256": file_sha256(path)}}
+    evaluate_splits(config, files, data_dir, config_path, run_root, seed, ("test",), predictions_dir)
 
 
 def evaluate_splits(config, prediction_files, data_dir, config_path, run_root, seed, splits,
@@ -306,7 +368,7 @@ def main():
                         default=ROOT / "results" / "feature_selection")
     parser.add_argument("--run-root", type=Path, default=ROOT / "results" / "runs")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--splits", default="val,test")
+    parser.add_argument("--splits", default="val", choices=("val",))
     parser.add_argument("--evaluate", action="store_true")
     arguments = parser.parse_args()
     run(arguments.config, arguments.data_dir, arguments.word_dir, arguments.predictions_dir,

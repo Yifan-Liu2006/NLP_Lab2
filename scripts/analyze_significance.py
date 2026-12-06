@@ -1,6 +1,6 @@
 """A 端显著性分析：Macro-F1 的 Bootstrap 置信区间 + 配对 McNemar 检验。
 
-两个方法解决“单种子 + 单次划分看不出差异是否真实”的问题：
+两个方法估计固定模型的测试样本不确定性，不解决训练种子方差：
 
 1. Bootstrap 置信区间（全组 12 组配置都能算）。
    给定混淆矩阵 C，任何由 C 决定的指标都可以用“按单元格计数做多项式重抽样”精确复现
@@ -15,10 +15,9 @@
    核验后放入 results/runs/），因此 39 组配对（A 端内部 25 组 + 跨家族 14 组）全部可计算。
 
 显著性判定口径（须与 docs/A端实验记录.md §10.2、report/03 §3.9 保持一致）：
-  * 主口径 = 未经校正的原始双侧 p 值，alpha = 0.05。CSV 的 p_value 保留原始值，
-    正文所有「显著／不显著」一律按此口径判定。
-  * 一次性做 39 组检验会抬高族系错误率，因此另附 Holm–Bonferroni 逐步校正后的
-    p_value_holm 与 significant_holm 作为稳健性参考；校正后翻转的项在正文单独说明。
+  * 主口径 = 39 组比较的 Holm 校正双侧 p 值，alpha = 0.05。
+  * CSV 保留原始 p_value 便于核对。检验对象是预测对错，不是 Macro-F1。
+  * 默认输出 results/p0，保留旧结果作为历史快照。
 
 输出：
   results/A_bootstrap_ci.csv
@@ -48,7 +47,7 @@ ALPHA = 0.05
 
 
 def add_multiple_testing_columns(rows, alpha=ALPHA):
-    """保留原始 p 值作为主口径，另附 Holm–Bonferroni 校正结果。
+    """保留原始 p 值，并计算作为主口径的 Holm–Bonferroni 校正结果。
 
     Holm 逐步法：把 m 个 p 值升序排列，第 k 个（k 从 0 起）乘以 (m-k)，
     与前面已得到的结果取累积最大值，最后截断到 1 以保证单调不减。
@@ -340,25 +339,29 @@ def main():
     parser.add_argument("--reps", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--split", default="test")
+    parser.add_argument("--training-seed", type=int, default=42)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results" / "p0")
     arguments = parser.parse_args()
 
-    runs = load_shared_runs()
+    runs = [run for run in load_shared_runs() if run["seed"] == arguments.training_seed]
     if not runs:
         raise SystemExit("results/shared_runs 中没有可用的 metrics.json")
     print(f"载入 {len(runs)} 次正式运行", flush=True)
 
+    output = arguments.output_dir
+    output.mkdir(parents=True, exist_ok=True)
     bootstrap_rows = bootstrap_all(runs, arguments.reps, arguments.seed)
-    write_csv(ROOT / "results" / "A_bootstrap_ci.csv", bootstrap_rows)
+    write_csv(output / "A_bootstrap_ci.csv", bootstrap_rows)
 
     mcnemar_rows, missing = mcnemar_all(runs, arguments.split)
     mcnemar_rows = add_multiple_testing_columns(mcnemar_rows, ALPHA)
-    write_csv(ROOT / "results" / "A_mcnemar.csv", mcnemar_rows)
+    write_csv(output / "A_mcnemar.csv", mcnemar_rows)
     print(f"McNemar：{len(mcnemar_rows)} 个配对，其中 {missing} 个运行缺少逐样本预测", flush=True)
 
     try:
         plot_intervals(bootstrap_rows, arguments.split,
-                       FIGURE_DIR / "A_bootstrap_ci_test.png",
-                       FIGURE_DIR / "A_bootstrap_ci_test.svg")
+                       output / "A_bootstrap_ci_test.png",
+                       output / "A_bootstrap_ci_test.svg")
         print("已输出置信区间图", flush=True)
     except Exception as error:  # 绘图失败不影响数值结果
         print(f"绘图失败: {error}", flush=True)
@@ -381,19 +384,19 @@ def main():
         "cross_family_pairs": sum(1 for row in mcnemar_rows
                                   if str(row.get("comparison", "")).startswith("cross_family")),
         "alpha": ALPHA,
-        "p_value_convention": "raw_two_sided_p_value_no_correction",
-        "multiple_testing_correction": "holm_bonferroni_step_down_supplementary",
+        "training_seed": arguments.training_seed,
+        "p_value_convention": "holm_corrected_two_sided_primary",
+        "multiple_testing_correction": "holm_bonferroni_step_down_primary",
         "significant_raw": sum(1 for row in mcnemar_rows if row.get("significant_raw") is True),
         "significant_holm": sum(1 for row in mcnemar_rows if row.get("significant_holm") is True),
         "flipped_by_holm": flipped,
-        "note": ("主口径为未校正的原始双侧 p 值，alpha=0.05；正文所有「显著／不显著」按此判定。"
-                 "39 组检验同时给出 Holm–Bonferroni 校正后的 p_value_holm 作为稳健性参考，"
-                 "flipped_by_holm 列出校正后不再显著的项（正文已单独说明）。"
+        "note": ("主口径为 39 组检验的 Holm 校正双侧 p 值，alpha=0.05。"
+                 "保留原始 p_value，flipped_by_holm 列出校正后不再显著的项。"
                  "跨家族配对检验使用 B 端交接的测试集 scored_predictions.csv（已由 "
                  "scripts/import_b_predictions.py 核对 SHA256、样本覆盖与重算指标）。"
                  "McNemar 检验的是逐样本对错差异，不直接检验 Macro-F1，也不能评估训练种子方差。"),
     }
-    write_json(ROOT / "results" / "A_significance_summary.json", summary)
+    write_json(output / "A_significance_summary.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 
 
