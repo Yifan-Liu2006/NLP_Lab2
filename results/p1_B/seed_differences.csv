@@ -1,0 +1,13 @@
+﻿comparison,split,seed,delta_macro_f1_pp
+scaled_minus_original,val,42,1.1951378025135129
+scaled_minus_original,val,2026,-0.07355665015438273
+scaled_minus_original,val,3407,0.7929581264622287
+scaled_minus_random,val,42,0.26808528002533194
+scaled_minus_random,val,2026,-1.1428777349221209
+scaled_minus_random,val,3407,-0.1867620125741709
+scaled_minus_original,test,42,1.2850869713882163
+scaled_minus_original,test,2026,0.3656436395797269
+scaled_minus_original,test,3407,0.6069520487713365
+scaled_minus_random,test,42,0.03303732729614817
+scaled_minus_random,test,2026,-0.7789943224933871
+scaled_minus_random,test,3407,-0.07881444858740538

@@ -6,7 +6,7 @@ from pathlib import Path
 from docx import Document
 from pypdf import PdfReader
 
-from common import ROOT, file_sha256, write_json
+from common import ROOT, file_sha256, read_json, write_json
 
 
 def verify():
@@ -45,6 +45,10 @@ def verify():
     pdf_text = "\n".join(page.extract_text() for page in reader.pages)
     assert "96.4501" in pdf_text and "0.2015" in pdf_text and "六、总结" in pdf_text
     assert "图3-1" in "".join(pdf_text.split())
+    cross_review = ROOT / "results/a9_multiseed/B_cross_review.json"
+    review = read_json(cross_review) if cross_review.exists() else {}
+    reviewed = (review.get("status") == "passed"
+                and review.get("report_sha256") == file_sha256(path))
     result = {
         "status": "passed", "word_exported_pages": len(reader.pages),
         "report_sha256": file_sha256(path), "render_pdf_sha256": file_sha256(pdf),
@@ -54,7 +58,7 @@ def verify():
                    "Word pagination within five pages", "no old missing-seed statement",
                    "rendered values and conclusion present",
                    "framework figure and caption inside section three"],
-        "cross_review_by_B": "pending",
+        "cross_review_by_B": "passed" if reviewed else "pending",
         "scope": "A9 aggregation, new-seed prediction/log audit and A10 integration; no P1/P2 experiments",
     }
     write_json(ROOT / "results/a9_multiseed/A10_checks.json", result)

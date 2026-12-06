@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "reviewer_role": "B",
+  "reviewed_on": "2026-12-06",
+  "report_sha256": "cb083e5ff891c9b2c1a6a557abb4e1e6a28511b213a8a4a11af86a6c847c157a",
+  "report_changed": false,
+  "word_pages": 4,
+  "pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "table_numeric_cells_independently_recomputed": 36,
+  "new_training_records_checked": 12,
+  "new_train_test_logs_checked": 24,
+  "local_checkpoint_checksums_checked": 12,
+  "seed_matched_initialization_controls_checked": 6,
+  "inference_rerun": false,
+  "findings_blocking_finalization": [],
+  "notes": [
+    "A handoff excludes weights; B local weights match recorded digests",
+    "Qwen remains seed 42 only; word models use 42/2026/3407",
+    "P1/P2 excluded"
+  ],
+  "render_pdf_sha256": "112eff8c5162949703a3185b2cdfe05f1bd44ed747ab3c4687289ebb9d54d090",
+  "evidence_sha256": {
+    "docs/B_最终报告交叉复核.md": "4c202ee81ef3730426c8b8ac2e6230a113daab877d1461ac876eb895336cb31c",
+    "results/a9_multiseed/test_summary.csv": "1fccd9a053c86a754f73eb05138bf50a485cad29623ce3cc58405058dcd8121d",
+    "results/a9_multiseed/seed_metrics.csv": "c2d3ca12139391693907f907785ab9406e2a52c879becfeb828ae7eecdcf8207",
+    "results/a9_multiseed/training_audit.csv": "1277827c15711ea5dae8575a3d628aca1edde13c218ad803b07d1117522e4dc0"
+  }
+}

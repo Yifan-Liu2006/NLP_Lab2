@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "scaling": {
+    "factor": 0.04950107506717763,
+    "covered_mean_norm_before": 10.09542988564453,
+    "covered_mean_norm_after": 0.49973463260753603,
+    "target_mean_norm": 0.49973463260471834,
+    "reference_seed": 42,
+    "reference_embedding_sha256": "94a1eb39a7ec2e723ec7063e3f290226174fff776c2b30dde978ac4288f0dbbd",
+    "reference": "reconstructed pretraining random TextCNN embedding; covered rows only",
+    "covered_rows": 22804,
+    "uncovered_unchanged": true,
+    "pad_zero": true,
+    "method": "one positive global factor; float64 statistics and multiply, float32 output"
+  },
+  "controls": [
+    {
+      "seed": 42,
+      "non_embedding_sha256": "3ded2e77b157f4a8e6e7c3bb38ea76e2ddd065b047d6c58178e91549bbf5f124",
+      "matches_historical_original": true,
+      "cpu_rng_equal": true,
+      "first_epoch_sampler_order_sha256": "9eff9635389d9b97ba9dd1eab2b68a4e87d9513c0b43eb430725386544b43183"
+    },
+    {
+      "seed": 2026,
+      "non_embedding_sha256": "8145bd018284eb60b3a4af4df507e262b58c297634621234e5c1ddb11a91aa89",
+      "matches_historical_original": true,
+      "cpu_rng_equal": true,
+      "first_epoch_sampler_order_sha256": "f8cb37e303b4fd426be6cdc7ea38bfeb3d3cc72882fee13e3d152dd3bda893c5"
+    },
+    {
+      "seed": 3407,
+      "non_embedding_sha256": "42daea2b998c859979a3bdf3762dcb53512ca4ece0c005e74d6b45c501c72f88",
+      "matches_historical_original": true,
+      "cpu_rng_equal": true,
+      "first_epoch_sampler_order_sha256": "5c537fdf2a15e8f997b51e7661e7915ed57e5920ab51e708c50fc834693e2fab"
+    }
+  ],
+  "covered_file_unchanged": true,
+  "scaled_initial_embedding_sha256": "79b4c5bfb6a507677a0d4f653d8c0dd2899e7f9ea6a4d7df18cbd9c6b88a534e",
+  "base_config_sha256": "b2eab8f31ff8f696f95940ee2da4e8f94f28fda5347d5dcfb59a0c19bc881d4c",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467"
+}
