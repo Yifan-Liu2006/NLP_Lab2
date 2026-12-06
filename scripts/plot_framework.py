@@ -63,7 +63,7 @@ def draw():
         (1, "#EFF7F3", "#559179", "统计模型",
          ["jieba 分词 → Count / TF-IDF",
           "Count 上比较词频 / χ²",
-          "文档频率 / ANOVA F 筛选",
+          "文档频率 / ANOVA F / IG 筛选",
           "Multinomial NB / CART"]),
         (34, "#F0F5FB", "#6488B3", "词级神经网络",
          ["jieba 词表 50,002；截断 512 词",
