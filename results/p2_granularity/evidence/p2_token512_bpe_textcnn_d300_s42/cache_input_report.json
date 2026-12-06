@@ -1,0 +1,107 @@
+{
+  "train": {
+    "samples": 49638,
+    "token_lengths_before_truncation": {
+      "count": 49638,
+      "min": 3,
+      "max": 13135,
+      "mean": 480.97687255731495,
+      "p25": 187,
+      "p50": 362,
+      "p75": 604,
+      "p95": 1343,
+      "p99": 2291
+    },
+    "tokens_before_truncation": 23874730,
+    "tokens_after_truncation": 16666892,
+    "unk_tokens_before_truncation": 0,
+    "unk_tokens_after_truncation": 0,
+    "unk_ratio_before_truncation": 0.0,
+    "unk_ratio_after_truncation": 0.0,
+    "truncated_samples": 16109,
+    "truncated_sample_ratio": 0.3245295942624602,
+    "retained_character_endpoint": {
+      "count": 49638,
+      "min": 8,
+      "max": 1555,
+      "mean": 639.4296103791451,
+      "p25": 352,
+      "p50": 689,
+      "p75": 934,
+      "p95": 1068,
+      "p99": 1130
+    },
+    "mean_retained_original_character_ratio": 0.8844311913109049,
+    "character_coverage_definition": "last retained token end / normalized original code-point length; trailing whitespace excluded"
+  },
+  "val": {
+    "samples": 4970,
+    "token_lengths_before_truncation": {
+      "count": 4970,
+      "min": 8,
+      "max": 4741,
+      "mean": 463.2845070422535,
+      "p25": 204,
+      "p50": 334,
+      "p75": 557,
+      "p95": 1312,
+      "p99": 2281
+    },
+    "tokens_before_truncation": 2302524,
+    "tokens_after_truncation": 1665983,
+    "unk_tokens_before_truncation": 135,
+    "unk_tokens_after_truncation": 87,
+    "unk_ratio_before_truncation": 5.8631310683406554e-05,
+    "unk_ratio_after_truncation": 5.222142122698731e-05,
+    "truncated_samples": 1413,
+    "truncated_sample_ratio": 0.28430583501006035,
+    "retained_character_endpoint": {
+      "count": 4970,
+      "min": 15,
+      "max": 1321,
+      "mean": 631.1034205231389,
+      "p25": 378,
+      "p50": 622,
+      "p75": 899,
+      "p95": 1075,
+      "p99": 1189
+    },
+    "mean_retained_original_character_ratio": 0.8982214703392872,
+    "character_coverage_definition": "last retained token end / normalized original code-point length; trailing whitespace excluded"
+  },
+  "test": {
+    "samples": 9952,
+    "token_lengths_before_truncation": {
+      "count": 9952,
+      "min": 6,
+      "max": 7361,
+      "mean": 512.2280948553055,
+      "p25": 230,
+      "p50": 388,
+      "p75": 617,
+      "p95": 1374,
+      "p99": 2311
+    },
+    "tokens_before_truncation": 5097694,
+    "tokens_after_truncation": 3554448,
+    "unk_tokens_before_truncation": 191,
+    "unk_tokens_after_truncation": 110,
+    "unk_ratio_before_truncation": 3.746792177011802e-05,
+    "unk_ratio_after_truncation": 3.094714003412063e-05,
+    "truncated_samples": 3438,
+    "truncated_sample_ratio": 0.3454581993569132,
+    "retained_character_endpoint": {
+      "count": 9952,
+      "min": 13,
+      "max": 1275,
+      "mean": 673.5366760450161,
+      "p25": 429,
+      "p50": 726,
+      "p75": 927,
+      "p95": 1064,
+      "p99": 1128
+    },
+    "mean_retained_original_character_ratio": 0.8771903125630647,
+    "character_coverage_definition": "last retained token end / normalized original code-point length; trailing whitespace excluded"
+  }
+}

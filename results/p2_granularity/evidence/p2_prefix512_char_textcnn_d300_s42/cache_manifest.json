@@ -1,0 +1,20 @@
+{
+  "source_data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "plan_sha256": "ced9070aada99032c75b341f1c185e1dc038967cc41d6799c1e1e6ab407d1f08",
+  "granularity": "char",
+  "condition": "prefix512",
+  "fit_split": "train",
+  "allocated_vocabulary_size": 50002,
+  "active_vocabulary_size": 5744,
+  "tokenizer_sha256": null,
+  "historical_word_cache_version": null,
+  "jieba_dictionary_sha256": null,
+  "artifacts_sha256": {
+    "neural_word_vocab.json": "50986519a3ce260499b216f4b46b9f134f8b9856d5cb05e5cd368a2013d68c1e",
+    "train.tokens.jsonl": "249b12060d9dda8065bf32bce53e4422afdad66d6beb353f610b6a9d99ccd507",
+    "val.tokens.jsonl": "786999abe9f1a33fbd2d4d82a5532872cf38115a4502e4064c87cee7ca4a8c77",
+    "test.tokens.jsonl": "caf07492a267d49f65d965d017d16cf5d9dc6eed309afa260e8cadafbbcc5148",
+    "input_report.json": "f9756e13f5317f272d097c26de90e4ea23515885d032b823aac77279c7ccfd46"
+  },
+  "word_cache_version": "d2f58b9e4389e30e763550316e25a6735ccc266f9195d185baff1552456acd59"
+}

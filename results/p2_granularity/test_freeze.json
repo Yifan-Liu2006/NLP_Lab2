@@ -1,0 +1,48 @@
+{
+  "created_at_utc": "2026-12-06T11:46:23.183480+00:00",
+  "design_freeze_sha256": "83988e633a7d68369ad20b97bdf8570b5c1a3698d5b3f49f321e82376583d05c",
+  "runs": [
+    {
+      "run_id": "p2_token512_word_textcnn_d300_s42",
+      "config_sha256": "9356c3e6dad4d041c335301f0c930d78ebce7129be3c32910be7b5417b8d11d4",
+      "checkpoint_sha256": "826a9c7e0b344c100330a8d1fd0f3845fbd040aca94bf8a2ddacda98b2f3a5d7",
+      "training_sha256": "9538adedd64db65a8cd991093226a4caea8c7d02e8bf9a017be93e8cc2999da3",
+      "best_epoch": 3
+    },
+    {
+      "run_id": "p2_token512_char_textcnn_d300_s42",
+      "config_sha256": "ac5545c73e91f90bf45badedf2ca41d6ef227618fe97d06e5e1f1497495fd469",
+      "checkpoint_sha256": "5a85669b73e46ca5f1d8ebc7708ca89451d3284c3c553ee96cbf74cc713d6ad0",
+      "training_sha256": "72f2a67423c9ce427f535d4f3345caf883b8716c23395044fcdfb4ebe497aafc",
+      "best_epoch": 3
+    },
+    {
+      "run_id": "p2_token512_bpe_textcnn_d300_s42",
+      "config_sha256": "b19edea4fe100513b858d855103ab281cd11c8eceb5d69d310edf1f8f21e4383",
+      "checkpoint_sha256": "d5139a363e6480c9e02f4dacff9631fad3d64c71a77d74345549707355d38371",
+      "training_sha256": "96eeb0303f415aebf22ffb906191e035f44772689daab29cd7ad1d2e6171e253",
+      "best_epoch": 2
+    },
+    {
+      "run_id": "p2_prefix512_word_textcnn_d300_s42",
+      "config_sha256": "6cef76bdb5fe9ffbf25f245d3ac7f651d602036f109f23cf00dfcb62099156d2",
+      "checkpoint_sha256": "d6d9e8e5d83e41dad71552a8acfc7a2cb634055944ef03de9c3aad7c4764b8dd",
+      "training_sha256": "260c71829f2f53610dda189b66ca667c83c156578118a4ee7cf6516096f68910",
+      "best_epoch": 4
+    },
+    {
+      "run_id": "p2_prefix512_char_textcnn_d300_s42",
+      "config_sha256": "38ab6f09749fcb3f8722569769c4518a7b177abdfe81307104909cca0b2abf1e",
+      "checkpoint_sha256": "56d18644a4e5c853da25fcc3a44c81ac188eaec7e3dffa4e45dc808355c474b6",
+      "training_sha256": "e32de0e6b4980ee7c57c72fc332d08d6dfe3a1e6fea89c41650737809640df4c",
+      "best_epoch": 3
+    },
+    {
+      "run_id": "p2_prefix512_bpe_textcnn_d300_s42",
+      "config_sha256": "f85edfd13fa26de27430f6bc3a8369d037b0a47c9b5f9bc1f8d9ba3ff714ff05",
+      "checkpoint_sha256": "1f8af654e4bbccd395e7f93282b57dfb13f9543d891649138227234e3f34c31c",
+      "training_sha256": "c3b461c2c720a381d481572102be40eca44163f41b071cf3909d1ff1ac9e8522",
+      "best_epoch": 4
+    }
+  ]
+}

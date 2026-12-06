@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 data/processed/
 data/word_cache/
+data/p2_granularity/
 data/repro_check/
 results/runs/
 results/smoke/

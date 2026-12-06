@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "training_run_id": "p2_token512_word_textcnn_d300_s42",
+  "evaluation_run_id": "p2_token512_word_textcnn_d300_s42_test",
+  "seed": 42,
+  "best_epoch": 3,
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "word_cache_version": "02f26165fa23a0945d0f96d58affb929920f58fe89602cae543edafa01603352",
+  "checkpoint_sha256": "826a9c7e0b344c100330a8d1fd0f3845fbd040aca94bf8a2ddacda98b2f3a5d7",
+  "config_sha256": "9356c3e6dad4d041c335301f0c930d78ebce7129be3c32910be7b5417b8d11d4",
+  "prediction_sha256": "ecfbef5120d81b593609dda1585b52c8f82eb6db321f3cd79f3edc5aba0208df",
+  "inference_script_sha256": "734bda11923aa968e8128fb1db00a39e3196302bda3c5ebe1dd1473de68de5af",
+  "input_statistics": {
+    "split": "test",
+    "samples": 9952,
+    "max_tokens": 512,
+    "oov_token_ratio_before_truncation": 0.044544686922871994,
+    "truncated_samples": 3863,
+    "truncated_sample_ratio": 0.38816318327974275
+  },
+  "total_seconds": 6.543839800004207
+}

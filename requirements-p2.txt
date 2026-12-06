@@ -1,0 +1,5 @@
+numpy==2.1.3
+torch==2.14.0
+jieba==0.42.1
+tokenizers==0.22.2
+matplotlib==3.10.0

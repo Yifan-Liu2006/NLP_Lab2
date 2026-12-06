@@ -1,0 +1,43 @@
+{
+  "owner": "A+B",
+  "experiment_id": "P2_granularity_v1",
+  "model_id": "p2_prefix512_bpe_textcnn_d300",
+  "description": "Exploratory granularity study; equal allocated embedding size",
+  "model_family": "TextCNN",
+  "training_fraction": 1.0,
+  "input_representation": "prefix512/bpe",
+  "word_cache_version": "952cc752440463818380b72dcdf607d117c3b74f513e63fd10d086475a08d152",
+  "embedding_source": null,
+  "embedding_dimension": 300,
+  "embedding_trainable": true,
+  "embedding_initialization": "uniform(-0.05, 0.05); PAD=0",
+  "max_tokens": 512,
+  "truncation": "prefix; right padding; batch-local dynamic padding",
+  "hyperparameters": {
+    "channels": 128,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.5,
+    "batch_size": 64,
+    "evaluation_batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 12,
+    "patience": 3,
+    "gradient_clip": 5.0,
+    "num_workers": 0,
+    "precision": "float32",
+    "cpu_threads": 4
+  },
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": "earliest epoch attaining the maximum validation macro_f1",
+  "seed_policy": [
+    42
+  ],
+  "external_resources": [],
+  "search_space": "single registered baseline configuration; no test-based search"
+}

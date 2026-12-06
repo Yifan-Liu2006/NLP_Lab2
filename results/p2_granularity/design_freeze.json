@@ -1,0 +1,72 @@
+{
+  "status": "registered_before_new_training_and_results",
+  "created_at_utc": "2026-12-06T11:14:10.704911+00:00",
+  "plan": {
+    "experiment_id": "P2_granularity_v1",
+    "design_status": "exploratory_followup_on_previously_inspected_dataset",
+    "question": "Does jieba word segmentation necessarily outperform characters or train-only BPE in downstream classification?",
+    "seed": 42,
+    "granularities": [
+      "word",
+      "char",
+      "bpe"
+    ],
+    "conditions": [
+      "token512",
+      "prefix512"
+    ],
+    "max_tokens": 512,
+    "prefix_characters": 512,
+    "allocated_vocabulary_size": 50002,
+    "bpe_vocabulary_size": 30000,
+    "bpe_min_frequency": 2,
+    "character_min_frequency": 2,
+    "vocabulary_fit_scope": "full training texts only; shared across the two input conditions",
+    "bpe_pre_tokenizer": "WhitespaceSplit; no external vocabulary, byte fallback, or normalization",
+    "prefix_definition": "first 512 Unicode code points of the public normalized text, including whitespace",
+    "model_template": "configs/neural/textcnn_random.json",
+    "checkpoint_selection": "earliest maximum validation Macro-F1; max 12 epochs; patience 3",
+    "budget": "six new full-training runs, one registered seed; do not reuse historical word model across environments",
+    "test_policy": "train all six validation runs, freeze all six checkpoint hashes, then test all six",
+    "paired_analysis": {
+      "reference": "word",
+      "alternatives": [
+        "char",
+        "bpe"
+      ],
+      "family_size": 4,
+      "repetitions": 10000,
+      "resampling_seed": 2026,
+      "alpha": 0.05,
+      "scope": "separate exploratory P2 family; fixed fitted models, not training-seed uncertainty"
+    },
+    "limitations": [
+      "One training seed; no training-variance estimate.",
+      "Previously inspected test set; not confirmatory evidence.",
+      "Equal allocated embedding size controls parameter count but active vocabulary sizes differ.",
+      "Fixed token kernels span different character ranges across granularities.",
+      "Fixed-prefix comparison covers short prefixes, not whole-document segmentation quality.",
+      "Jieba is not a gold word-boundary annotation; no segmentation accuracy is computed."
+    ]
+  },
+  "plan_sha256": "ced9070aada99032c75b341f1c185e1dc038967cc41d6799c1e1e6ab407d1f08",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "implementation_sha256": {
+    "scripts/prepare_p2_granularity.py": "0766a344678a4f6711884203a1f8bbc71a16d65ff60027f5f7c95b2088e9ac8b",
+    "scripts/run_p2_granularity.py": "6a9dd2a423252872fc8e587e9258eeb196731b7d9150ffdd0bc2cbe6cbe5e485",
+    "scripts/analyze_p2_granularity.py": "24f132a3c23473112fd349bcf3d7af85c719e9b911da3f2d5384d2c56e8dfdb0",
+    "scripts/verify_p2_granularity.py": "1cea1d1b37337b4009d57acc726f08ad961d1334f8d12ff845c99a2c11c9a38a",
+    "scripts/train_neural.py": "acdbd82059b1613bd44188fb080d0e69f74ad408a3452e784fc7733d1b98cadf",
+    "scripts/test_neural.py": "734bda11923aa968e8128fb1db00a39e3196302bda3c5ebe1dd1473de68de5af",
+    "scripts/common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47",
+    "scripts/evaluate.py": "a15807ed52315eac34f75cf7e2b1894ba8b32abeb4569ebf5ac935405e9e6307",
+    "src/neural/data.py": "882ca0f9699536a5539fddd1b8905ea4636175c1267142b7aacc09677f1d2531",
+    "src/neural/models.py": "a648852941f898d35da86133ba050ef3e45ab912dc337beb319c3d99d859c52c",
+    "scripts/analyze_paired_f1.py": "61a7bb49a2e3f146b66f0cd5c77e528ce7e64d5b989e77ad8ef7a6d573edd041"
+  },
+  "model_template_sha256": "17052e94201fe9e600b1104f01689e74df8ac52040464fd8561064c6134fbf07",
+  "packages": {
+    "jieba": "0.42.1",
+    "tokenizers": "0.22.2"
+  }
+}

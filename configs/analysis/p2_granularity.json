@@ -1,0 +1,38 @@
+{
+  "experiment_id": "P2_granularity_v1",
+  "design_status": "exploratory_followup_on_previously_inspected_dataset",
+  "question": "Does jieba word segmentation necessarily outperform characters or train-only BPE in downstream classification?",
+  "seed": 42,
+  "granularities": ["word", "char", "bpe"],
+  "conditions": ["token512", "prefix512"],
+  "max_tokens": 512,
+  "prefix_characters": 512,
+  "allocated_vocabulary_size": 50002,
+  "bpe_vocabulary_size": 30000,
+  "bpe_min_frequency": 2,
+  "character_min_frequency": 2,
+  "vocabulary_fit_scope": "full training texts only; shared across the two input conditions",
+  "bpe_pre_tokenizer": "WhitespaceSplit; no external vocabulary, byte fallback, or normalization",
+  "prefix_definition": "first 512 Unicode code points of the public normalized text, including whitespace",
+  "model_template": "configs/neural/textcnn_random.json",
+  "checkpoint_selection": "earliest maximum validation Macro-F1; max 12 epochs; patience 3",
+  "budget": "six new full-training runs, one registered seed; do not reuse historical word model across environments",
+  "test_policy": "train all six validation runs, freeze all six checkpoint hashes, then test all six",
+  "paired_analysis": {
+    "reference": "word",
+    "alternatives": ["char", "bpe"],
+    "family_size": 4,
+    "repetitions": 10000,
+    "resampling_seed": 2026,
+    "alpha": 0.05,
+    "scope": "separate exploratory P2 family; fixed fitted models, not training-seed uncertainty"
+  },
+  "limitations": [
+    "One training seed; no training-variance estimate.",
+    "Previously inspected test set; not confirmatory evidence.",
+    "Equal allocated embedding size controls parameter count but active vocabulary sizes differ.",
+    "Fixed token kernels span different character ranges across granularities.",
+    "Fixed-prefix comparison covers short prefixes, not whole-document segmentation quality.",
+    "Jieba is not a gold word-boundary annotation; no segmentation accuracy is computed."
+  ]
+}

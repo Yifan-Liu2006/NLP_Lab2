@@ -12,3 +12,7 @@ results/p1_scale_handoff_audit/** -text
 docs/figures/*.svg -whitespace
 results/a_scale/*.svg -whitespace
 results/p1_B/*.svg -whitespace
+# Preserve P2 registration, generated configs and evidence hashes.
+configs/analysis/p2_granularity.json -text
+configs/p2/*.json -text
+results/p2_granularity/** -text whitespace=cr-at-eol

@@ -1,0 +1,11 @@
+Evaluating p2_prefix512_char_textcnn_d300_s42: 9952 test samples, epoch 3
+{
+  "sample_count": 9952,
+  "accuracy": 0.9580988745980707,
+  "macro_precision": 0.9581391159828241,
+  "macro_recall": 0.9579943966656614,
+  "macro_f1": 0.9577173825890879,
+  "weighted_f1": 0.9577850490583839,
+  "micro_f1": 0.9580988745980707
+}
+Completed: results/shared_runs/p2_prefix512_char_textcnn_d300_s42_test/
