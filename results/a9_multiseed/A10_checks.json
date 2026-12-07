@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "word_exported_pages": 5,
+  "report_sha256": "e7bd47790e670d8d7314d784293fce9080ff6a2e29f05148d0225c7b6282ef5e",
+  "render_pdf_sha256": "7b7afdb72ea6f873224258c927e75a5d26e3cf595ff210c004910625befe774d",
+  "report_table_rows_checked": 9,
+  "table_numeric_cells_checked": 36,
+  "p1_numeric_cells_checked": 24,
+  "scale_numeric_cells_checked": 9,
+  "figure_count": 2,
+  "caption_count": 2,
+  "checks": [
+    "report table matches A9 test summary",
+    "single-seed std omitted",
+    "Word pagination within five pages",
+    "no old missing-seed statement",
+    "rendered values and conclusion present",
+    "framework figure and caption inside section three"
+  ],
+  "cross_review_by_B": "pending",
+  "historical_cross_review_record": "results/a9_multiseed/B_cross_review.json",
+  "historical_review_matches_current_report": false,
+  "scope": "A9, A6-A8 and three-seed scale analysis integrated; B cross-review pending"
+}

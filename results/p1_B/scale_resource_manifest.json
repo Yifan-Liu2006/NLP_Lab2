@@ -1,0 +1,38 @@
+{
+  "resource_id": "fasttext-wiki-zh-300d",
+  "source_url": "https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.zh.vec",
+  "source_page": "https://fasttext.cc/docs/en/pretrained-vectors.html",
+  "license": "CC-BY-SA-3.0",
+  "source_file": "artifacts/embeddings/raw/wiki.zh.vec",
+  "source_bytes": 861327482,
+  "source_sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef",
+  "source_rows": 332647,
+  "dimension": 300,
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "vocabulary_sha256": "57247a9176d73b7c26e15ce972aa59dafce7855c4bff4370e532de0fafe5de29",
+  "oov_seed": 42,
+  "numpy_version": "2.4.6",
+  "oov_initialization": "numpy.default_rng(seed).uniform(-0.05, 0.05), float32; PAD zero",
+  "matching": "same exact coverage; global positive scaling of covered rows only",
+  "implementation_sha256": "13de9962228d695000d4f0ae46871e3fda44bb605bb0aa44e9b4a982eaef94d8",
+  "artifacts_sha256": {
+    "matrix.npy": "49ba31d589e1b05e503f4ada40278d5dab51becc258a22e5ca9b232e5284f810",
+    "covered.npy": "bfa6319ba1ffafc5e3c7abbd2ccec0176f1ed14ea64880570d11105905a9fc50",
+    "coverage.json": "db177ff42fbdb44ad32ff26b2994443963d5f57d5871d6041fbc8747d3d28901"
+  },
+  "parent_embedding_version": "454177910064c8aecd5beccf4e4e00f947ff1874f6ee9cf9e511f4b9009164e5",
+  "scale_transformation": {
+    "factor": 0.04950107506717763,
+    "covered_mean_norm_before": 10.09542988564453,
+    "covered_mean_norm_after": 0.49973463260753603,
+    "target_mean_norm": 0.49973463260471834,
+    "reference_seed": 42,
+    "reference_embedding_sha256": "94a1eb39a7ec2e723ec7063e3f290226174fff776c2b30dde978ac4288f0dbbd",
+    "reference": "reconstructed pretraining random TextCNN embedding; covered rows only",
+    "covered_rows": 22804,
+    "uncovered_unchanged": true,
+    "pad_zero": true,
+    "method": "one positive global factor; float64 statistics and multiply, float32 output"
+  },
+  "embedding_version": "203da0363bb517347e8bd93eb45ce3c9ce594b8f68e324e64578fba03a300ec4"
+}

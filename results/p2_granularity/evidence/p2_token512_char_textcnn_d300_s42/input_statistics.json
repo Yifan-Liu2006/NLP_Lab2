@@ -1,0 +1,18 @@
+{
+  "train": {
+    "split": "train",
+    "samples": 49638,
+    "max_tokens": 512,
+    "oov_token_ratio_before_truncation": 7.310898622427311e-06,
+    "truncated_samples": 30928,
+    "truncated_sample_ratio": 0.623071034288247
+  },
+  "val": {
+    "split": "val",
+    "samples": 4970,
+    "max_tokens": 512,
+    "oov_token_ratio_before_truncation": 4.264478255144203e-05,
+    "truncated_samples": 3010,
+    "truncated_sample_ratio": 0.6056338028169014
+  }
+}

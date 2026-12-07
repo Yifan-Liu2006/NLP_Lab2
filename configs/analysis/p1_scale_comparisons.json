@@ -1,0 +1,32 @@
+{
+  "analysis_id": "A_P1_SCALE_20261206",
+  "design_status": "exploratory_after_inspection_of_test_summaries_before_new_p_values",
+  "split": "test",
+  "training_seeds": [42, 2026, 3407],
+  "reference_training_seed": 42,
+  "resampling_seed": 2026,
+  "repetitions": 10000,
+  "alpha": 0.05,
+  "primary_metric": "macro_f1",
+  "comparisons": [
+    {
+      "id": "scaled_minus_original",
+      "model_a": "textcnn_fasttext_scaled_trainable_d300_l512",
+      "model_b": "textcnn_fasttext_trainable_d300_l512"
+    },
+    {
+      "id": "scaled_minus_random",
+      "model_a": "textcnn_fasttext_scaled_trainable_d300_l512",
+      "model_b": "textcnn_random_d300_l512"
+    }
+  ],
+  "multiplicity": "One Holm family over all six comparison-by-training-seed tests; seed 42 is the historical reference, other seeds are sensitivity checks.",
+  "cumulative_sensitivity": "Additionally recalculate Holm over the four archived A-P0 p-values and these six p-values; do not overwrite A-P0.",
+  "interval": "Pointwise paired document bootstrap percentile 95% intervals, not simultaneous intervals.",
+  "sampling_unit": "One test document within one fixed pair of fitted models; do not concatenate training seeds.",
+  "training_variability": "Report paired seed differences and sample SD (ddof=1) separately; do not infer population training stability from document p-values.",
+  "stop_rule": "Use all three delivered seeds and both declared comparisons; no model training, tuning, seed selection or test-driven extension.",
+  "source_archive": "results/handoffs/B_P1_scale_for_A.zip",
+  "source_archive_sha256": "06560108667f3250dd7beaa4a58ef76c0a36594fe82c66a388e84ddae5bde1ff",
+  "historical_results": "results/p0/A_paired_f1_summary.json"
+}

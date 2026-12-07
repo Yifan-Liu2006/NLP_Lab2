@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "prediction_groups": 8,
+  "prediction_rows": 59688,
+  "benchmark_repeats_per_model": 5,
+  "all_threadpools_single_thread": true,
+  "nb_reproduction_confusion_matrices_match": true,
+  "archive_files_checked": 53,
+  "plan_sha256": "9cf8cb6f13972d1bb2f97870ac6f042d6fad015304e57f840def667f0214e3e9",
+  "limitations": [
+    "historical selector baselines use older sklearn",
+    "one training seed; no new significance tests",
+    "B cross-review and B scale experiment remain pending"
+  ]
+}

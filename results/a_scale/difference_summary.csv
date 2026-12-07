@@ -1,0 +1,5 @@
+﻿id,split,n,mean_delta_pp,sample_std_delta_pp
+scaled_minus_original,val,3,0.6381797596071196,0.6483545794488721
+scaled_minus_random,val,3,-0.3538514891569866,0.7201689574509171
+scaled_minus_original,test,3,0.7525608865797598,0.4767026959622882
+scaled_minus_random,test,3,-0.2749238145948814,0.4401056834918964

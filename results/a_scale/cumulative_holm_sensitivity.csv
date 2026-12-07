@@ -1,0 +1,11 @@
+﻿stage,id,training_seed,p_value,p_value_holm,significant_holm
+historical_A_P0,nb_full_vs_chi2_20k,42,0.9697030296970303,1.0,False
+historical_A_P0,nb_vs_textcnn_random,42,9.999000099990002e-05,0.000999900009999,True
+historical_A_P0,textcnn_random_vs_fasttext_update,42,9.999000099990002e-05,0.000999900009999,True
+historical_A_P0,bilstm_random_vs_fasttext_update,42,0.7391260873912608,1.0,False
+A_P1_scale,scaled_minus_original,42,9.999000099990002e-05,0.000999900009999,True
+A_P1_scale,scaled_minus_original,2026,0.04939506049395061,0.24697530246975302,False
+A_P1_scale,scaled_minus_original,3407,0.0007999200079992001,0.0047995200479952005,True
+A_P1_scale,scaled_minus_random,42,0.833016698330167,1.0,False
+A_P1_scale,scaled_minus_random,2026,9.999000099990002e-05,0.000999900009999,True
+A_P1_scale,scaled_minus_random,3407,0.6184381561843816,1.0,False

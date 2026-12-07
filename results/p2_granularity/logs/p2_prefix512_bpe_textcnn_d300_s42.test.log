@@ -1,0 +1,11 @@
+Evaluating p2_prefix512_bpe_textcnn_d300_s42: 9952 test samples, epoch 4
+{
+  "sample_count": 9952,
+  "accuracy": 0.9548834405144695,
+  "macro_precision": 0.9554484582239491,
+  "macro_recall": 0.9547774388042033,
+  "macro_f1": 0.9546358353425758,
+  "weighted_f1": 0.9547030005931778,
+  "micro_f1": 0.9548834405144695
+}
+Completed: results/shared_runs/p2_prefix512_bpe_textcnn_d300_s42_test/

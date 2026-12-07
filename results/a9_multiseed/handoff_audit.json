@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "archive_sha256": "1b429582c6fc681189fc69c94f2a277017261e62036f390b1360f270ab1eb668",
+  "manifest_files_verified": 366,
+  "training_runs_verified": 12,
+  "raw_and_scored_prediction_pairs_verified": 24,
+  "predicted_rows_verified": 179064,
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "checks": [
+    "archive hashes",
+    "public split hashes",
+    "ID/truth/length/correctness alignment",
+    "raw prediction hashes",
+    "shared metric equality",
+    "confusion and P/R/F1 recomputation",
+    "registered configs/seeds/source snapshots",
+    "validation-only checkpoint selection",
+    "earliest maximum and stopping rule",
+    "train stdout/history consistency",
+    "recorded train/test checkpoint hash equality"
+  ],
+  "runs_reaching_max_epochs": [
+    "textcnn_fasttext_frozen_d300_l512_s2026",
+    "bilstm_fasttext_frozen_d300_l512_s2026",
+    "bilstm_fasttext_frozen_d300_l512_s3407"
+  ],
+  "local_files_imported_or_reused": 364,
+  "implementation_sha256": "2d693090cc418e19fda8693248e5af22a77eac3739db9346dc999295d63ae357",
+  "limitations": [
+    "No best.pt in handoff: cannot hash actual weights or rerun forward inference.",
+    "Logs and metadata support the recorded procedure; they do not independently prove execution.",
+    "deterministic_algorithms=warn_only; cross-hardware bitwise equality is not guaranteed.",
+    "Reaching maximum epochs is not evidence of convergence."
+  ]
+}

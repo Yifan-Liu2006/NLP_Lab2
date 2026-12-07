@@ -1,0 +1,69 @@
+{
+  "created_at_utc": "2026-12-06T09:54:46.262088+00:00",
+  "status": "registered before follow-up training; historical test already inspected",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "seed": 42,
+  "questions": [
+    "IG versus frequency and chi2 at K=5000 with frozen hyperparameters",
+    "NB all features versus chi2 K=20000: performance and measured cost"
+  ],
+  "ig_definition": "I(1[term present]; Y) = H(Y)-H(Y|presence), log base 2, in bits",
+  "fit_scope": "train only; Count/min_df=2; same candidate vocabulary; ties lexical",
+  "selection_policy": "No new hyperparameter or K search; test all four preregistered configs",
+  "test_policy": "Validation-only training, freeze all four artifacts, then explicit test stage",
+  "benchmark": {
+    "split": "val",
+    "warmups": 1,
+    "repeats": 5,
+    "thread_limit": 1,
+    "order": "alternating full/chi2 each repeat",
+    "fit_scope": "classifier.fit only; shared precomputed training Count matrix",
+    "inference_scope": "pretokenized validation -> transform -> select -> predict",
+    "excluded": "segmentation, disk IO, metric calculation, training feature selection",
+    "sizes": "classifier-only pickle and complete bundle with original vocabulary"
+  },
+  "comparisons": [
+    {
+      "a": "nb_count_ig_k5000",
+      "b": "nb_count_chi2_k5000"
+    },
+    {
+      "a": "dt_count_ig_k5000",
+      "b": "dt_count_chi2_k5000"
+    },
+    {
+      "a": "nb_count_chi2_k20000_cost",
+      "b": "nb_count_full_cost"
+    }
+  ],
+  "inference": "Descriptive comparisons; no new significance tests or claims of equivalence",
+  "configs": [
+    {
+      "model_id": "nb_count_ig_k5000",
+      "config": "configs\\a_p1\\nb_count_ig_k5000.json",
+      "sha256": "e587f06820206f21441d42445932cc368aee1db7964af6c6dce90662e003310d"
+    },
+    {
+      "model_id": "dt_count_ig_k5000",
+      "config": "configs\\a_p1\\dt_count_ig_k5000.json",
+      "sha256": "649a249725548fd31f932555d95bad3132dae25dc1a543ebbff0ee16f46b090f"
+    },
+    {
+      "model_id": "nb_count_full_cost",
+      "config": "configs\\a_p1\\nb_count_full_cost.json",
+      "sha256": "81d0681ed5cecf2266c3feb15d564c3902cb6aaea8bfbd202ff874931706c986"
+    },
+    {
+      "model_id": "nb_count_chi2_k20000_cost",
+      "config": "configs\\a_p1\\nb_count_chi2_k20000_cost.json",
+      "sha256": "ee6d02c5058f7a2e649e62d1298eb10a54ca9e8c708b8bbcfdb513141e82ec6f"
+    }
+  ],
+  "implementation_sha256": {
+    "src/statistical/features.py": "fdba42d1f6ac92f479c23949fa0c4e837c2d5dd150fd12a51964cfadce59f223",
+    "scripts/run_a_p1.py": "690b1eb0c775cdd141ad172e62f546f74f04e5fd764a54bf457ba90f2a95a7e6",
+    "scripts/train_statistical.py": "5a95387a9e3f4a945d031c105bf8d20611932532b197e2f0096522616a00f277",
+    "scripts/run_statistical_matrix.py": "5ea5f26ae7607198c6804eec0aba28391ee1f51ce3cae40da163297b062b0cb0"
+  },
+  "plan_sha256": "9cf8cb6f13972d1bb2f97870ac6f042d6fad015304e57f840def667f0214e3e9"
+}

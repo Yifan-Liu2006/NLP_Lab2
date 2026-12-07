@@ -1,0 +1,59 @@
+{
+  "owner": "B",
+  "experiment_id": "B_P1_SCALE",
+  "model_id": "textcnn_fasttext_scaled_trainable_d300_l512",
+  "description": "P1 fixed global fastText scale matching, trainable; other B03 settings fixed",
+  "model_family": "TextCNN",
+  "training_fraction": 1.0,
+  "input_representation": "public jieba word tokens",
+  "word_cache_version": "3bde9394469d1e11caffe3e8402d851d7bf7a4aa0a1f67fccf6559abf5568fe0",
+  "embedding_source": {
+    "resource_id": "fasttext-wiki-zh-300d",
+    "manifest": "artifacts/embeddings/fasttext_wiki_zh_300d_scaled_s42/manifest.json",
+    "embedding_version": "203da0363bb517347e8bd93eb45ce3c9ce594b8f68e324e64578fba03a300ec4",
+    "source_sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef",
+    "matrix_sha256": "49ba31d589e1b05e503f4ada40278d5dab51becc258a22e5ca9b232e5284f810"
+  },
+  "embedding_dimension": 300,
+  "embedding_trainable": true,
+  "embedding_initialization": "numpy.default_rng(seed).uniform(-0.05, 0.05), float32; PAD zero",
+  "max_tokens": 512,
+  "truncation": "prefix; right padding; batch-local dynamic padding",
+  "hyperparameters": {
+    "channels": 128,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.5,
+    "batch_size": 64,
+    "evaluation_batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_epochs": 12,
+    "patience": 3,
+    "gradient_clip": 5.0,
+    "num_workers": 0,
+    "precision": "float32",
+    "cpu_threads": 4
+  },
+  "selection_metric": "validation macro_f1",
+  "selected_checkpoint_rule": "earliest epoch attaining the maximum validation macro_f1",
+  "seed_policy": [
+    42,
+    2026,
+    3407
+  ],
+  "external_resources": [
+    {
+      "name": "fasttext-wiki-zh-300d",
+      "url": "https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.zh.vec",
+      "license": "CC-BY-SA-3.0",
+      "sha256": "76f72bd13269ae492715415ef62afb109046ce557f5af24e822b71f9b9360bef"
+    }
+  ],
+  "search_space": "single training-only fixed scale factor; no score-based search",
+  "embedding_oov_seed": 42
+}

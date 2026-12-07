@@ -1,0 +1,70 @@
+{
+  "fit_split": "train",
+  "documents": 49638,
+  "candidate_features": 180934,
+  "classes": 10,
+  "class_sizes": [
+    5000,
+    4999,
+    4901,
+    4967,
+    4980,
+    4821,
+    4998,
+    4986,
+    4996,
+    4990
+  ],
+  "ig_units": "bits",
+  "k": 5000,
+  "overlap": [
+    {
+      "method_a": "frequency",
+      "method_b": "chi2",
+      "k": 5000,
+      "intersection": 3063,
+      "jaccard": 0.4415453366008361
+    },
+    {
+      "method_a": "frequency",
+      "method_b": "ig",
+      "k": 5000,
+      "intersection": 3648,
+      "jaccard": 0.5743073047858942
+    },
+    {
+      "method_a": "chi2",
+      "method_b": "ig",
+      "k": 5000,
+      "intersection": 3965,
+      "jaccard": 0.6570008285004143
+    }
+  ],
+  "profiles": [
+    {
+      "method": "frequency",
+      "k": 5000,
+      "document_frequency_median": 713.0,
+      "document_frequency_mean": 1671.16,
+      "median_dominant_class_share": 0.3255665506602069,
+      "selected_terms_sha256": "8ee5c0f82aa4eca7e8f9e7740c871b2670bc12caa432f46fcdbf2215b4ee70bf"
+    },
+    {
+      "method": "chi2",
+      "k": 5000,
+      "document_frequency_median": 361.0,
+      "document_frequency_mean": 1399.4922,
+      "median_dominant_class_share": 0.7087025116748706,
+      "selected_terms_sha256": "dcc090973f5afdece663256f0216895b36c0d226ee34134469d62d6bfb61f644"
+    },
+    {
+      "method": "ig",
+      "k": 5000,
+      "document_frequency_median": 568.5,
+      "document_frequency_mean": 1548.1256,
+      "median_dominant_class_share": 0.5472069529044719,
+      "selected_terms_sha256": "c45302a4afda3e0894e41f85f0373193ac7c16c56fd3a403f291dae7d1b71d33"
+    }
+  ],
+  "note": "Top words and dominance are descriptive, not causal evidence"
+}

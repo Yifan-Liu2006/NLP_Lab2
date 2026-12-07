@@ -48,7 +48,9 @@ def audit(run_root, output_dir):
         writer.writerows(rows)
     result = {"status": "ready" if all(row["status"] == "ready" for row in rows) else "waiting_for_B",
               "expected_seeds": sorted(EXPECTED_SEEDS), "groups": rows,
-              "note": "Sample standard deviation is blank for one seed; A9 final aggregation awaits B, A10 final report awaits aggregation."}
+              "note": "Seed coverage only, not full prediction/log handoff verification. "
+                      "Sample standard deviation is blank for one seed. "
+                      "Run scripts/aggregate_a9.py for validated A9 tables; A10 remains separate."}
     write_json(output_dir / "readiness.json", result)
     print(result["status"])
     return result

@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "resources/bpe_tokenizer.json": "e516f9e61b7a091bcff5b20f44eb1dfac99c94763add3183735c2964cbfb1822",
+    "resources/bpe_vocab.json": "2106cd1b00d6b1c7838630146ceee23d56b583abc840f5f1371bd8cfac77664b",
+    "resources/char_vocab.json": "50986519a3ce260499b216f4b46b9f134f8b9856d5cb05e5cd368a2013d68c1e",
+    "resources/word_vocab.json": "7f7f5fb9629766442aacf222784c35938c05324f99131d0fd333c5c54b70f036"
+  },
+  "metrics_check_sha256": "686300dbae7ed6441a79e541943064ca53b26663d7bac06543ac682ad21e3b92",
+  "note": "Supplement to manifest.json; exact tokenizer and train-only vocabularies for all six caches."
+}

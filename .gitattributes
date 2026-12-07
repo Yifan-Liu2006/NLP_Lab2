@@ -1,1 +1,22 @@
 scripts/*.py text eol=lf
+# Preserve the exact bytes covered by the A-P1 evidence manifest.
+results/a_p1/** -text whitespace=cr-at-eol
+configs/a_p1/*.json text eol=lf
+configs/analysis/a_p1_plan.json text eol=lf
+src/statistical/features.py text eol=lf
+# Keep frozen scale plans, result manifests and source snapshots byte-exact.
+configs/analysis/p1_scale_comparisons.json -text
+results/a_scale/** -text
+results/p1_scale_handoff_audit/** -text
+# Matplotlib emits multiline SVG paths with intentional trailing spaces.
+docs/figures/*.svg -whitespace
+results/a_scale/*.svg -whitespace
+results/p1_B/*.svg -whitespace
+# Preserve P2 registration, generated configs and evidence hashes.
+configs/analysis/p2_granularity.json -text
+configs/p2/*.json -text
+# Keep report evidence and its build inputs stable after checkout.
+results/report_review/** -text whitespace=cr-at-eol
+docs/文本分类实验报告.md text eol=lf
+scripts/export_coherent_report.ps1 text eol=lf
+results/p2_granularity/** -text whitespace=cr-at-eol

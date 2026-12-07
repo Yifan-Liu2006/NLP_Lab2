@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "dd3be411f0b82d9ea552d72391e86531d0981bcfdab8de5d3246ceeff2be2d94",
+  "archive_sha256": "06560108667f3250dd7beaa4a58ef76c0a36594fe82c66a388e84ddae5bde1ff",
+  "implementation_sha256": {
+    "scripts/analyze_a_scale.py": "53d34a0da13f80f27d193ad14d43f9c0a5cef28685003f547de1398b77866f67",
+    "scripts/analyze_paired_f1.py": "61a7bb49a2e3f146b66f0cd5c77e528ce7e64d5b989e77ad8ef7a6d573edd041",
+    "scripts/audit_scale_handoff.py": "0abb0501013576aa1c8016f6fea907a478167369f6bc2fbb2f57afb6fade8c7a",
+    "scripts/audit_multiseed_handoff.py": "2d693090cc418e19fda8693248e5af22a77eac3739db9346dc999295d63ae357",
+    "scripts/aggregate_a9.py": "bccccdf51945d3419c51d8e1cac8633b9242cd82d8eb58d4e3f619386b40a0e6",
+    "scripts/common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47"
+  },
+  "historical_results_sha256": "42853889099999e72632bf0c5d99ffe72e2e3589fd3b1d3a07d3c3f92293b72d",
+  "design_status": "exploratory_after_inspection_of_test_summaries_before_new_p_values",
+  "frozen_at_utc": "2026-12-06T10:50:12.534656+00:00",
+  "known_before_freeze": "All B test summaries and descriptive seed differences were already inspected."
+}

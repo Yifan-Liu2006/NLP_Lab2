@@ -1,0 +1,21 @@
+{
+  "analysis_id": "A_P1_SCALE_20261206",
+  "archive_sha256": "06560108667f3250dd7beaa4a58ef76c0a36594fe82c66a388e84ddae5bde1ff",
+  "files": {
+    "A_scale_summary.md": "227448c8df52f88078aab7a0796a2d905a1bb79fc63a1364f1496d039b69ddba",
+    "analysis.json": "c036c9072c84822c734fc43190c2e9c314595581a0d65ac3e1ab9ec4b2e71bc7",
+    "analysis_freeze.json": "5fcb044e72c605666a797d7da195a96e0fb224c6fdd5609e2cbbb3b87f3ef84e",
+    "cumulative_holm_sensitivity.csv": "e70f653047f3516f09697873d57a865460a3382aca3eaf6f87847f7d14d0313d",
+    "difference_summary.csv": "f4cfff5f636631063231e80553b66751af1b881306d37d612f8c8b0003c4726c",
+    "handoff_audit.json": "7bf5109020e76b24c5338b250e4a5741b1769dcef7ce4f87937551b3524629d3",
+    "paired_f1.csv": "ec0a42eec0236d537d3496bb0dde9980f6146b8ebe26950258ed202476912e91",
+    "scale_comparison.png": "66be903086c238e62cea55b6910675fb863dfe94e4044f8df3e081ff41940f42",
+    "scale_comparison.svg": "3a403193fb7058bd793fd72ca714719a030cb63f3233db089d8f9dc81ed06d91",
+    "seed_differences.csv": "e76ded3ff90256d2b59b7350f7bd831e4980c2843b0d99b486c27b6326a80dec",
+    "seed_metrics.csv": "e57b0412d8e49cd9cbbdaf22e8e73283df20739aa56361c53e3dc03b1e6f70c4",
+    "summary.csv": "f02c8f0cddd2e4c9d9726571dd52760f3bf6014c5c046cb0879c6850a6d44523",
+    "training_summary.csv": "cca62ed4168209988e40a18ff22f5a053b2731c34a0b730b88cee768a6b3f599",
+    "validation_curves.png": "84af6a3b29c238413e7ff698eb256e62e032a6e124d0e897f7ee9e4c12084ddc"
+  },
+  "note": "Report integration checks are separate because the DOCX is rendered after analysis."
+}

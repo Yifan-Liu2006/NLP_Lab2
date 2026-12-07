@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "library": "sklearn.metrics",
+  "evaluation_groups": 12,
+  "checks": [
+    {
+      "run_id": "p2_prefix512_bpe_textcnn_d300_s42_test",
+      "max_absolute_error": 0.0
+    },
+    {
+      "run_id": "p2_prefix512_bpe_textcnn_d300_s42_val",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run_id": "p2_prefix512_char_textcnn_d300_s42_test",
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run_id": "p2_prefix512_char_textcnn_d300_s42_val",
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run_id": "p2_prefix512_word_textcnn_d300_s42_test",
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run_id": "p2_prefix512_word_textcnn_d300_s42_val",
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run_id": "p2_token512_bpe_textcnn_d300_s42_test",
+      "max_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run_id": "p2_token512_bpe_textcnn_d300_s42_val",
+      "max_absolute_error": 0.0
+    },
+    {
+      "run_id": "p2_token512_char_textcnn_d300_s42_test",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run_id": "p2_token512_char_textcnn_d300_s42_val",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run_id": "p2_token512_word_textcnn_d300_s42_test",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run_id": "p2_token512_word_textcnn_d300_s42_val",
+      "max_absolute_error": 0.0
+    }
+  ],
+  "figure_review": "Manually inspected granularity.png: all six bars and numeric labels visible, common zero baseline, no clipped labels."
+}

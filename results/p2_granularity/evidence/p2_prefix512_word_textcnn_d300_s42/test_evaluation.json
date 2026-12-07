@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "training_run_id": "p2_prefix512_word_textcnn_d300_s42",
+  "evaluation_run_id": "p2_prefix512_word_textcnn_d300_s42_test",
+  "seed": 42,
+  "best_epoch": 4,
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "word_cache_version": "42884a832b5aa5deb5714b63b5e005bf89b6a18bf22753d02c9e42f237149589",
+  "checkpoint_sha256": "d6d9e8e5d83e41dad71552a8acfc7a2cb634055944ef03de9c3aad7c4764b8dd",
+  "config_sha256": "6cef76bdb5fe9ffbf25f245d3ac7f651d602036f109f23cf00dfcb62099156d2",
+  "prediction_sha256": "cc3979f8dfec8fc9cf999c9d8dd783c2237a5342f3974eab8606d4612ec448c7",
+  "inference_script_sha256": "734bda11923aa968e8128fb1db00a39e3196302bda3c5ebe1dd1473de68de5af",
+  "input_statistics": {
+    "split": "test",
+    "samples": 9952,
+    "max_tokens": 512,
+    "oov_token_ratio_before_truncation": 0.04686358092676262,
+    "truncated_samples": 0,
+    "truncated_sample_ratio": 0.0
+  },
+  "total_seconds": 7.2135625000009895
+}

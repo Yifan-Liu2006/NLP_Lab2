@@ -1,0 +1,83 @@
+{
+  "run_id": "p2_token512_bpe_textcnn_d300_s42",
+  "seed": 42,
+  "status": "completed",
+  "started_at_utc": "2026-12-06T11:33:40.727828+00:00",
+  "data_version": "4441f960bbffa65d33a7f1c7ba315b704872a0a681da61d6e2a653f8293d1467",
+  "word_cache_version": "ac3f8c430c358e6984bd21a59a0030659ab2fc0b6c3cb97c7847f0b5aa6de3d6",
+  "config_sha256": "b19edea4fe100513b858d855103ab281cd11c8eceb5d69d310edf1f8f21e4383",
+  "command": [
+    "scripts/train_neural.py",
+    "--config",
+    "configs/p2/token512_bpe.json",
+    "--seed",
+    "42",
+    "--run-id",
+    "p2_token512_bpe_textcnn_d300_s42",
+    "--device",
+    "cuda",
+    "--word-dir",
+    "data/p2_granularity/token512_bpe"
+  ],
+  "device": "cuda",
+  "torch_version": "2.14.0+cu126",
+  "numpy_version": "2.1.3",
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "package_versions": {
+    "torch": "2.14.0+cu126",
+    "numpy": "2.1.3",
+    "jieba": "0.42.1"
+  },
+  "determinism": {
+    "python_numpy_torch_cuda_seeds": 42,
+    "dataloader_generator_seed": 42,
+    "workers": 0,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": "warn_only",
+    "cublas_workspace_config": ":4096:8",
+    "limitation": "Warnings are logged for unsupported deterministic operations; cross-hardware equality is not guaranteed"
+  },
+  "git_commit": "961a156c710150aaa8176e5fa0d6ffad559865a7",
+  "git_dirty": true,
+  "source_sha256": {
+    "scripts/train_neural.py": "acdbd82059b1613bd44188fb080d0e69f74ad408a3452e784fc7733d1b98cadf",
+    "scripts/common.py": "18bc9a0d51705a4fbda852d0c9435a64b2f83e92ea8c86f6b1ae893f2bc07b47",
+    "scripts/evaluate.py": "a15807ed52315eac34f75cf7e2b1894ba8b32abeb4569ebf5ac935405e9e6307",
+    "scripts/prepare_embeddings.py": "a22f729b3d01f277c4552b4a2c42c733db3d9eeb2958aa00ed966828e25735f5",
+    "src/neural/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/neural/data.py": "882ca0f9699536a5539fddd1b8905ea4636175c1267142b7aacc09677f1d2531",
+    "src/neural/embeddings.py": "665df84bc67e42881d3a5b73ff70b5da5c689b4943ea174fd2296d093c070ebf",
+    "src/neural/models.py": "a648852941f898d35da86133ba050ef3e45ab912dc337beb319c3d99d859c52c",
+    "src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "protocol.json": "102e70a251aab1c518f4e9804aecbc8bcc85bbb937aa4422750e275ce95fad5d",
+    "requirements-neural.txt": "a2054a65442ce4dba068654ee570eb13fd71dbb0384f0b5e382d87f0f2f3d3e3"
+  },
+  "source_snapshot": "E:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\artifacts\\neural\\p2_token512_bpe_textcnn_d300_s42\\source",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda_runtime": "12.6",
+  "initial_embedding_sha256": "94a1eb39a7ec2e723ec7063e3f290226174fff776c2b30dde978ac4288f0dbbd",
+  "initial_non_embedding_sha256": "3ded2e77b157f4a8e6e7c3bb38ea76e2ddd065b047d6c58178e91549bbf5f124",
+  "embedding_trainable": true,
+  "trainable_parameter_count": 15465634,
+  "parameter_count": 15465634,
+  "training_samples": 49638,
+  "validation_samples": 4970,
+  "last_epoch": 5,
+  "best_epoch": 2,
+  "best_validation_macro_f1": 0.9566203451821964,
+  "selected_embedding_sha256": "0039263b0e5ac48d1b72f086a6ec0215a04a14f1f8ce61351c605db3f3075936",
+  "embedding_delta_l2": 108.182861328125,
+  "evaluations": {
+    "val": {
+      "run_id": "p2_token512_bpe_textcnn_d300_s42_val",
+      "predictions": "E:\\自然语言处理实验\\实验二\\NLP_Lab2-main\\results\\predictions\\p2_token512_bpe_textcnn_d300_s42\\val.csv",
+      "prediction_sha256": "3360e8c7c55fe8489428661d9f7edf557b96d18c2d64762bd37cf03d940b2434"
+    }
+  },
+  "completed_at_utc": "2026-12-06T11:36:42.098238+00:00",
+  "total_seconds": 181.15670769999997,
+  "epochs_completed": 5,
+  "checkpoint_sha256": "d5139a363e6480c9e02f4dacff9631fad3d64c71a77d74345549707355d38371",
+  "peak_gpu_memory_bytes": 704389632
+}

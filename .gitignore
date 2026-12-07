@@ -1,9 +1,31 @@
+# Python environments and local tool caches
 .venv/
+venv/
+.conda/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Editor, OS and Office temporary files
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*
+*.tmp
+*.bak
+*.swp
+# Local credentials
+.env
+.env.*
+!.env.example
+# Raw data, derived caches and training artifacts
 data/processed/
 data/word_cache/
+data/p2_granularity/
 data/repro_check/
 results/runs/
 results/smoke/
@@ -11,5 +33,3 @@ artifacts/
 results/predictions/
 results/feature_selection/
 文本分类（新闻语料）
-
-docs/latex

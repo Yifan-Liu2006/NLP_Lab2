@@ -1,0 +1,11 @@
+Evaluating p2_token512_char_textcnn_d300_s42: 9952 test samples, epoch 3
+{
+  "sample_count": 9952,
+  "accuracy": 0.9563906752411575,
+  "macro_precision": 0.9563582008166417,
+  "macro_recall": 0.9563015201305014,
+  "macro_f1": 0.9560356993291279,
+  "weighted_f1": 0.9560947411314887,
+  "micro_f1": 0.9563906752411575
+}
+Completed: results/shared_runs/p2_token512_char_textcnn_d300_s42_test/

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "paired_tests_recomputed": 6,
+  "repetitions_per_procedure": 10000,
+  "holm_family_size": 6,
+  "cumulative_holm_family_size": 10,
+  "summary_groups_checked": 6,
+  "public_test_samples": 9952,
+  "frozen_provenance_verified": true,
+  "historical_analysis_unchanged": true
+}

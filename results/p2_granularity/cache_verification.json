@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "cache_alignment_checks": {
+    "token512/word/train": 49638,
+    "token512/word/val": 4970,
+    "token512/word/test": 9952,
+    "token512/char/train": 49638,
+    "token512/char/val": 4970,
+    "token512/char/test": 9952,
+    "token512/bpe/train": 49638,
+    "token512/bpe/val": 4970,
+    "token512/bpe/test": 9952,
+    "prefix512/word/train": 49638,
+    "prefix512/word/val": 4970,
+    "prefix512/word/test": 9952,
+    "prefix512/char/train": 49638,
+    "prefix512/char/val": 4970,
+    "prefix512/char/test": 9952,
+    "prefix512/bpe/train": 49638,
+    "prefix512/bpe/val": 4970,
+    "prefix512/bpe/test": 9952
+  },
+  "prefix_has_zero_additional_token_truncation": true,
+  "cache_statistics_recomputed": true
+}
