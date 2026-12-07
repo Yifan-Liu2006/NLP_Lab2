@@ -33,3 +33,4 @@ artifacts/
 results/predictions/
 results/feature_selection/
 文本分类（新闻语料）
+docs/latex
